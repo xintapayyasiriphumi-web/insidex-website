@@ -247,3 +247,35 @@
   .soon-media { aspect-ratio: 9 / 16; max-height: 78svh; }
   .soon-tape { top: 20px; left: -60px; }
 }
+
+/* ── Polish pass ───────────────────────────────────
+   Small fixes on top of the box-art skin; the look stays the same. */
+
+/* HOT pick: a ring in the product colour, no glow (the skin rule is "no glow").
+   It spans the whole row so the group no longer leaves an empty half, and the
+   box art keeps the width of one shelf column so it lines up with the grid below. */
+.shelf-item.is-hot {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  column-gap: clamp(20px, 3vw, 36px);
+  padding: 14px;
+  box-shadow: 0 0 0 1px var(--p, var(--ac));
+}
+.shelf-item.is-hot > :not(.shelf-img) { max-width: 56ch; }
+.shelf-item.is-hot .shelf-label { margin-top: 2px; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.15; }
+.shelf-item.is-hot .shelf-desc { -webkit-line-clamp: 3; margin-top: 8px; font-size: 14.5px; }
+.shelf-item.is-hot .shelf-price { font-size: clamp(24px, 2.4vw, 30px); }
+@media (max-width: 1080px) { .shelf-item.is-hot { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }
+@media (max-width: 640px)  {
+  .shelf-item.is-hot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 14px; padding: 8px 8px 12px; }
+  .shelf-item.is-hot .shelf-label { font-size: 17px; }
+  .shelf-item.is-hot .shelf-desc { font-size: 13px; }
+  .shelf-item.is-hot .shelf-price { font-size: 19px; }
+}
+
+/* Reviews: the row drifts and has arrows, so the scrollbar under it is only noise */
+.marquee { scrollbar-width: none; }
+.marquee::-webkit-scrollbar { display: none; }
+
+/* Stat labels were the dimmest text on the page, right under the biggest numbers */
+.stat-label { color: var(--text-2); }

@@ -132,6 +132,9 @@ Actions['menu-close']  = () => toggleMenu(false);
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   byId.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+  // The hero has no nav link: reaching it again clears the highlight left by the last section
+  const hero = document.getElementById('top');
+  if (hero) io.observe(hero);
 })();
 
 /* ── Reveal on scroll ── */
