@@ -860,7 +860,7 @@ const SHELF_TONES = [
 ];
 const toneOf = name => (SHELF_TONES.find(([re]) => re.test(name || '')) || [, ''])[1];
 
-function renderShelfCard(p) {
+function renderShelfCard(p, hot = false) {
   const { soon, out } = productState(p);
   const tone = toneOf(p.name);
   const foot = soon ? '<span class="shelf-note">เร็วๆ นี้</span>'
@@ -870,8 +870,8 @@ function renderShelfCard(p) {
     ? `<img src="${esc(p.image_url)}" alt="" width="640" height="640" loading="lazy" decoding="async">`
     : '<svg class="i"><use href="#i-gear"/></svg>';
   return `
-        <button class="card card-hover shelf-item${out && !soon ? ' is-out' : ''}" data-action="buy" data-pick="${Number(p.id)}"${tone ? ` data-tone="${tone}"` : ''}>
-          <span class="shelf-img">${media}</span>
+        <button class="card card-hover shelf-item${hot ? ' is-hot' : ''}${out && !soon ? ' is-out' : ''}" data-action="buy" data-pick="${Number(p.id)}"${tone ? ` data-tone="${tone}"` : ''}>
+          <span class="shelf-img">${media}</span>${hot ? '\n          <span class="chip chip-hot shelf-badge"><svg class="i"><use href="#i-flame"/></svg>HOT</span>' : ''}
           <span class="shelf-label">${esc(p.name)}</span>
           <span class="shelf-desc">${esc(p.description || '')}</span>
           <span class="shelf-foot">${foot}</span>
@@ -886,10 +886,15 @@ async function renderShelf() {
 
   const rank = p => SHELF_GROUPS.flatMap(g => g.cats).indexOf(catOf(p));
   const sorted = [...products].sort((a, b) => rank(a) - rank(b) || a.id - b.id);
-  root.innerHTML = SHELF_GROUPS.map(g => {
-    const items = sorted.filter(p => g.cats.includes(catOf(p)));
+  // The shop's featured product (MAX PACK V2.5) is pinned above the groups as the HOT pick
+  const featured = sorted.find(p => p.id === FEATURED_ID);
+  const pinned = featured
+    ? `<h3 class="shelf-group-title">ยอดฮิต <span>— ตัวขายดีของร้าน</span></h3><div class="shelf-grid is-pinned">${renderShelfCard(featured, true)}</div>`
+    : '';
+  root.innerHTML = pinned + SHELF_GROUPS.map(g => {
+    const items = sorted.filter(p => p !== featured && g.cats.includes(catOf(p)));
     if (!items.length) return '';
-    return `<h3 class="shelf-group-title">${g.title}</h3><div class="shelf-grid">${items.map(renderShelfCard).join('')}</div>`;
+    return `<h3 class="shelf-group-title">${g.title}</h3><div class="shelf-grid">${items.map(p => renderShelfCard(p)).join('')}</div>`;
   }).join('');
 }
 

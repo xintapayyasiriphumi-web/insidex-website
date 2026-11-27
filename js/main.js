@@ -243,8 +243,9 @@ Actions.faq = el => {
    Prev/next buttons for everyone (a mouse wheel can't scroll sideways). On top of that the
    row drifts on its own and loops: hover, keyboard focus, a touch or a button press pauses it,
    and it carries on from wherever the visitor left it. The cards are cloned once (hidden from
-   assistive tech) so the loop has no seam. prefers-reduced-motion (also on when Windows
-   animations are turned off): no drift, the buttons and the scrollbar still work. */
+   assistive tech) so the loop has no seam. It drifts even under prefers-reduced-motion (on by
+   default when Windows animations are off, which hid the drift for many visitors): it's slow
+   and pauses on hover, focus, touch and the buttons. */
 (() => {
   const row = $('#reviews .marquee');
   const track = $('#testiTrack');
@@ -263,8 +264,6 @@ Actions.faq = el => {
   };
   Actions['reviews-prev'] = () => nudge(-1);
   Actions['reviews-next'] = () => nudge(1);
-
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   cards.forEach(card => {
     const copy = card.cloneNode(true);

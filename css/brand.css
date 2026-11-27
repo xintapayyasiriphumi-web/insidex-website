@@ -179,6 +179,26 @@
   .shelf-label { font-size: 14px; }
 }
 
+/* Pinned HOT pick on the shelf (js/shop.js): a wide card, box art left, text right */
+.shelf-item.is-hot {
+  grid-column: span 2;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr auto;
+  column-gap: 22px; align-items: start;
+  border-color: var(--p, var(--ac));
+  box-shadow: 0 0 0 1px var(--p, var(--ac)), 0 18px 40px -22px var(--p, var(--ac));
+}
+.shelf-item.is-hot .shelf-img { grid-column: 1; grid-row: 1 / -1; margin: 0; }
+.shelf-item.is-hot > :not(.shelf-img) { grid-column: 2; }
+.shelf-item.is-hot .shelf-foot { grid-row: 5; }
+.shelf-item.is-hot .shelf-badge { justify-self: start; margin: 4px 0 12px; }
+.shelf-item.is-hot .shelf-label { font-size: 22px; }
+.shelf-item.is-hot .shelf-price { font-size: 24px; }
+@media (max-width: 760px) {
+  .shelf-item.is-hot { column-gap: 14px; }
+  .shelf-item.is-hot .shelf-label { font-size: 17px; }
+  .shelf-item.is-hot .shelf-price { font-size: 19px; }
+}
+
 /* Reviews drift on their own (js/main.js); snapping would fight the per-frame scroll */
 .marquee.is-auto { scroll-snap-type: none; }
 .rv-side { display: flex; align-items: center; gap: 16px; }
