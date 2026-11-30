@@ -114,10 +114,20 @@
   .xm-snow-near { opacity: .45; }
 }
 
-/* Motion: transform only (compositor), off entirely for reduced motion */
+/* Motion: transform only (compositor).
+   Snow falls for everyone (slow, linear, no flashing): many Windows PCs report reduced
+   motion just because "Animation effects" is off, and frozen snow reads as a broken page.
+   Each layer falls exactly one tile per loop (seamless) and drifts sideways on `translate`,
+   which composes with the `transform` fall. The baubles and star still respect reduced motion. */
+.xm-snow { left: -24px; right: -24px; will-change: transform; animation: xm-fall 18s linear infinite, xm-drift 7s ease-in-out infinite alternate; }
+.xm-snow-near { animation: xm-fall-near 8s linear infinite, xm-drift 4.6s ease-in-out -2s infinite alternate; }
+@keyframes xm-drift { from { translate: -14px 0; } to { translate: 14px 0; } }
+/* base.css stops every animation under reduced motion with !important; let the snow through */
+@media (prefers-reduced-motion: reduce) {
+  .xm-deco .xm-snow { animation-duration: 18s, 7s !important; animation-iteration-count: infinite !important; }
+  .xm-deco .xm-snow-near { animation-duration: 8s, 4.6s !important; }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .xm-snow { animation: xm-fall 26s linear infinite; }
-  .xm-snow-near { animation: xm-fall-near 15s linear infinite; }
   .xm-b { animation: xm-sway 5s ease-in-out infinite; }
   .xm-b2 { animation-duration: 6.2s; animation-delay: -1.8s; }
   .xm-b3 { animation-duration: 4.4s; animation-delay: -3s; }
