@@ -89,9 +89,9 @@
     </div>`;
   const DECO = { halloween: HALLOWEEN_DECO, christmas: CHRISTMAS_DECO };
 
-  // Christmas: snow resting on the top edge of these. Hosts that clip their overflow
-  // (the cap sits above the edge) or are not positioned are left bare.
-  const CAP_SEL = '.card, .feature, .stats, .hero-visual, .btn-primary, .fab';
+  // Christmas: snow resting on the top edge of a few landmarks only (not every card).
+  // Hosts that clip their overflow (the cap sits above the edge) or are not positioned are left bare.
+  const CAP_SEL = '.hero-visual, .stats, .shelf-item.is-hot, .hero .btn-lg.btn-primary, .fab';
   let capCount = 0;
   let capObserver = null;
 
