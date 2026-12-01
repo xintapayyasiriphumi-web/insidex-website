@@ -719,7 +719,7 @@ async function slipDataURL(file) {
 function resetSlip() {
   $('#slipInput').value = '';
   $('#slipPreview').hidden = true;
-  $('#slipLabel').textContent = 'อัพโหลดสลิปโอนเงิน';
+  $('#slipLabel').textContent = 'แนบสลิปโอนเงิน';
   $('#refundAgree').checked = false;
   const btn = $('#confirmSlipBtn');
   btn.disabled = false;

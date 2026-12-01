@@ -333,26 +333,31 @@
 
 .slip-drop {
   display: flex; align-items: center; gap: 14px;
-  padding: 16px 18px; cursor: pointer;
+  min-height: 64px; padding: 10px 14px 10px 16px; cursor: pointer;
   font-size: 14px; color: var(--text-2);
   border: 1.5px dashed var(--line-2); border-radius: var(--r);
   transition: color .2s, border-color .2s, background .2s;
 }
 .slip-drop .i { width: 22px; height: 22px; flex-shrink: 0; color: var(--accent-300); }
 .slip-drop:hover { color: #fff; background: rgba(167, 139, 250, .05); border-color: var(--accent-400); }
-.slip-drop-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.slip-drop-text { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 #slipLabel { overflow: hidden; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
 .slip-drop small { font: 500 11px/1.2 var(--font-label); color: var(--text-3); }
-.slip:has(.slip-preview:not([hidden])) .slip-drop { color: #6ee7b7; border-style: solid; border-color: rgba(52, 211, 153, .4); background: rgba(52, 211, 153, .05); }
-.slip:has(.slip-preview:not([hidden])) .slip-drop .i { color: #6ee7b7; }
-.slip-preview { max-height: 240px; margin: 12px auto 0; border-radius: var(--r); }
+.slip-drop:has(.slip-preview:not([hidden])) { color: #6ee7b7; border-style: solid; border-color: rgba(52, 211, 153, .4); background: rgba(52, 211, 153, .05); }
+.slip-drop:has(.slip-preview:not([hidden])) .i { color: #6ee7b7; }
+/* Thumbnail of the attached slip, inside the drop row so the pinned bar stays short */
+.slip-preview { width: 40px; height: 44px; flex-shrink: 0; object-fit: cover; border-radius: 6px; border: 1px solid var(--line-2); }
 
-/* Terms acknowledgement + confirm: stick to the bottom of the scroll column */
+/* Slip, terms and confirm: stick to the bottom of the scroll column */
+#shopStep2:not([hidden]) { display: flex; flex-direction: column; gap: 16px; min-height: 100%; }
 .pay-confirm {
   position: sticky; bottom: -22px; z-index: 2;
-  margin: 16px -24px -22px; padding: 14px 24px 18px;
+  display: flex; flex-direction: column; gap: 10px;
+  margin: auto -24px -22px; padding: 14px 24px 18px;
   background: #0f0e14; border-top: 1px solid var(--line);
 }
+.pay-confirm-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+.pay-confirm-row .btn { height: auto; min-height: 52px; padding-inline: 26px; white-space: nowrap; }
 .agree-link {
   display: inline; margin: 0 .25em; padding: 0;
   font: inherit; color: var(--accent-300);
@@ -361,14 +366,14 @@
 }
 .agree-link:hover { color: #fff; }
 .agree {
-  display: flex; align-items: flex-start; gap: 10px;
-  margin: 0 0 12px; padding: 12px 14px;
+  display: flex; align-items: center; gap: 10px;
+  margin: 0; padding: 10px 14px;
   font-size: 13.5px; color: var(--text-2);
   border: 1px solid var(--line); border-radius: 12px;
   cursor: pointer; transition: border-color .2s, background .2s, color .2s;
 }
 .agree:hover { border-color: var(--line-accent); }
-.agree input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; accent-color: var(--accent-300); cursor: pointer; }
+.agree input { width: 18px; height: 18px; margin: 0; flex-shrink: 0; accent-color: var(--accent-300); cursor: pointer; }
 .agree:has(input:checked) { color: var(--text); background: rgba(167, 139, 250, .05); border-color: var(--line-accent); }
 
 /* ── Keys & history ── */
@@ -462,7 +467,8 @@
   .modal-dialog.checkout { height: 92dvh; }
   .co-head { padding: 14px 16px; }
   .co-main, .co-aside { padding: 16px; }
-  .pay-confirm { margin: 16px -16px -16px; padding: 12px 16px 16px; }
+  .pay-confirm { margin: auto -16px -16px; padding: 12px 16px 16px; }
+  .pay-confirm-row { grid-template-columns: minmax(0, 1fr); }
   .co-panel { padding: 16px; }
   .pay-amount { font-size: 34px; }
   .pay-qr { grid-template-columns: 1fr; gap: 20px; }

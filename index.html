@@ -1014,22 +1014,20 @@
             </div>
           </section>
 
-          <section class="co-panel slip">
-            <p class="co-panel-title">แนบหลักฐานการโอน</p>
+          <!-- Pinned to the bottom of the scroll column: slip, terms and confirm are always in view -->
+          <div class="pay-confirm">
             <label class="slip-drop" for="slipInput">
               <svg class="i"><use href="#i-upload"/></svg>
-              <span class="slip-drop-text"><span id="slipLabel">อัพโหลดสลิปโอนเงิน</span><small>ไฟล์รูป · สูงสุด 20MB</small></span>
+              <span class="slip-drop-text"><span id="slipLabel">แนบสลิปโอนเงิน</span><small>ไฟล์รูป · สูงสุด 20MB</small></span>
+              <img class="slip-preview" id="slipPreview" alt="สลิปที่แนบ" hidden>
             </label>
             <input type="file" id="slipInput" accept="image/*" hidden>
-            <img class="slip-preview" id="slipPreview" alt="slip preview" hidden>
-          </section>
-
-          <!-- Pinned to the bottom of the scroll column so the confirm button is always in view -->
-          <div class="pay-confirm">
-            <label class="agree"><input type="checkbox" id="refundAgree"><span>ฉันได้อ่าน ทำความเข้าใจ และยอมรับ<button type="button" class="agree-link" data-action="shop-policy">นโยบายและข้อกำหนด</button>ทั้งหมดแล้ว</span></label>
-            <button class="btn btn-primary btn-lg btn-block" id="confirmSlipBtn" data-action="submit-slip">
-              <svg class="i"><use href="#i-check"/></svg> ยืนยันการชำระเงิน
-            </button>
+            <div class="pay-confirm-row">
+              <label class="agree"><input type="checkbox" id="refundAgree"><span>ฉันได้อ่าน ทำความเข้าใจ และยอมรับ<button type="button" class="agree-link" data-action="shop-policy">นโยบายและข้อกำหนด</button>ทั้งหมดแล้ว</span></label>
+              <button class="btn btn-primary btn-lg" id="confirmSlipBtn" data-action="submit-slip">
+                <svg class="i"><use href="#i-check"/></svg> ยืนยันการชำระเงิน
+              </button>
+            </div>
           </div>
         </div>
 
