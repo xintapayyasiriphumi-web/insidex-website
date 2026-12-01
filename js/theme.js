@@ -89,12 +89,63 @@
     </div>`;
   const DECO = { halloween: HALLOWEEN_DECO, christmas: CHRISTMAS_DECO };
 
+  // Christmas: snow resting on the top edge of these. Hosts that clip their overflow
+  // (the cap sits above the edge) or are not positioned are left bare.
+  const CAP_SEL = '.card, .feature, .stats, .hero-visual, .btn-primary, .fab';
+  let capCount = 0;
+  let capObserver = null;
+
+  function capHost(el) {
+    if (el.querySelector(':scope > .xm-cap')) return;
+    const cs = getComputedStyle(el);
+    if (cs.position === 'static' || cs.overflowY !== 'visible') return;
+    const n = capCount++;
+    const cap = document.createElement('span');
+    cap.className = n % 3 === 1 ? 'xm-cap xm-alt' : 'xm-cap';
+    cap.setAttribute('aria-hidden', 'true');
+    cap.style.setProperty('--xm-shift', `${(n * 37) % 96}px`);   // so neighbours never share a profile
+    cap.appendChild(document.createElement('i'));
+    el.appendChild(cap);
+  }
+
+  function addCaps(scope) {
+    if (scope.matches?.(CAP_SEL)) capHost(scope);
+    scope.querySelectorAll?.(CAP_SEL).forEach(capHost);
+  }
+
+  function snowCaps(on) {
+    if (!on) {
+      capObserver?.disconnect();
+      capObserver = null;
+      document.querySelectorAll('.xm-cap').forEach(el => el.remove());
+      return;
+    }
+    if (capObserver) return;
+    addCaps(document.body);
+    // Cards the shop renders later (product grid, checkout) get theirs on the next frame
+    let pending = [];
+    let queued = false;
+    capObserver = new MutationObserver(list => {
+      for (const m of list) m.addedNodes.forEach(node => { if (node.nodeType === 1 && !node.classList.contains('xm-cap')) pending.push(node); });
+      if (!pending.length || queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        const nodes = pending;
+        pending = [];
+        queued = false;
+        nodes.forEach(node => { if (node.isConnected) addCaps(node); });
+      });
+    });
+    capObserver.observe(document.body, { childList: true, subtree: true });
+  }
+
   function applyTheme(theme) {
     root.dataset.theme = theme;
     $('meta[name="theme-color"]')?.setAttribute('content', THEME_COLOR[theme]);
     // One decoration layer at a time; appended last so it paints above .page-bg (both fixed at z-index -1)
     document.querySelectorAll('[data-deco]').forEach(el => { if (el.dataset.deco !== theme) el.remove(); });
     if (DECO[theme] && !$(`[data-deco="${theme}"]`)) document.body.insertAdjacentHTML('beforeend', DECO[theme]);
+    snowCaps(theme === 'christmas');
   }
 
   // ?theme=halloween|christmas|default → preview this page load only: no API call, nothing cached

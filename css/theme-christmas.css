@@ -137,3 +137,35 @@
 @keyframes xm-fall-near { to { transform: translateY(220px); } }
 @keyframes xm-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
 @keyframes xm-twinkle { 50% { transform: scale(.82); opacity: .75; } }
+
+/* ── Snow caps: lumpy snow resting on the top edge of cards, buttons and frames ──
+   theme.js puts one <span class="xm-cap"><i></i></span> in each host (Christmas only).
+   The wrapper casts the shadow; the <i> is the snow, cut by a seamless repeating tile
+   (lumps above the edge, a few drips hanging over it) and faded out at both ends.
+   Never clickable, never read out. */
+.xm-cap {
+  position: absolute; z-index: 3; pointer-events: none;
+  left: 10px; right: 10px; top: -9px; height: 16px;
+  filter: drop-shadow(0 1.5px 1.2px rgba(0, 0, 0, .45));
+}
+.xm-cap i {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, #fff 0%, #f1f5f9 45%, #cbd8e4 100%);
+  -webkit-mask:
+    var(--xm-tile) repeat-x var(--xm-shift, 0px) 0 / auto 100%,
+    linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+  -webkit-mask-composite: source-in;
+  mask:
+    var(--xm-tile) repeat-x var(--xm-shift, 0px) 0 / auto 100%,
+    linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+  mask-composite: intersect;
+}
+/* Two tile shapes, 9 units above the edge and up to 7 of drips below it */
+.xm-cap { --xm-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 16'%3E%3Cpath d='M0 9V6.5C5 4 11 3 17 4.6 23 1.6 31 .8 39 3.4 45 1.4 53 2.2 59 5 67 2 75 1.4 83 4 88 2.6 93 3.6 96 6.5V9H72C72 11.6 70.7 13.2 69.5 13.2S67 11.6 67 9H31C31 12.4 29.8 15.4 28 15.4S25 12.4 25 9Z'/%3E%3C/svg%3E"); }
+.xm-cap.xm-alt { --xm-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 16'%3E%3Cpath d='M0 9V5.5C6 2.4 13 2 19 4.2 26 .6 36 .4 43 3.6 50 1.6 58 1.8 64 4 68 3.6 70.6 4.4 72 5.5V9H50C50 12.8 48.6 15.6 46.6 15.6S43.4 12.8 43.4 9Z'/%3E%3C/svg%3E"); }
+/* Buttons and the round Discord button: a thinner layer */
+.btn .xm-cap, .fab .xm-cap { left: 6px; right: 6px; top: -7px; height: 12px; }
+.fab .xm-cap { left: 9px; right: 9px; }
+@media (max-width: 640px) {
+  .xm-cap { top: -7px; height: 12px; }
+}
