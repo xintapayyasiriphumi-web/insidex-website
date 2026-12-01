@@ -1025,14 +1025,13 @@
             <img class="slip-preview" id="slipPreview" alt="slip preview" hidden>
           </section>
 
-          <div class="note">
-            <svg class="i"><use href="#i-alert"/></svg>
-            <p><strong>ไม่มีการคืนเงินทุกกรณี</strong> — เมื่อชำระเงินสำเร็จ ระบบจะแสดง License Key ให้คุณทันที ถือว่าสินค้าได้ส่งมอบแล้ว จึงไม่สามารถขอคืนเงินได้</p>
+          <!-- Pinned to the bottom of the scroll column so the confirm button is always in view -->
+          <div class="pay-confirm">
+            <label class="agree"><input type="checkbox" id="refundAgree"><span>ฉันได้อ่าน ทำความเข้าใจ และยอมรับ<button type="button" class="agree-link" data-action="shop-policy">นโยบายและข้อกำหนด</button>ทั้งหมดแล้ว</span></label>
+            <button class="btn btn-primary btn-lg btn-block" id="confirmSlipBtn" data-action="submit-slip">
+              <svg class="i"><use href="#i-check"/></svg> ยืนยันการชำระเงิน
+            </button>
           </div>
-          <label class="agree"><input type="checkbox" id="refundAgree"><span>ฉันอ่านและยอมรับนโยบายไม่คืนเงินแล้ว</span></label>
-          <button class="btn btn-primary btn-lg btn-block" id="confirmSlipBtn" data-action="submit-slip">
-            <svg class="i"><use href="#i-check"/></svg> ยืนยันการชำระเงิน
-          </button>
         </div>
 
         <!-- Step 3: รับ Key -->

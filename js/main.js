@@ -85,7 +85,8 @@ document.addEventListener('click', e => {
   if (e.target.classList?.contains('modal')) closeModal(e.target.id);
 });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { closeModal(); toggleMenu(false); }
+  // Close only the topmost modal, so Esc on the policy opened from checkout keeps the checkout
+  if (e.key === 'Escape') { closeModal($$('.modal.open').at(-1)?.id); toggleMenu(false); }
 });
 
 /* ── Mobile menu ── */

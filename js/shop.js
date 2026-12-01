@@ -748,11 +748,18 @@ $('#slipInput').addEventListener('change', async e => {
   $('#slipLabel').textContent = `✓ ${file.name}`;
 });
 
+// Open the policy on top of the checkout (openModal would close the checkout)
+Actions['shop-policy'] = (el, e) => {
+  e.preventDefault();
+  document.getElementById('modalPolicy').classList.add('open');
+  syncScrollLock();
+};
+
 Actions['submit-slip'] = async btn => {
   if (!currentUser) { toast('กรุณา Login ก่อน', 'error'); return; }
   const file = $('#slipInput').files[0];
   if (!file) { toast('กรุณาแนบสลิปก่อน', 'error'); return; }
-  if (!$('#refundAgree').checked) { toast('กรุณายอมรับนโยบายไม่คืนเงินก่อน', 'error'); return; }
+  if (!$('#refundAgree').checked) { toast('กรุณายอมรับนโยบายและข้อกำหนดก่อน', 'error'); return; }
 
   btn.disabled = true;
   btn.innerHTML = '<span class="spinner spinner-sm"></span> กำลัง verify...';
