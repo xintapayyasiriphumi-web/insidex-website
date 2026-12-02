@@ -53,9 +53,12 @@
   --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fca5a5' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
 }
 
-/* Canvas: one neutral with a slight tone shift at the top, like the base skin */
+/* Canvas: a winter night — pine-dark at the top, a faint warm light behind the hero banner */
 :root[data-theme="christmas"] .page-bg {
-  background: linear-gradient(180deg, #0a1211 0%, var(--bg) 520px);
+  background:
+    radial-gradient(42% 38% at 78% 22%, rgba(220, 38, 38, .09), transparent 70%),
+    radial-gradient(36% 30% at 8% 4%, rgba(22, 101, 52, .14), transparent 70%),
+    linear-gradient(180deg, #0b1614 0%, #070d0e 420px, var(--bg) 900px);
 }
 
 /* Christmas mark: red recolour of the INSIDEX logo with snow and a Santa hat
@@ -65,78 +68,120 @@
   content: url("../assets/img/logo-christmas.webp");
 }
 
-/* ── Decorations (behind content, never clickable) ── */
+/* ── Snowfall (behind content, never clickable) ── */
 .xm-deco {
   position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
 }
-.xm-deco svg { position: absolute; display: block; height: auto; }
+.xm-snowfall { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
-/* Snow: two tiled dot layers that each slide down exactly one tile, so the loop is seamless */
-.xm-snow {
-  position: absolute; left: 0; right: 0; top: -300px; height: calc(100% + 300px);
-  background-image:
-    radial-gradient(circle at 22px 38px, rgba(255, 255, 255, .85) 0 1.6px, transparent 2.2px),
-    radial-gradient(circle at 96px 12px, rgba(255, 255, 255, .6) 0 1.2px, transparent 1.8px),
-    radial-gradient(circle at 168px 84px, rgba(255, 255, 255, .8) 0 1.8px, transparent 2.4px),
-    radial-gradient(circle at 54px 150px, rgba(255, 255, 255, .55) 0 1.1px, transparent 1.7px),
-    radial-gradient(circle at 204px 196px, rgba(255, 255, 255, .75) 0 1.5px, transparent 2.1px),
-    radial-gradient(circle at 130px 252px, rgba(255, 255, 255, .6) 0 1.3px, transparent 1.9px),
-    radial-gradient(circle at 12px 270px, rgba(255, 255, 255, .7) 0 1.4px, transparent 2px);
-  background-size: 240px 300px;
-  opacity: .5;
+/* ── String lights under the nav ──
+   theme.js draws the wire and places one <i class="xm-bulb"> per scallop.
+   Four colours blink on their own phase, like a real light string; opacity only. */
+.xm-lights {
+  position: absolute; left: 0; right: 0; top: 100%; height: 40px;
+  margin-top: -1px; pointer-events: none; z-index: 1;
 }
-.xm-snow-near {
-  top: -220px; height: calc(100% + 220px);
-  background-size: 170px 220px;
-  background-position: 60px 40px;
-  opacity: .7;
+.xm-wire { position: absolute; left: 0; top: 0; width: 100%; height: 23px; overflow: visible; }
+.xm-wire path { fill: none; stroke: #2c3b33; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.xm-bulb {
+  position: absolute; width: 8px; height: 15px; margin-left: -4px; margin-top: -1px;
+  transform-origin: 50% 0; rotate: var(--tilt, 0deg);
 }
+.xm-bulb::before {   /* socket */
+  content: ""; position: absolute; left: 1.5px; top: 0; width: 5px; height: 4.5px;
+  border-radius: 1px 1px 0 0; background: linear-gradient(90deg, #26302b, #47524b 50%, #26302b);
+}
+.xm-bulb::after {    /* glass */
+  content: ""; position: absolute; left: 0; top: 4px; width: 8px; height: 11px;
+  border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%;
+  background: radial-gradient(circle at 38% 32%, #fff 0 10%, var(--c1) 38%, var(--c2) 100%);
+  box-shadow: 0 0 5px 1px var(--c1), 0 2px 16px 5px var(--glow-c);
+}
+.xm-c0 { --c1: #ff6b5e; --c2: #c81e1e; --glow-c: rgba(255, 70, 60, .45); }
+.xm-c1 { --c1: #ffd36e; --c2: #d99a12; --glow-c: rgba(255, 196, 70, .42); }
+.xm-c2 { --c1: #6ff0a0; --c2: #15803d; --glow-c: rgba(74, 222, 128, .38); }
+.xm-c3 { --c1: #fff4dc; --c2: #e6c98e; --glow-c: rgba(255, 240, 210, .4); }
 
-/* Hanging baubles, top right */
-.xm-baubles { top: calc(var(--nav-h) + var(--strip-h)); right: 18px; width: clamp(84px, 11vw, 150px); opacity: .8; }
-.xm-baubles line { stroke: #d6d3d1; stroke-width: 1; opacity: .5; }
-.xm-b { transform-box: view-box; }
-.xm-b1 { transform-origin: 28px 0; }
-.xm-b2 { transform-origin: 76px 0; }
-.xm-b3 { transform-origin: 120px 0; }
-
-/* Holly, top left */
-.xm-holly { top: calc(var(--nav-h) + var(--strip-h) + 6px); left: 0; width: clamp(60px, 8vw, 110px); opacity: .55; }
-
-/* Little tree, bottom left */
-.xm-tree { left: 16px; bottom: 14px; width: clamp(40px, 4.6vw, 60px); opacity: .9; }
-
+/* Two big glass baubles hanging off the ends of the string (wide screens only) */
+.xm-hang { position: absolute; width: 0; transform-origin: 0 0; }
+.xm-hang::before {   /* thread */
+  content: ""; position: absolute; left: -.5px; top: 0; width: 1px; height: var(--len);
+  background: linear-gradient(180deg, #59665e, #9aa59e);
+}
+.xm-hang i {
+  position: absolute; left: calc(var(--size) / -2); top: var(--len);
+  width: var(--size); height: var(--size); border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 30%, rgba(255, 255, 255, .85) 0 6%, rgba(255, 255, 255, 0) 22%),
+    radial-gradient(circle at 50% 50%, var(--b1) 0%, var(--b2) 70%, var(--b3) 100%);
+  box-shadow: inset -4px -6px 12px rgba(0, 0, 0, .35), 0 10px 24px -8px rgba(0, 0, 0, .6);
+}
+.xm-hang i::before { /* cap */
+  content: ""; position: absolute; left: 50%; top: -5px; width: 10px; height: 7px; margin-left: -5px;
+  border-radius: 2px; background: linear-gradient(90deg, #8a6a1c, #f5d27a 45%, #a37c1f);
+}
+.xm-hang-l { --len: 46px; --size: 30px; --b1: #ef4444; --b2: #b91c1c; --b3: #5f1010; }
+.xm-hang-r { --len: 82px; --size: 38px; --b1: #fcd34d; --b2: #d4a72c; --b3: #6b4d0b; }
+@media (max-width: 1360px) { .xm-hang { display: none; } }
 @media (max-width: 640px) {
-  .xm-baubles { opacity: .5; right: 8px; }
-  .xm-holly { opacity: .35; }
-  .xm-tree { opacity: .6; }
-  .xm-snow { opacity: .3; }
-  .xm-snow-near { opacity: .45; }
+  .xm-bulb { scale: .85; }
 }
 
-/* Motion: transform only (compositor).
-   Snow falls for everyone (slow, linear, no flashing): many Windows PCs report reduced
-   motion just because "Animation effects" is off, and frozen snow reads as a broken page.
-   Each layer falls exactly one tile per loop (seamless) and drifts sideways on `translate`,
-   which composes with the `transform` fall. The baubles and star still respect reduced motion. */
-.xm-snow { left: -24px; right: -24px; will-change: transform; animation: xm-fall 18s linear infinite, xm-drift 7s ease-in-out infinite alternate; }
-.xm-snow-near { animation: xm-fall-near 8s linear infinite, xm-drift 4.6s ease-in-out -2s infinite alternate; }
-@keyframes xm-drift { from { translate: -14px 0; } to { translate: 14px 0; } }
-/* base.css stops every animation under reduced motion with !important; let the snow through */
-@media (prefers-reduced-motion: reduce) {
-  .xm-deco .xm-snow { animation-duration: 18s, 7s !important; animation-iteration-count: infinite !important; }
-  .xm-deco .xm-snow-near { animation-duration: 8s, 4.6s !important; }
+/* ── Hero banner wrapped like a gift: satin sash across the top-right corner + bow ── */
+.xm-sash {
+  position: absolute; z-index: 2; pointer-events: none;
+  top: 46px; right: -74px; width: 260px; height: 20px;
+  transform: rotate(45deg);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .22), transparent 38%, transparent 70%, rgba(0, 0, 0, .25)),
+    linear-gradient(90deg, #991b1b, #dc2626 30%, #ef4444 50%, #dc2626 70%, #991b1b);
+  border-block: 1.5px solid #f5c451;
+  box-shadow: 0 4px 10px -2px rgba(0, 0, 0, .55);
 }
+.xm-bow {
+  --bw: clamp(92px, 8.6vw, 120px);
+  position: absolute; z-index: 3; pointer-events: none;
+  top: calc(56px - var(--bw) * .358); right: calc(56px - var(--bw) * .5); width: var(--bw); height: auto;
+  transform: rotate(32deg); transform-origin: 50% 45%;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .5));
+}
+
+/* ── Primary buttons: a faint candy-cane stripe that slides on hover ── */
+:root[data-theme="christmas"] .btn-primary {
+  background:
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, .09) 0 9px, transparent 9px 18px) 0 0 / 25.46px 25.46px,
+    var(--ac);
+}
+:root[data-theme="christmas"] .btn-primary:hover:not([disabled]) {
+  background:
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, .11) 0 9px, transparent 9px 18px) 0 0 / 25.46px 25.46px,
+    var(--ac-dim);
+}
+
+/* ── Footer: moonlit snowy ridge (theme.js adds it as the footer's first child) ── */
+:root[data-theme="christmas"] .footer { border-top: 0; padding-top: 0; margin-top: clamp(24px, 4vw, 56px); }
+.xm-scene { position: relative; height: clamp(130px, 14vw, 210px); margin-bottom: clamp(28px, 4vw, 48px); pointer-events: none; }
+.xm-scene svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.xm-crest { fill: none; stroke: #e6eef4; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.xm-win { fill: #ffcf73; filter: drop-shadow(0 0 4px rgba(255, 196, 90, .9)); }
+
+/* Motion: opacity / transform only.
+   Bulbs blink and the scene twinkles only without reduced motion; the snow canvas
+   is handled in theme.js. */
 @media (prefers-reduced-motion: no-preference) {
-  .xm-b { animation: xm-sway 5s ease-in-out infinite; }
-  .xm-b2 { animation-duration: 6.2s; animation-delay: -1.8s; }
-  .xm-b3 { animation-duration: 4.4s; animation-delay: -3s; }
+  .xm-bulb { animation: xm-blink 3.2s ease-in-out var(--d, 0s) infinite; }
+  .xm-hang { animation: xm-sway 5.5s ease-in-out infinite; }
+  .xm-hang-r { animation-duration: 6.8s; animation-delay: -2.4s; }
+  .xm-tl { animation: xm-blink 2.6s ease-in-out infinite; }
+  .xm-tl:nth-of-type(2n) { animation-delay: -1.3s; }
+  .xm-tl:nth-of-type(3n) { animation-delay: -.7s; animation-duration: 3.4s; }
   .xm-star { animation: xm-twinkle 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  :root[data-theme="christmas"] .btn-primary:hover:not([disabled]) { animation: xm-candy .9s linear infinite; }
 }
-@keyframes xm-fall { to { transform: translateY(300px); } }
-@keyframes xm-fall-near { to { transform: translateY(220px); } }
-@keyframes xm-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
-@keyframes xm-twinkle { 50% { transform: scale(.82); opacity: .75; } }
+@keyframes xm-blink { 0%, 100% { opacity: 1; } 45% { opacity: 1; } 60% { opacity: .32; } 80% { opacity: .9; } }
+@keyframes xm-sway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes xm-twinkle { 50% { transform: scale(.8); opacity: .7; } }
+@keyframes xm-candy { to { background-position: 25.46px 0, 0 0; } }
 
 /* ── Snow caps: lumpy snow resting on the top edge of cards, buttons and frames ──
    theme.js puts one <span class="xm-cap"><i></i></span> in each host (Christmas only).

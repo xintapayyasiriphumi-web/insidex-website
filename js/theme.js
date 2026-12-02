@@ -43,50 +43,94 @@
       </svg>
     </div>`;
 
+  // Christmas: the canvas is the snowfall (js below); the scene, lights and bow are added per host
   const CHRISTMAS_DECO = `
     <div class="xm-deco" data-deco="christmas" aria-hidden="true">
-      <div class="xm-snow"></div>
-      <div class="xm-snow xm-snow-near"></div>
-      <svg class="xm-holly" viewBox="0 0 120 100" focusable="false">
-        <path fill="#166534" d="M2 14l10 2 3-9 7 8 8-6 1 10 10-1-4 9 9 5-9 4 3 10-10-2-3 9-7-8-8 6-1-10-10 1 4-9z" transform="rotate(-8 30 30)"/>
-        <path fill="#15803d" d="M44 44l10-3 1-10 8 6 8-6 2 10 10 1-5 9 7 7-10 2 0 10-9-4-6 8-4-9-10 2 2-10-9-5z"/>
-        <circle cx="42" cy="38" r="5.5" fill="#dc2626"/>
-        <circle cx="52" cy="33" r="5" fill="#ef4444"/>
-        <circle cx="50" cy="44" r="4.5" fill="#b91c1c"/>
-        <circle cx="40.5" cy="36.5" r="1.4" fill="#fff" opacity=".6"/>
-        <circle cx="50.5" cy="31.5" r="1.3" fill="#fff" opacity=".6"/>
-      </svg>
-      <svg class="xm-baubles" viewBox="0 0 150 110" focusable="false">
-        <g class="xm-b xm-b1">
-          <line x1="28" y1="0" x2="28" y2="46"/>
-          <rect x="24" y="44" width="8" height="5" rx="1" fill="#d4a72c"/>
-          <circle cx="28" cy="61" r="13" fill="#dc2626"/>
-          <ellipse cx="23" cy="56" rx="3.5" ry="2.2" fill="#fff" opacity=".35"/>
+      <canvas class="xm-snowfall"></canvas>
+    </div>`;
+
+  // Footer: moonlit snowy ridge with pines, a lit cabin and one decorated tree
+  const XM_PINE = `
+    <symbol id="xm-pine" viewBox="0 0 40 60">
+      <path fill="#0b221b" d="M20 20L37 47H3z"/>
+      <path fill="#0e2a21" d="M20 10L33 31H7z"/>
+      <path fill="#113226" d="M20 1L30 18H10z"/>
+      <rect x="18" y="46" width="4" height="9" fill="#24170f"/>
+      <path fill="#e8f0f6" d="M3 47h34l-2.4-2.6c-4 1.4-8.6.6-11.6 1.6-3.4-1.2-8.4-.4-12-1.8zM7 31h26l-2-2.4c-3.4 1.2-7 .4-9.6 1.4-2.8-1-6.6-.2-9.8-1.4zM10 18h20l-1.6-2c-2.8.9-5.6.3-7.8 1.1-2.4-.8-5-.2-7.6-1.1zM20 1l3.6 6.1c-1.2.8-2.4.3-3.6 1-1.2-.7-2.4-.2-3.6-1z"/>
+    </symbol>`;
+  const XM_SCENE = `
+    <div class="xm-scene" aria-hidden="true">
+      <svg viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" focusable="false">
+        <defs>
+          ${XM_PINE}
+          <radialGradient id="xm-moonglow"><stop offset="0" stop-color="#f6ecd0" stop-opacity=".26"/><stop offset="1" stop-color="#f6ecd0" stop-opacity="0"/></radialGradient>
+          <linearGradient id="xm-hill-mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3d48"/><stop offset="1" stop-color="#0b1316"/></linearGradient>
+          <linearGradient id="xm-hill-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4c58"/><stop offset=".45" stop-color="#121c21"/><stop offset="1" stop-color="#05090a"/></linearGradient>
+        </defs>
+        <circle cx="790" cy="48" r="48" fill="url(#xm-moonglow)"/>
+        <circle cx="790" cy="48" r="16" fill="#f3e9cf"/>
+        <circle cx="795" cy="44" r="14" fill="#e2d6b6" opacity=".35"/>
+        <path fill="#0d1a17" d="M0 100C110 80 210 76 320 90S520 104 640 86 860 66 980 82 1130 98 1200 82V170H0z"/>
+        <g opacity=".7">
+          <use href="#xm-pine" x="70" y="60" width="20" height="30"/>
+          <use href="#xm-pine" x="94" y="68" width="14" height="21"/>
+          <use href="#xm-pine" x="340" y="68" width="16" height="24"/>
+          <use href="#xm-pine" x="700" y="50" width="20" height="30"/>
+          <use href="#xm-pine" x="724" y="57" width="14" height="21"/>
+          <use href="#xm-pine" x="1040" y="62" width="18" height="27"/>
+          <use href="#xm-pine" x="1062" y="71" width="13" height="20"/>
         </g>
-        <g class="xm-b xm-b2">
-          <line x1="76" y1="0" x2="76" y2="72"/>
-          <rect x="72.5" y="70" width="7" height="4.5" rx="1" fill="#d4a72c"/>
-          <circle cx="76" cy="84" r="10" fill="#15803d"/>
-          <ellipse cx="72" cy="80" rx="2.8" ry="1.8" fill="#fff" opacity=".35"/>
+        <path fill="url(#xm-hill-mid)" d="M0 124C140 108 260 112 380 120S620 130 760 116 1000 104 1120 116 1180 122 1200 118V170H0z"/>
+        <path class="xm-crest" opacity=".4" d="M0 124C140 108 260 112 380 120S620 130 760 116 1000 104 1120 116 1180 122 1200 118"/>
+        <g transform="translate(392 82) scale(1.25)">
+          <rect x="24" y="0" width="5" height="10" fill="#1c1410"/>
+          <rect x="2" y="12" width="36" height="20" fill="#1a120e"/>
+          <path fill="#e9f1f7" d="M-4 14L20-1 44 14l-2.4 1.4c-2-.8-4 .3-6 0-2 .6-4-.4-6 .2-3 .5-6-.4-9 .2-3-.5-6 .3-9-.2-2 .4-4-.4-6 .2z"/>
+          <rect class="xm-win" x="7" y="17" width="8" height="7" rx="1"/>
+          <rect class="xm-win" x="24" y="17" width="8" height="7" rx="1"/>
+          <path fill="#e9f1f7" d="M0 32h40l-1-2c-3 1-6 0-9 .6-4-.6-8 .3-12-.3-4 .6-8-.3-12 .2-2 .3-4-.2-6 0z"/>
         </g>
-        <g class="xm-b xm-b3">
-          <line x1="120" y1="0" x2="120" y2="28"/>
-          <rect x="116.5" y="26" width="7" height="4.5" rx="1" fill="#d4a72c"/>
-          <circle cx="120" cy="41" r="11.5" fill="#fbbf24"/>
-          <ellipse cx="115.5" cy="36.5" rx="3" ry="2" fill="#fff" opacity=".4"/>
+        <use href="#xm-pine" x="190" y="68" width="30" height="45"/>
+        <use href="#xm-pine" x="218" y="82" width="20" height="30"/>
+        <use href="#xm-pine" x="880" y="62" width="32" height="48"/>
+        <g transform="translate(568 38) scale(1.333)">
+          <use href="#xm-pine" x="0" y="0" width="48" height="72"/>
+          <circle class="xm-tl" cx="19" cy="18" r="1.6" fill="#ff5a4f"/>
+          <circle class="xm-tl" cx="29" cy="25" r="1.6" fill="#ffd166"/>
+          <circle class="xm-tl" cx="14" cy="33" r="1.7" fill="#4ade80"/>
+          <circle class="xm-tl" cx="25" cy="37" r="1.7" fill="#ff5a4f"/>
+          <circle class="xm-tl" cx="35" cy="45" r="1.8" fill="#ffd166"/>
+          <circle class="xm-tl" cx="10" cy="50" r="1.8" fill="#fff1d6"/>
+          <circle class="xm-tl" cx="22" cy="52" r="1.8" fill="#4ade80"/>
+          <path class="xm-star" fill="#ffd166" d="M24-6l2.2 4.5 5 .7-3.6 3.5.9 4.9L24 5.3l-4.5 2.3.9-4.9-3.6-3.5 5-.7z"/>
         </g>
-      </svg>
-      <svg class="xm-tree" viewBox="0 0 64 80" focusable="false">
-        <path fill="#166534" d="M32 12l17 22h-8l14 18h-10l15 20H4l15-20H9l14-18h-8z"/>
-        <rect x="27.5" y="72" width="9" height="7" fill="#78350f"/>
-        <circle cx="26" cy="32" r="2.6" fill="#ef4444"/>
-        <circle cx="38" cy="46" r="2.6" fill="#fbbf24"/>
-        <circle cx="22" cy="58" r="2.6" fill="#fbbf24"/>
-        <circle cx="42" cy="63" r="2.6" fill="#ef4444"/>
-        <circle cx="31" cy="52" r="2.2" fill="#f8fafc"/>
-        <path class="xm-star" fill="#fbbf24" d="M32 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L32 14.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/>
+        <g class="xm-gifts">
+          <rect x="574" y="112" width="15" height="13" rx="1" fill="#dc2626"/><path fill="#f5c451" d="M580 112h3v13h-3zM574 117h15v2.6h-15z"/>
+          <rect x="606" y="116" width="13" height="10" rx="1" fill="#15803d"/><path fill="#fca5a5" d="M611.2 116h2.6v10h-2.6z"/>
+          <rect x="590" y="118" width="11" height="8" rx="1" fill="#f5c451"/><path fill="#b91c1c" d="M594.4 118h2.2v8h-2.2z"/>
+        </g>
+        <path fill="url(#xm-hill-front)" d="M0 146C170 136 330 140 480 146S760 154 930 142 1130 138 1200 144V170H0z"/>
+        <path class="xm-crest" opacity=".7" d="M0 146C170 136 330 140 480 146S760 154 930 142 1130 138 1200 144"/>
+        <use href="#xm-pine" x="20" y="86" width="40" height="60"/>
+        <use href="#xm-pine" x="1110" y="80" width="44" height="66"/>
+        <use href="#xm-pine" x="1150" y="102" width="28" height="42"/>
       </svg>
     </div>`;
+
+  // Hero banner: a satin sash across the top-right corner with a bow on it (inside the frame)
+  const XM_BOW = `
+    <span class="xm-sash" aria-hidden="true"></span>
+    <svg class="xm-bow" viewBox="0 0 120 96" aria-hidden="true" focusable="false">
+      <path fill="#991b1b" d="M55 44C49 59 41 72 32 87l11-4 4 10c6-16 10-31 14-47z"/>
+      <path fill="#b91c1c" d="M65 44c6 15 14 28 23 43l-11-4-4 10c-6-16-10-31-14-47z"/>
+      <path fill="#dc2626" stroke="#f5c451" stroke-width="1.4" d="M60 42C40 10 6 8 9 31c2 18 31 19 51 11z"/>
+      <path fill="#dc2626" stroke="#f5c451" stroke-width="1.4" d="M60 42c20-32 54-34 51-11-2 18-31 19-51 11z"/>
+      <path fill="#7f1d1d" opacity=".75" d="M60 42C45 25 24 21 21 31c4 8 22 13 39 11zM60 42c15-17 36-21 39-11-4 8-22 13-39 11z"/>
+      <path fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="2" stroke-linecap="round" d="M18 21c8-8 19-6 27 3M102 21c-8-8-19-6-27 3"/>
+      <ellipse cx="60" cy="43" rx="10" ry="9" fill="#ef4444" stroke="#f5c451" stroke-width="1.4"/>
+      <ellipse cx="57" cy="40" rx="3.6" ry="2.4" fill="#fff" opacity=".4"/>
+    </svg>`;
+
   const DECO = { halloween: HALLOWEEN_DECO, christmas: CHRISTMAS_DECO };
 
   // Christmas: snow resting on the top edge of a few landmarks only (not every card).
@@ -139,13 +183,155 @@
     capObserver.observe(document.body, { childList: true, subtree: true });
   }
 
+  // ── String lights hanging under the nav ──
+  // One wire scalloped between hooks, a bulb at the bottom of each scallop. Rebuilt when the
+  // width changes so the spacing stays even; two big baubles hang off the ends on wide screens.
+  let lightsEl = null;
+  let lightsRO = null;
+  let lightsW = 0;
+
+  function layoutLights() {
+    const W = Math.round(lightsEl.clientWidth);
+    if (!W || W === lightsW) return;
+    lightsW = W;
+    const small = W < 700;
+    const n = Math.max(6, Math.round(W / (small ? 42 : 58)));
+    const seg = W / n;
+    const sag = small ? 7 : 10;
+    let d = 'M0 1';
+    let bulbs = '';
+    for (let i = 0; i < n; i++) {
+      const xm = seg * (i + 0.5);
+      d += ` Q${xm.toFixed(1)} ${1 + sag * 2} ${(seg * (i + 1)).toFixed(1)} 1`;
+      const tilt = (i % 2 ? 1 : -1) * (5 + (i * 7) % 9);
+      const delay = -((i % 4) * 0.8 + (i * 0.37) % 0.6);
+      bulbs += `<i class="xm-bulb xm-c${i % 4}" style="left:${xm.toFixed(1)}px;top:${1 + sag}px;--tilt:${tilt}deg;--d:${delay.toFixed(2)}s"></i>`;
+    }
+    const hang = small ? '' :
+      `<span class="xm-hang xm-hang-l" style="left:${(seg * 0.5).toFixed(1)}px;top:${1 + sag}px"><i></i></span>` +
+      `<span class="xm-hang xm-hang-r" style="left:${(W - seg * 0.5).toFixed(1)}px;top:${1 + sag}px"><i></i></span>`;
+    lightsEl.innerHTML =
+      `<svg class="xm-wire" viewBox="0 0 ${W} ${sag * 2 + 3}" preserveAspectRatio="none" focusable="false"><path d="${d}"/></svg>${hang}${bulbs}`;
+  }
+
+  function lights(on) {
+    if (!on) {
+      lightsRO?.disconnect();
+      lightsRO = null;
+      lightsEl?.remove();
+      lightsEl = null;
+      lightsW = 0;
+      return;
+    }
+    const nav = document.getElementById('nav');
+    if (!nav || lightsEl) return;
+    lightsEl = document.createElement('div');
+    lightsEl.className = 'xm-lights';
+    lightsEl.setAttribute('aria-hidden', 'true');
+    nav.appendChild(lightsEl);
+    layoutLights();
+    lightsRO = new ResizeObserver(() => requestAnimationFrame(() => lightsEl && layoutLights()));
+    lightsRO.observe(lightsEl);
+  }
+
+  // ── Snowfall: one canvas, flakes at three depths ──
+  // Far flakes are small, slow and faint; near ones are larger soft discs that drift more.
+  // Falls for everyone (a frozen page reads as broken), but half as dense under reduced motion.
+  // Stops drawing while the tab is hidden.
+  let snowStop = null;
+
+  function snowfall(on) {
+    if (!on) { snowStop?.(); snowStop = null; return; }
+    const canvas = $('.xm-snowfall');
+    if (!canvas || snowStop) return;
+    const ctx = canvas.getContext('2d');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // A soft white dot, drawn once and stamped for every flake
+    const sprite = document.createElement('canvas');
+    sprite.width = sprite.height = 32;
+    const sctx = sprite.getContext('2d');
+    const grad = sctx.createRadialGradient(16, 16, 0, 16, 16, 16);
+    grad.addColorStop(0, 'rgba(255,255,255,1)');
+    grad.addColorStop(0.45, 'rgba(255,255,255,.85)');
+    grad.addColorStop(1, 'rgba(255,255,255,0)');
+    sctx.fillStyle = grad;
+    sctx.fillRect(0, 0, 32, 32);
+
+    let w = 0, h = 0, raf = 0, last = 0;
+    const flakes = [];
+    const make = (f, anywhere) => {
+      const z = Math.random();                   // 0 far → 1 near
+      f.z = z;
+      f.r = 0.7 + z * z * 3.2;
+      f.x = Math.random() * w;
+      f.y = anywhere ? Math.random() * h : -f.r * 3;
+      f.vy = 14 + z * 46 + Math.random() * 8;
+      f.ph = Math.random() * 6.283;
+      f.sp = 0.35 + Math.random() * 0.7;
+      f.amp = 4 + z * 20;
+      f.a = 0.28 + z * 0.6;
+      return f;
+    };
+    const size = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = innerWidth; h = innerHeight;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const target = Math.round(Math.min(160, (w * h) / 9500) * (reduce ? 0.5 : 1));
+      while (flakes.length < target) flakes.push(make({}, true));
+      flakes.length = target;
+    };
+    const frame = t => {
+      raf = requestAnimationFrame(frame);
+      const dt = Math.min(0.05, last ? (t - last) / 1000 : 0);
+      last = t;
+      const wind = Math.sin(t / 9000) * 12 + Math.sin(t / 3100) * 4;
+      ctx.clearRect(0, 0, w, h);
+      for (const f of flakes) {
+        f.y += f.vy * dt;
+        f.ph += f.sp * dt;
+        f.x += wind * (0.3 + f.z) * dt;
+        if (f.y > h + 10) make(f, false);
+        if (f.x < -20) f.x += w + 40; else if (f.x > w + 20) f.x -= w + 40;
+        const s = f.r * 2.6;
+        ctx.globalAlpha = f.a;
+        ctx.drawImage(sprite, f.x + Math.sin(f.ph) * f.amp - s / 2, f.y - s / 2, s, s);
+      }
+    };
+    const run = () => { cancelAnimationFrame(raf); last = 0; if (!document.hidden) raf = requestAnimationFrame(frame); };
+    size();
+    run();
+    addEventListener('resize', size);
+    document.addEventListener('visibilitychange', run);
+    snowStop = () => {
+      cancelAnimationFrame(raf);
+      removeEventListener('resize', size);
+      document.removeEventListener('visibilitychange', run);
+    };
+  }
+
+  // ── Footer scene + hero bow ──
+  function setPieces(on) {
+    document.querySelectorAll('.xm-scene, .xm-sash, .xm-bow').forEach(el => { if (!on) el.remove(); });
+    if (!on) return;
+    const footer = $('.footer');
+    if (footer && !footer.querySelector(':scope > .xm-scene')) footer.insertAdjacentHTML('afterbegin', XM_SCENE);
+    const frame = $('.hero .hv-frame');
+    if (frame && !frame.querySelector('.xm-bow')) frame.insertAdjacentHTML('beforeend', XM_BOW);
+  }
+
   function applyTheme(theme) {
     root.dataset.theme = theme;
     $('meta[name="theme-color"]')?.setAttribute('content', THEME_COLOR[theme]);
     // One decoration layer at a time; appended last so it paints above .page-bg (both fixed at z-index -1)
     document.querySelectorAll('[data-deco]').forEach(el => { if (el.dataset.deco !== theme) el.remove(); });
     if (DECO[theme] && !$(`[data-deco="${theme}"]`)) document.body.insertAdjacentHTML('beforeend', DECO[theme]);
-    snowCaps(theme === 'christmas');
+    const xmas = theme === 'christmas';
+    snowCaps(xmas);
+    snowfall(xmas);
+    lights(xmas);
+    setPieces(xmas);
   }
 
   // ?theme=halloween|christmas|default → preview this page load only: no API call, nothing cached
