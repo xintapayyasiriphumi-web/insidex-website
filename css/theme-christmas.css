@@ -127,6 +127,23 @@
   .xm-bulb { scale: .85; }
 }
 
+/* ── Discord card banner: the same winter night, a short light string, a snow ridge ── */
+:root[data-theme="christmas"] .dw-banner {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 62%, rgba(255, 255, 255, .55) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 41% 44%, rgba(255, 255, 255, .4) 0 .8px, transparent 1.4px),
+    radial-gradient(circle at 63% 70%, rgba(255, 255, 255, .5) 0 1.1px, transparent 1.7px),
+    radial-gradient(circle at 86% 52%, rgba(255, 255, 255, .45) 0 .9px, transparent 1.5px),
+    radial-gradient(circle at 31% 80%, rgba(255, 255, 255, .35) 0 .8px, transparent 1.4px),
+    radial-gradient(70% 120% at 85% 100%, rgba(220, 38, 38, .16), transparent 70%),
+    linear-gradient(180deg, #0c1a17 0%, #0b1513 100%);
+}
+:root[data-theme="christmas"] .dw-banner .xm-lights { top: 0; margin-top: 0; }
+:root[data-theme="christmas"] .dw-banner-tag { z-index: 2; }
+.xm-bridge { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 26px; display: block; }
+.xm-bridge path:first-child { fill: var(--bg-2); }   /* the card surface, so the ridge flows into it */
+
 /* ── Hero banner wrapped like a gift: satin sash across the top-right corner + bow ── */
 .xm-sash {
   position: absolute; z-index: 2; pointer-events: none;
