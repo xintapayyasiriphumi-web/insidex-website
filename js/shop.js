@@ -298,8 +298,9 @@ function renderProductCard(p, hot = false) {
         <p class="pcard-desc">${esc(p.description || '')}</p>
         <div class="pcard-foot">
           <div class="pcard-pricebox">
-            ${hasPromo(p) ? `<span class="pcard-promo">${wasHtml(p)}${promoChipHtml(p)}</span>` : ''}
-            <span class="pcard-price"><span class="cur">฿</span>${fmt(p.price)}</span>
+            ${soon ? '<span class="pcard-price">เร็วๆ นี้</span>'   // no price until launch
+              : `${hasPromo(p) ? `<span class="pcard-promo">${wasHtml(p)}${promoChipHtml(p)}</span>` : ''}
+            <span class="pcard-price"><span class="cur">฿</span>${fmt(p.price)}</span>`}
           </div>
           <span class="pcard-stock${out ? ' empty' : ''}">${stock}</span>
         </div>
@@ -863,7 +864,7 @@ const SHELF_GROUPS = [
 const SHELF_TONES = [
   [/max/i, 'max'], [/goat\s*pack/i, 'chrome'], [/elite/i, 'copper'],
   [/goat/i, 'goat'], [/plus/i, 'plus'], [/ultimate/i, 'ultimate'],
-  [/shx/i, 'shx'], [/internet/i, 'net'], [/support/i, 'support'],
+  [/shx/i, 'shx'], [/internet/i, 'net'], [/support/i, 'support'], [/athena/i, 'chrome'],
 ];
 const toneOf = name => (SHELF_TONES.find(([re]) => re.test(name || '')) || [, ''])[1];
 
