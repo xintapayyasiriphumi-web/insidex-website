@@ -60,7 +60,7 @@
     loadedAt = Date.now();
     try {
       const signal = typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(10000) : undefined;
-      const res = await fetch(`https://discord.com/api/guilds/${GUILD_ID}/widget.json`, { signal });
+      const res = await fetch(`https://discord.com/api/guilds/${GUILD_ID}/widget.json`, { signal, cache: 'no-store' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       const members = data.members || [];
@@ -78,6 +78,8 @@
   // (approximate_member_count, refreshed by Discord about every 5 min, CORS-open).
   // Every [data-disc-members] shows it; the last good value is kept for the next visit,
   // and if Discord does not answer the number already on the page stays.
+  // Both calls skip the browser cache: Discord caches 5 min and echoes the caller's origin
+  // without Vary: Origin, so a reply cached on www.insidex.online is refused on insidex.online.
   const INVITE = '7thT8xaRpw';
   const MEMBERS_POLL = 300000;
   let members = Number(store.get('ix_disc_members')) || 0;
@@ -92,7 +94,7 @@
     membersAt = Date.now();
     try {
       const signal = typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(10000) : undefined;
-      const res = await fetch(`https://discord.com/api/v10/invites/${INVITE}?with_counts=true`, { signal });
+      const res = await fetch(`https://discord.com/api/v10/invites/${INVITE}?with_counts=true`, { signal, cache: 'no-store' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       const n = data.guild?.id === GUILD_ID ? data.approximate_member_count : 0;
