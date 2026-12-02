@@ -74,12 +74,47 @@
     renderText();
   }
 
+  // Total members: widget.json has no member count, but the server's permanent invite does
+  // (approximate_member_count, refreshed by Discord about every 5 min, CORS-open).
+  // Every [data-disc-members] shows it; the last good value is kept for the next visit,
+  // and if Discord does not answer the number already on the page stays.
+  const INVITE = '7thT8xaRpw';
+  const MEMBERS_POLL = 300000;
+  let members = Number(store.get('ix_disc_members')) || 0;
+  let membersAt = 0;
+
+  function renderMembers() {
+    if (members > 0) $$('[data-disc-members]').forEach(el => { el.textContent = members.toLocaleString(); });
+  }
+
+  async function loadMembers() {
+    if (document.hidden) return;
+    membersAt = Date.now();
+    try {
+      const signal = typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(10000) : undefined;
+      const res = await fetch(`https://discord.com/api/v10/invites/${INVITE}?with_counts=true`, { signal });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const n = data.guild?.id === GUILD_ID ? data.approximate_member_count : 0;
+      if (n > 0) {
+        members = n;
+        store.set('ix_disc_members', String(n));
+      }
+    } catch { /* keep the last number */ }
+    renderMembers();
+  }
+
   renderText();
-  document.addEventListener('ix:lang', renderText);
+  renderMembers();
+  document.addEventListener('ix:lang', () => { renderText(); renderMembers(); });
 
   load();
+  loadMembers();
   setInterval(load, POLL);
+  setInterval(loadMembers, MEMBERS_POLL);
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && Date.now() - loadedAt >= POLL) load();
+    if (document.hidden) return;
+    if (Date.now() - loadedAt >= POLL) load();
+    if (Date.now() - membersAt >= MEMBERS_POLL) loadMembers();
   });
 })();
