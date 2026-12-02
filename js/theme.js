@@ -49,7 +49,10 @@
       <canvas class="xm-snowfall"></canvas>
     </div>`;
 
-  // Footer: moonlit snowy ridge with pines, a lit cabin and one decorated tree
+  // Footer: a quiet snowy horizon — two ridges, a few pines and one lit tree in the middle.
+  // The ridges stretch to any width (preserveAspectRatio="none", fixed 96px height, so a
+  // viewBox y is a pixel); each tree is its own small SVG pinned to the ridge at a % of the
+  // width, so nothing is ever cropped or squashed.
   const XM_PINE = `
     <symbol id="xm-pine" viewBox="0 0 40 60">
       <path fill="#0b221b" d="M20 20L37 47H3z"/>
@@ -58,63 +61,31 @@
       <rect x="18" y="46" width="4" height="9" fill="#24170f"/>
       <path fill="#e8f0f6" d="M3 47h34l-2.4-2.6c-4 1.4-8.6.6-11.6 1.6-3.4-1.2-8.4-.4-12-1.8zM7 31h26l-2-2.4c-3.4 1.2-7 .4-9.6 1.4-2.8-1-6.6-.2-9.8-1.4zM10 18h20l-1.6-2c-2.8.9-5.6.3-7.8 1.1-2.4-.8-5-.2-7.6-1.1zM20 1l3.6 6.1c-1.2.8-2.4.3-3.6 1-1.2-.7-2.4-.2-3.6-1z"/>
     </symbol>`;
+  // [left %, width px, ridge y at that x]
+  const XM_PINES = [[6, 26, 60.2], [9, 16, 58.5], [25, 20, 53.9], [75, 18, 66], [93, 28, 60.6], [96, 17, 58.6]];
+  const xmTree = (left, w, y, inner, vb = '0 0 40 60') =>
+    `<svg class="xm-p" viewBox="${vb}" style="left:${left}%;bottom:${(97 - y).toFixed(1)}px;--w:${w}px" focusable="false">${inner}</svg>`;
   const XM_SCENE = `
     <div class="xm-scene" aria-hidden="true">
-      <svg viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" focusable="false">
+      <svg class="xm-hills" viewBox="0 0 1200 96" preserveAspectRatio="none" focusable="false">
         <defs>
           ${XM_PINE}
-          <radialGradient id="xm-moonglow"><stop offset="0" stop-color="#f6ecd0" stop-opacity=".26"/><stop offset="1" stop-color="#f6ecd0" stop-opacity="0"/></radialGradient>
-          <linearGradient id="xm-hill-mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3d48"/><stop offset="1" stop-color="#0b1316"/></linearGradient>
-          <linearGradient id="xm-hill-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4c58"/><stop offset=".45" stop-color="#121c21"/><stop offset="1" stop-color="#05090a"/></linearGradient>
+          <linearGradient id="xm-hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26343d"/><stop offset="1" stop-color="#05090a"/></linearGradient>
         </defs>
-        <circle cx="790" cy="48" r="48" fill="url(#xm-moonglow)"/>
-        <circle cx="790" cy="48" r="16" fill="#f3e9cf"/>
-        <circle cx="795" cy="44" r="14" fill="#e2d6b6" opacity=".35"/>
-        <path fill="#0d1a17" d="M0 100C110 80 210 76 320 90S520 104 640 86 860 66 980 82 1130 98 1200 82V170H0z"/>
-        <g opacity=".7">
-          <use href="#xm-pine" x="70" y="60" width="20" height="30"/>
-          <use href="#xm-pine" x="94" y="68" width="14" height="21"/>
-          <use href="#xm-pine" x="340" y="68" width="16" height="24"/>
-          <use href="#xm-pine" x="700" y="50" width="20" height="30"/>
-          <use href="#xm-pine" x="724" y="57" width="14" height="21"/>
-          <use href="#xm-pine" x="1040" y="62" width="18" height="27"/>
-          <use href="#xm-pine" x="1062" y="71" width="13" height="20"/>
-        </g>
-        <path fill="url(#xm-hill-mid)" d="M0 124C140 108 260 112 380 120S620 130 760 116 1000 104 1120 116 1180 122 1200 118V170H0z"/>
-        <path class="xm-crest" opacity=".4" d="M0 124C140 108 260 112 380 120S620 130 760 116 1000 104 1120 116 1180 122 1200 118"/>
-        <g transform="translate(392 82) scale(1.25)">
-          <rect x="24" y="0" width="5" height="10" fill="#1c1410"/>
-          <rect x="2" y="12" width="36" height="20" fill="#1a120e"/>
-          <path fill="#e9f1f7" d="M-4 14L20-1 44 14l-2.4 1.4c-2-.8-4 .3-6 0-2 .6-4-.4-6 .2-3 .5-6-.4-9 .2-3-.5-6 .3-9-.2-2 .4-4-.4-6 .2z"/>
-          <rect class="xm-win" x="7" y="17" width="8" height="7" rx="1"/>
-          <rect class="xm-win" x="24" y="17" width="8" height="7" rx="1"/>
-          <path fill="#e9f1f7" d="M0 32h40l-1-2c-3 1-6 0-9 .6-4-.6-8 .3-12-.3-4 .6-8-.3-12 .2-2 .3-4-.2-6 0z"/>
-        </g>
-        <use href="#xm-pine" x="190" y="68" width="30" height="45"/>
-        <use href="#xm-pine" x="218" y="82" width="20" height="30"/>
-        <use href="#xm-pine" x="880" y="62" width="32" height="48"/>
-        <g transform="translate(568 38) scale(1.333)">
-          <use href="#xm-pine" x="0" y="0" width="48" height="72"/>
-          <circle class="xm-tl" cx="19" cy="18" r="1.6" fill="#ff5a4f"/>
-          <circle class="xm-tl" cx="29" cy="25" r="1.6" fill="#ffd166"/>
-          <circle class="xm-tl" cx="14" cy="33" r="1.7" fill="#4ade80"/>
-          <circle class="xm-tl" cx="25" cy="37" r="1.7" fill="#ff5a4f"/>
-          <circle class="xm-tl" cx="35" cy="45" r="1.8" fill="#ffd166"/>
-          <circle class="xm-tl" cx="10" cy="50" r="1.8" fill="#fff1d6"/>
-          <circle class="xm-tl" cx="22" cy="52" r="1.8" fill="#4ade80"/>
-          <path class="xm-star" fill="#ffd166" d="M24-6l2.2 4.5 5 .7-3.6 3.5.9 4.9L24 5.3l-4.5 2.3.9-4.9-3.6-3.5 5-.7z"/>
-        </g>
-        <g class="xm-gifts">
-          <rect x="574" y="112" width="15" height="13" rx="1" fill="#dc2626"/><path fill="#f5c451" d="M580 112h3v13h-3zM574 117h15v2.6h-15z"/>
-          <rect x="606" y="116" width="13" height="10" rx="1" fill="#15803d"/><path fill="#fca5a5" d="M611.2 116h2.6v10h-2.6z"/>
-          <rect x="590" y="118" width="11" height="8" rx="1" fill="#f5c451"/><path fill="#b91c1c" d="M594.4 118h2.2v8h-2.2z"/>
-        </g>
-        <path fill="url(#xm-hill-front)" d="M0 146C170 136 330 140 480 146S760 154 930 142 1130 138 1200 144V170H0z"/>
-        <path class="xm-crest" opacity=".7" d="M0 146C170 136 330 140 480 146S760 154 930 142 1130 138 1200 144"/>
-        <use href="#xm-pine" x="20" y="86" width="40" height="60"/>
-        <use href="#xm-pine" x="1110" y="80" width="44" height="66"/>
-        <use href="#xm-pine" x="1150" y="102" width="28" height="42"/>
+        <path fill="#0c1715" d="M0 52C260 34 520 38 760 46S1060 40 1200 36V96H0z"/>
+        <path fill="url(#xm-hill)" d="M0 64C240 50 420 52 600 60S960 70 1200 56V96H0z"/>
+        <path class="xm-crest" d="M0 64C240 50 420 52 600 60S960 70 1200 56"/>
       </svg>
+      ${XM_PINES.map(([l, w, y]) => xmTree(l, w, y, '<use href="#xm-pine"/>')).join('')}
+      ${xmTree(50, 46, 60, `
+        <use href="#xm-pine" width="48" height="72"/>
+        <circle class="xm-tl" cx="19" cy="18" r="1.6" fill="#ff5a4f"/>
+        <circle class="xm-tl" cx="29" cy="26" r="1.6" fill="#ffd166"/>
+        <circle class="xm-tl" cx="15" cy="34" r="1.7" fill="#4ade80"/>
+        <circle class="xm-tl" cx="33" cy="44" r="1.8" fill="#ff5a4f"/>
+        <circle class="xm-tl" cx="11" cy="50" r="1.8" fill="#ffd166"/>
+        <circle class="xm-tl" cx="24" cy="52" r="1.8" fill="#fff1d6"/>
+        <path class="xm-star" fill="#ffd166" d="M24-6l2.2 4.5 5 .7-3.6 3.5.9 4.9L24 5.3l-4.5 2.3.9-4.9-3.6-3.5 5-.7z"/>`, '0 -8 48 80')}
     </div>`;
 
   // Hero banner: a satin sash across the top-right corner with a bow on it (inside the frame)

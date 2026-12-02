@@ -158,12 +158,16 @@
     var(--ac-dim);
 }
 
-/* ── Footer: moonlit snowy ridge (theme.js adds it as the footer's first child) ── */
+/* ── Footer: a quiet snowy horizon (theme.js adds it as the footer's first child) ── */
 :root[data-theme="christmas"] .footer { border-top: 0; padding-top: 0; margin-top: clamp(24px, 4vw, 56px); }
-.xm-scene { position: relative; height: clamp(130px, 14vw, 210px); margin-bottom: clamp(28px, 4vw, 48px); pointer-events: none; }
-.xm-scene svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.xm-crest { fill: none; stroke: #e6eef4; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
-.xm-win { fill: #ffcf73; filter: drop-shadow(0 0 4px rgba(255, 196, 90, .9)); }
+.xm-scene { position: relative; height: 96px; margin-bottom: clamp(24px, 3vw, 40px); pointer-events: none; }
+.xm-hills { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.xm-crest { fill: none; stroke: #e6eef4; stroke-width: 1.5; stroke-opacity: .55; vector-effect: non-scaling-stroke; }
+/* Trees sit on the ridge: --w is the width, the negative margin drops the empty foot of the viewBox */
+.xm-p { position: absolute; width: var(--w); height: auto; overflow: visible; translate: -50% 0; margin-bottom: calc(var(--w) * -.125); }
+@media (max-width: 640px) {
+  .xm-p { width: calc(var(--w) * .8); margin-bottom: calc(var(--w) * -.1); }
+}
 
 /* Motion: opacity / transform only.
    Bulbs blink and the scene twinkles only without reduced motion; the snow canvas
