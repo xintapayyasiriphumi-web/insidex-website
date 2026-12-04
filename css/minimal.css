@@ -156,3 +156,65 @@
 
 /* ── The shop / checkout modal keeps body type ──── */
 .modal .btn { font-family: var(--font-body); font-style: normal; clip-path: none; }
+
+/* ══ Store polish: same look, easier to buy from ═══ */
+.nw { white-space: nowrap; }
+
+/* Buy button on shelf cards: quiet until the card is hovered, solid on the HOT pick */
+.shelf-buy { width: 100%; margin-top: 12px; }
+.shelf-item:hover .shelf-buy.btn-ghost { background: var(--ac); border-color: transparent; color: #fff; }
+.shelf-item.is-hot .shelf-buy { grid-column: 2; grid-row: 5; justify-self: end; align-self: end; width: auto; min-width: 160px; height: 46px; margin: 0; }
+
+/* SupportX closes its group alone, so it takes the whole row instead of leaving three empty cells */
+.shelf-grid:not(.is-pinned) > .shelf-item[data-tone="support"]:last-child {
+  grid-column: 1 / -1;
+  display: grid; grid-template-columns: 180px minmax(0, 1fr) auto; grid-template-rows: 1fr auto auto 1fr;
+  column-gap: 24px; align-items: center;
+}
+.shelf-grid > .shelf-item[data-tone="support"]:last-child:not(:only-child) .shelf-img { grid-column: 1; grid-row: 1 / -1; margin: 0; }
+.shelf-grid > .shelf-item[data-tone="support"]:last-child:not(:only-child) .shelf-label { grid-column: 2; grid-row: 2; align-self: end; font-size: 20px; }
+.shelf-grid > .shelf-item[data-tone="support"]:last-child:not(:only-child) .shelf-desc { grid-column: 2; grid-row: 3; }
+.shelf-grid > .shelf-item[data-tone="support"]:last-child:not(:only-child) .shelf-foot { grid-column: 2; grid-row: 4; align-self: start; margin: 0; }
+.shelf-grid > .shelf-item[data-tone="support"]:last-child:not(:only-child) .shelf-buy { grid-column: 3; grid-row: 1 / -1; width: auto; min-width: 160px; margin: 0 8px 0 0; }
+
+/* Two packs share the row (art left, price and button right) instead of sitting in its left half */
+.shelf-grid > .shelf-item:first-child:nth-last-child(2),
+.shelf-grid > .shelf-item:first-child:nth-last-child(2) ~ .shelf-item {
+  grid-column: span 2;
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: 1fr auto auto auto auto 1fr;
+  column-gap: 20px; align-content: center;
+}
+.shelf-grid > .shelf-item:first-child:nth-last-child(2) > *,
+.shelf-grid > .shelf-item:first-child:nth-last-child(2) ~ .shelf-item > * { grid-column: 2; }
+.shelf-grid > .shelf-item:first-child:nth-last-child(2) > .shelf-img,
+.shelf-grid > .shelf-item:first-child:nth-last-child(2) ~ .shelf-item > .shelf-img { grid-column: 1; grid-row: 1 / -1; margin: 0; align-self: center; }
+.shelf-grid > .shelf-item:first-child:nth-last-child(2) > .shelf-label,
+.shelf-grid > .shelf-item:first-child:nth-last-child(2) ~ .shelf-item > .shelf-label { grid-row: 2; }
+.shelf-grid > .shelf-item:first-child:nth-last-child(2) > .shelf-desc,
+.shelf-grid > .shelf-item:first-child:nth-last-child(2) ~ .shelf-item > .shelf-desc { grid-row: 3; }
+.shelf-grid > .shelf-item:first-child:nth-last-child(2) > .shelf-foot,
+.shelf-grid > .shelf-item:first-child:nth-last-child(2) ~ .shelf-item > .shelf-foot { grid-row: 4; margin: 0; }
+.shelf-grid > .shelf-item:first-child:nth-last-child(2) > .shelf-buy,
+.shelf-grid > .shelf-item:first-child:nth-last-child(2) ~ .shelf-item > .shelf-buy { grid-row: 5; }
+@media (max-width: 1080px) {
+  .shelf-grid > .shelf-item:first-child:nth-last-child(2),
+  .shelf-grid > .shelf-item:first-child:nth-last-child(2) ~ .shelf-item { grid-column: 1 / -1; }
+}
+
+/* ATHENAX: frame the clip evenly instead of letting it touch only the left edge */
+.soon-media { margin: 16px; }
+
+@media (max-width: 760px) {
+  .shelf-buy { margin-top: 8px; }
+  .shelf-item.is-hot .shelf-buy { grid-column: 1 / -1; grid-row: auto; justify-self: stretch; margin-top: 10px; height: 40px; }
+  .shelf-grid:not(.is-pinned) > .shelf-item[data-tone="support"]:last-child { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto auto auto auto auto; column-gap: 12px; }
+  .shelf-grid > .shelf-item[data-tone="support"]:last-child:not(:only-child) .shelf-img { grid-row: 1 / 5; align-self: start; }
+  .shelf-grid > .shelf-item[data-tone="support"]:last-child:not(:only-child) .shelf-label { grid-row: 1; font-size: 16px; }
+  .shelf-grid > .shelf-item[data-tone="support"]:last-child:not(:only-child) .shelf-desc { grid-row: 2; }
+  .shelf-grid > .shelf-item[data-tone="support"]:last-child:not(:only-child) .shelf-foot { grid-row: 3; margin-top: 8px; }
+  .shelf-grid > .shelf-item[data-tone="support"]:last-child:not(:only-child) .shelf-buy { grid-column: 1 / -1; grid-row: 5; width: 100%; margin: 10px 0 0; }
+}
+@media (max-width: 560px) {
+  .nav-shop { width: 38px; padding: 0; }
+  .nav-shop span { display: none; }
+}

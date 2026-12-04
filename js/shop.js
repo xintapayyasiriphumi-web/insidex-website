@@ -874,6 +874,9 @@ function renderShelfCard(p, hot = false) {
   const foot = soon ? '<span class="shelf-note">เร็วๆ นี้</span>'
     : out ? '<span class="shelf-note">สินค้าหมด</span>'
     : `${hasPromo(p) ? wasHtml(p) : ''}<span class="shelf-price">฿${fmt(p.price)}</span>`;
+  // the whole card is the button; this only shows that it can be bought
+  const buy = soon || out ? '' : `
+          <span class="btn ${hot ? 'btn-primary' : 'btn-ghost'} btn-sm shelf-buy" data-i18n="btn.order">${esc(tr('btn.order'))}</span>`;
   const media = p.image_url
     ? `<img src="${esc(p.image_url)}" alt="" width="640" height="640" loading="lazy" decoding="async">`
     : '<svg class="i"><use href="#i-gear"/></svg>';
@@ -882,7 +885,7 @@ function renderShelfCard(p, hot = false) {
           <span class="shelf-img">${media}</span>${hot ? '\n          <span class="chip chip-hot shelf-badge"><svg class="i"><use href="#i-flame"/></svg>HOT</span>' : ''}
           <span class="shelf-label">${esc(p.name)}</span>
           <span class="shelf-desc">${esc(p.description || '')}</span>
-          <span class="shelf-foot">${foot}</span>
+          <span class="shelf-foot">${foot}</span>${buy}
         </button>`;
 }
 

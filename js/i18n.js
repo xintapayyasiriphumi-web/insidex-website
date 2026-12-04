@@ -8,7 +8,7 @@ const TRANSLATIONS = {
   th: {
     'nav.products':'สินค้า','nav.shelf':'หมวดหมู่','nav.about':'เกี่ยวกับ',
     'nav.reviews':'รีวิว','nav.community':'ชุมชน','nav.login':'Login Discord',
-    'hero.title':'Setting เพิ่ม FPS และลดดีเลย์ สำหรับคอมเล่นเกม',
+    'hero.title':'<span class="nw">Setting เพิ่ม FPS</span> <span class="nw">และลดดีเลย์</span> <span class="nw">สำหรับคอมเล่นเกม</span>',
     'hero.desc':'มี ReShade, Mode และ Windows สำหรับเกมเมอร์ด้วย ทีมงานลงให้ถึงเครื่องผ่าน Remote ไม่ต้องทำเอง ราคาเริ่มต้น ฿39',
     'hero.buy':'ซื้อสินค้า','hero.view':'ดูสินค้า ↓',
     'stat.customers':'ลูกค้าที่พึงพอใจ','stat.categories':'หมวดสินค้า',
