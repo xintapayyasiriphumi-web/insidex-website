@@ -218,3 +218,18 @@
   .nav-shop { width: 38px; padding: 0; }
   .nav-shop span { display: none; }
 }
+
+/* ATHENAX clip in the hero frame, with the price chip as the buy link */
+.hv-frame .soon-video { position: absolute; inset: 0; }
+.hv-buy { color: var(--text); text-decoration: none; }
+.hv-buy .hv-title, .hv-buy .hv-sub { display: block; white-space: nowrap; }
+.hv-buy:hover { border-color: var(--frame-hi, var(--line-2)); }
+.hv-buy .hv-sub strong { color: var(--text); font-weight: 600; }
+.hv-buy > .i { width: 16px; height: 16px; flex: none; color: var(--text-3); }
+
+/* UPDATE V2.5 card: the square banner keeps its whole picture at every width */
+.soon-square { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.soon-square .soon-media { aspect-ratio: 1; max-height: none; }
+.soon-square .soon-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.soon-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+@media (max-width: 960px) { .soon-square { grid-template-columns: minmax(0, 1fr); } }

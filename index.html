@@ -195,8 +195,8 @@
   <div class="container">
     <div class="hero-grid">
       <div class="hero-copy">
-        <a href="#update" class="announce">
-          <span>ใหม่: GOATX Setting V2.5</span>
+        <a href="#" class="announce" data-action="buy" data-pick="13">
+          <span>ใหม่: ATHENAX วางขายแล้ว</span>
           <svg class="i"><use href="#i-arrow"/></svg>
         </a>
         <h1 class="hero-title" data-i18n-html="hero.title"><span class="nw">Setting เพิ่ม FPS</span> <span class="nw">และลดดีเลย์</span> <span class="nw">สำหรับคอมเล่นเกม</span></h1>
@@ -213,10 +213,27 @@
         <a class="hero-proof" href="#reviews"><svg class="i"><use href="#i-star"/></svg><span><strong>5.0</strong> จากรีวิวลูกค้า</span></a>
       </div>
 
+      <!-- ATHENAX (on sale since 2026-12-07 20:00 +07) in the hero. Muted looping preview;
+           js/main.js loads it, picks the 9:16 cut on phones, and pauses it off-screen. -->
       <div class="hero-visual">
         <div class="hv-frame">
-          <img src="assets/img/v25/banner.webp" alt="UPDATE V2.5 — GOATX, SHX, ULTIMATEX, ULTIMATEX Plus" width="1200" height="1200" fetchpriority="high" decoding="async">
+          <video class="soon-video" id="athenaxVideo" muted loop playsinline preload="none"
+                 poster="assets/video/athenax-poster-16x9.webp"
+                 data-src="assets/video/athenax-preview-16x9.mp4"
+                 data-src-portrait="assets/video/athenax-preview-9x16.mp4"
+                 data-poster-portrait="assets/video/athenax-poster-9x16.webp"
+                 aria-label="คลิปตัวอย่างโปรแกรม ATHENAX"></video>
+          <button class="icon-btn soon-toggle" type="button" data-action="athenax-toggle" aria-label="หยุดคลิป" hidden>
+            <svg class="i"><use href="#i-pause"/></svg>
+          </button>
         </div>
+        <a href="#" class="hv-card hv-card-top hv-buy" data-action="buy" data-pick="13">
+          <span>
+            <span class="hv-title">ATHENAX วางขายแล้ว</span>
+            <span class="hv-sub"><s class="price-was"><span class="sr-only">ราคาปกติ </span>฿899</s> <strong>฿479</strong> · สั่งซื้อ</span>
+          </span>
+          <svg class="i"><use href="#i-arrow"/></svg>
+        </a>
       </div>
     </div>
 
@@ -272,35 +289,28 @@
   </div>
 </section>
 
-<!-- ══ ATHENAX — COMING SOON ══
-     Muted looping preview; js/main.js loads it when it nears the viewport, picks the 9:16
-     cut on phones, and pauses it off-screen. Captions in the clip are the app's own modules. -->
-<section class="section section-tight" id="athenax">
+<!-- ══ UPDATE V2.5 — the banner that used to sit in the hero ══ -->
+<section class="section section-tight" id="v25">
   <div class="container">
-    <article class="card soon reveal">
+    <article class="card soon soon-square reveal">
       <div class="soon-media">
-        <video class="soon-video" id="athenaxVideo" muted loop playsinline preload="none"
-               poster="assets/video/athenax-poster-16x9.webp"
-               data-src="assets/video/athenax-preview-16x9.mp4"
-               data-src-portrait="assets/video/athenax-preview-9x16.mp4"
-               data-poster-portrait="assets/video/athenax-poster-9x16.webp"
-               aria-label="คลิปตัวอย่างโปรแกรม ATHENAX"></video>
-        <div class="soon-tape" aria-hidden="true"><span>COMING SOON</span></div>
-        <button class="icon-btn soon-toggle" type="button" data-action="athenax-toggle" aria-label="หยุดคลิป" hidden>
-          <svg class="i"><use href="#i-pause"/></svg>
-        </button>
+        <img src="assets/img/v25/banner.webp" alt="UPDATE V2.5 — GOATX, SHX, ULTIMATEX, ULTIMATEX Plus" width="1200" height="1200" loading="lazy" decoding="async">
       </div>
       <div class="soon-body">
-        <p class="soon-status"><span class="live-dot"></span>เร็วๆ นี้</p>
-        <h2 class="soon-title">ATHENAX</h2>
-        <p class="soon-sub">Performance Control Center</p>
+        <p class="soon-status"><span class="live-dot"></span>อัปเดตใหม่</p>
+        <h2 class="soon-title">UPDATE V2.5</h2>
+        <p class="soon-sub">GOATX · SHX · ULTIMATEX · ULTIMATEX Plus</p>
         <ul class="soon-list">
-          <li><strong>Install</strong><span>Download · integrity check · shortcuts</span></li>
-          <li><strong>Sign in</strong><span>One license key · bound to your PC</span></li>
-          <li><strong>System</strong><span>Live CPU · RAM · GPU detection</span></li>
-          <li><strong>Preset tuning</strong><span>Latency · Input · Graphics · Power · Services</span></li>
-          <li><strong>Weapon presets</strong><span>Per-weapon values · 3D models from your own GTA V</span></li>
+          <li><strong>Max Pack → v2.5</strong><span>GOATX + ULTIMATEX + ULTIMATEX PLUS V2.5 ครบ 3 ตัวฮิต !</span></li>
+          <li><strong>GOATX V2.5</strong><span>GOATX Setting V2.5 — 40 tweaks</span></li>
+          <li><strong>SHX V2.5</strong><span>SHX Setting V2.5</span></li>
+          <li><strong>Goat Pack → v2.5</strong><span>GOATX + ULTIMATEX V2.5</span></li>
+          <li><strong>Elite Pack → v2.5</strong><span>ULTIMATEX + ULTIMATEX PLUS V2.5</span></li>
         </ul>
+        <div class="soon-cta">
+          <a href="#" class="btn btn-primary btn-lg" data-action="buy" data-pick="8"><svg class="i"><use href="#i-cart"/></svg> ซื้อ Max Pack V2.5</a>
+          <a href="#shelf" class="btn btn-ghost btn-lg">ดูสินค้า ↓</a>
+        </div>
       </div>
     </article>
   </div>
@@ -385,7 +395,8 @@
           <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/athenax.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
           <span class="shelf-label">ATHENAX</span>
           <span class="shelf-desc">Control Center — Weapon Control + Tuning Performance</span>
-          <span class="shelf-foot"><span class="shelf-note">เร็วๆ นี้</span></span>
+          <span class="shelf-foot"><span class="shelf-price"><s class="price-was"><span class="sr-only">ราคาปกติ </span>฿899</s> ฿479</span></span>
+          <span class="btn btn-ghost btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span>
         </button>
         <button class="card card-hover shelf-item" data-action="buy" data-pick="11" data-tone="support">
           <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/supportx.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
