@@ -795,10 +795,20 @@ Actions['submit-slip'] = async btn => {
   }
 };
 
+/* A pack's stock entry holds one key per program: "ATHENAX: ATHENAX-xxxx | SHX V2: SHXV2-yyyy".
+   Each program gets its own row and COPY button, since each key goes into a different program.
+   Any other key text is shown as it is. */
+const PACK_KEY_PART = /^([A-Z0-9][A-Z0-9 .+]*): (\S+)$/;
 function keyRow(key) {
+  const parts = String(key).split(' | ').map(s => PACK_KEY_PART.exec(s));
+  if (parts.length > 1 && parts.every(Boolean)) return parts.map(([, app, k]) => keyRowOne(k, app)).join('');
+  return keyRowOne(key);
+}
+
+function keyRowOne(key, app = '') {
   return `
     <div class="key-row">
-      <code class="key-value">${esc(key)}</code>
+      ${app ? `<span class="key-app">${esc(app)}</span>` : ''}<code class="key-value">${esc(key)}</code>
       <button class="btn btn-outline btn-xs" data-action="copy" data-copy="${esc(key)}"><svg class="i"><use href="#i-copy"/></svg>COPY</button>
     </div>`;
 }
