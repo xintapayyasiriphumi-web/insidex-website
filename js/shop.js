@@ -7,10 +7,11 @@ const API = 'https://cozy-healing-production-ee02.up.railway.app';
 const LOGIN_URL = `${API}/auth/discord`;
 const PROMPTPAY_ID = '0822099267';
 
-const CATEGORY_ORDER = ['setting', 'v25', 'pack', 'supportx'];
+const CATEGORY_ORDER = ['setting', 'v25', 'athenax-pack', 'pack', 'supportx'];
 const CATEGORY_META = {
   setting:  { label: 'Standard' },
   v25:      { label: 'V2.5',      tone: 'is-accent' },
+  'athenax-pack': { label: 'ATHENAX Pack', tone: 'is-accent' },
   pack:     { label: 'Pack V2.5', tone: 'is-accent' },
   supportx: { label: 'SupportX',  tone: 'is-gold' },
 };
@@ -18,6 +19,8 @@ const SHOP_TABS = [
   { key: 'all',      label: 'ทั้งหมด',  cats: CATEGORY_ORDER },
   { key: 'standard', label: 'Standard', cats: ['setting'] },
   { key: 'v25',      label: 'V2.5',     cats: ['v25', 'pack'] },
+  // packs stay hidden on the API until they have stock, so this tab shows only once one is for sale
+  { key: 'athenax',  label: 'ATHENAX Pack', cats: ['athenax-pack'], hideEmpty: true },
   { key: 'supportx', label: 'SupportX', cats: ['supportx'] },
 ];
 const STEP_HINTS = {
@@ -266,7 +269,8 @@ const isSelected = id => selectedProducts.some(p => p.id === id);
    only while a promo runs — the backend decides, so nothing here knows promo dates or prices. */
 const fmt = n => Number(n).toLocaleString();
 const hasPromo = p => p.original_price > p.price;
-const wasHtml = p => `<s class="price-was"><span class="sr-only">ราคาปกติ </span>฿${fmt(p.original_price)}</s>`;
+// no promo but a struck price = a pack's bought-separately price (compare_price on the API)
+const wasHtml = p => `<s class="price-was"><span class="sr-only">${p.promo ? 'ราคาปกติ' : 'ราคาซื้อแยก'} </span>฿${fmt(p.original_price)}</s>`;
 const promoChipHtml = p => `<span class="chip chip-promo">ลด ฿${fmt(p.original_price - p.price)}</span>`;
 
 // Pinned to the top of the product list as the best seller (Max Pack → v2.5)
@@ -321,7 +325,7 @@ function renderShopProducts() {
   const showsFeatured = tab => !!featured && tab.cats.includes(catOf(featured));
   const countOf = tab => tab.cats.reduce((n, c) => n + (grouped[c]?.length || 0), 0) + (showsFeatured(tab) ? 1 : 0);
 
-  const tabsHtml = SHOP_TABS.map(t => `
+  const tabsHtml = SHOP_TABS.filter(t => !t.hideEmpty || countOf(t) > 0).map(t => `
     <button class="shop-tab${t.key === shopTab ? ' active' : ''}" role="tab" aria-selected="${t.key === shopTab}"
             data-action="shop-tab" data-tab="${t.key}">${t.label}<span class="tab-count">${countOf(t)}</span></button>`
   ).join('');
@@ -856,12 +860,14 @@ async function openHistory() {
    here without editing index.html. The HTML holds a copy of the cards for when the API fails. */
 const SHELF_GROUPS = [
   { title: 'Setting รายตัว', cats: ['v25', 'setting', 'supportx'] },
+  { title: 'ATHENAX Pack <span>— ATHENAX + Setting ในชุดเดียว ถูกกว่าซื้อแยก</span>', cats: ['athenax-pack'] },
   { title: 'Pack V2.5 <span>— รวมหลายตัว คุ้มกว่า</span>', cats: ['pack'] },
 ];
 
 /* Each product's colour comes from its box art (css/brand.css [data-tone]).
    Packs are checked first because their names contain the single products. */
 const SHELF_TONES = [
+  [/aegis/i, 'aegis'], [/odyssey/i, 'odyssey'], [/olympus/i, 'olympus'], [/pantheon/i, 'pantheon'],
   [/max/i, 'max'], [/goat\s*pack/i, 'chrome'], [/elite/i, 'copper'],
   [/goat/i, 'goat'], [/plus/i, 'plus'], [/ultimate/i, 'ultimate'],
   [/shx/i, 'shx'], [/internet/i, 'net'], [/support/i, 'support'], [/athena/i, 'chrome'],

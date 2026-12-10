@@ -149,6 +149,10 @@
 [data-tone="max"]      { --p: #ffd34d; }
 [data-tone="chrome"]   { --p: #cfd3da; }
 [data-tone="copper"]   { --p: #f08a4b; }
+[data-tone="aegis"]    { --p: #52b8ff; }
+[data-tone="odyssey"]  { --p: #40d6c8; }
+[data-tone="olympus"]  { --p: #ffc74d; }
+[data-tone="pantheon"] { --p: #9d7bff; }
 
 /* ── Shop CTA: a flat violet block, white brackets ── */
 .cta-banner, .cta-banner.card-hover:hover { --bk: #fff; background: var(--ac); border-color: transparent; }
