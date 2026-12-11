@@ -1,6 +1,9 @@
 # Allowlist: upload only the public site. Anything new at the top level stays private by default.
 /*
 !/index.html
+!/404.html
+!/robots.txt
+!/sitemap.xml
 !/css/
 !/js/
 !/assets/
