@@ -12,7 +12,8 @@ export default {
 
     const headers = new Headers(res.headers);
     headers.set('Accept-Ranges', 'bytes');
-    const range = request.headers.get('Range');
+    // HEAD has no body to slice, so only GET is answered with a range
+    const range = request.method === 'GET' && request.headers.get('Range');
     if (!range) return new Response(res.body, { status: 200, headers });
 
     const body = await res.arrayBuffer();
