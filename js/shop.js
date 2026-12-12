@@ -100,7 +100,9 @@ function resumeOrder() {
     const { at, ids: saved } = JSON.parse(raw);
     if (Date.now() - Number(at) < PENDING_ORDER_TTL) ids = saved.map(Number).filter(Number.isInteger);
   } catch {}
-  if (ids.length) openShop(ids);
+  // one item: the buyer already chose it, so go straight on to payment
+  if (ids.length === 1) openShopProduct(ids[0]);
+  else if (ids.length) openShop(ids);
 }
 
 /* แลกโค้ดส่งต่อเป็นข้อมูล user — โค้ดใช้ได้ครั้งเดียว อายุ 2 นาที
@@ -234,6 +236,7 @@ async function openShop(pick = null) {
       .map(p => ({ id: p.id, name: p.name, price: p.price }));
     renderShopProducts();
     updateCheckoutBar();
+    if (picks.length > selectedProducts.length) toast('สินค้าที่เลือกหมดชั่วคราวหรือยังไม่เปิดขาย', 'error');
     $('#productList .pcard.selected')?.scrollIntoView({ block: 'nearest' });
   } catch {
     $('#productList').innerHTML = SHOP_LOAD_FAILED;
@@ -251,6 +254,9 @@ async function openShopProduct(productId) {
     shopProducts = await fetchProducts();
     const p = shopProducts.find(x => x.id === productId);
     if (!p) { renderShopProducts(); toast('ไม่พบสินค้า', 'error'); return; }
+    // never open payment for something that cannot be delivered
+    const { soon, out } = productState(p);
+    if (soon || out) { renderShopProducts(); updateCheckoutBar(); toast(soon ? 'สินค้านี้ยังไม่เปิดขาย' : 'สินค้านี้หมดชั่วคราว', 'error'); return; }
     startPayment([{ id: p.id, name: p.name, price: p.price }]);
   } catch {
     $('#productList').innerHTML = SHOP_LOAD_FAILED;   // was a toast over skeletons that never cleared
@@ -937,3 +943,12 @@ Actions.logout          = () => doLogout();
 checkLogin();
 renderPayButtons();
 renderShelf();
+
+/* Deep link from other INSIDEX pages: /?buy=<product id> goes to that product's checkout.
+   Logged in → payment QR. Not yet → the order is filled in, then Discord login continues to payment. */
+(() => {
+  const id = Number(new URLSearchParams(location.search).get('buy'));
+  if (!Number.isInteger(id) || id <= 0) return;
+  history.replaceState({}, '', location.pathname + location.hash);
+  buyNow(id, id);
+})();
