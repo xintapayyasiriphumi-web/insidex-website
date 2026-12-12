@@ -235,3 +235,8 @@
 @media (max-width: 640px) {
   .xm-cap { top: -7px; height: 12px; }
 }
+
+/* The HOT shelf card is a two-column grid that sends its children to column 2;
+   the cap must span the whole card instead (auto = the grid's padding box).
+   :root lifts it over brand.css, which loads after this file. */
+:root .shelf-item.is-hot > .xm-cap { grid-area: auto; max-width: none; }
