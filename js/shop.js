@@ -876,7 +876,7 @@ async function openHistory() {
    here without editing index.html. The HTML holds a copy of the cards for when the API fails. */
 // title / sub are js/i18n.js keys (shelf.*), so the rows follow the language picker
 const SHELF_GROUPS = [
-  { title: 'shelf.setting', sub: 'shelf.settingSub', icon: 'i-gear', cats: ['v25', 'setting', 'supportx'] },
+  { title: 'shelf.setting', sub: 'shelf.settingSub', icon: 'i-gear', cats: ['v25', 'setting', 'supportx'], drift: true },
   { title: 'shelf.athenax', sub: 'shelf.athenaxSub', icon: 'i-box', cats: ['athenax-pack'] },
   { title: 'shelf.pack', sub: 'shelf.packSub', icon: 'i-box', cats: ['pack'] },
 ];
@@ -924,7 +924,7 @@ function renderShelfCard(p, badge = '') {
 
 function renderShelfRow(group, cards) {
   return `
-      <div class="shelf-row">
+      <div class="shelf-row"${group.drift ? ' data-drift' : ''}>
         <div class="shelf-row-head">
           <h3 class="shelf-group-title"><svg class="i"><use href="#${group.icon}"/></svg><span class="shelf-row-name" data-i18n="${group.title}">${esc(tr(group.title))}</span> <span class="shelf-row-sub" data-i18n="${group.sub}">${esc(tr(group.sub))}</span></h3>
           <div class="shelf-arrows">
@@ -955,6 +955,7 @@ async function renderShelf() {
       const items = sorted.filter(p => g.cats.includes(catOf(p)));
       return items.length ? renderShelfRow(g, items.map(p => renderShelfCard(p)).join('')) : '';
     }).join('');
+  setupShelfDrift();
   shelfFilter();
   heroPrices(products);
 }
@@ -975,14 +976,80 @@ function syncShelfArrows(row) {
   const t = $('.shelf-track', row);
   const [prev, next] = $$('.shelf-arrows button', row);
   if (!t || !prev) return;
+  if (row.classList.contains('is-looping') && !shelfQuery) { prev.disabled = next.disabled = false; return; }   // a loop has no ends
   prev.disabled = t.scrollLeft < 4;
   next.disabled = t.scrollLeft + t.clientWidth > t.scrollWidth - 4;
 }
 const syncAllShelfArrows = () => $$('#shelf-groups .shelf-row').forEach(syncShelfArrows);
 Actions['shelf-scroll'] = el => {
-  const t = $('.shelf-track', el.closest('.shelf-row'));
-  t.scrollBy({ left: Number(el.dataset.dir) * t.clientWidth * .9, behavior: 'smooth' });
+  const row = el.closest('.shelf-row');
+  const t = $('.shelf-track', row);
+  const dir = Number(el.dataset.dir);
+  row.shelfDrift?.hold(dir);   // a drifting row pauses, and wraps before going back past its start
+  t.scrollBy({ left: dir * t.clientWidth * .9, behavior: 'smooth' });
 };
+
+/* The Single settings row drifts on its own and loops, like the reviews row (js/main.js):
+   hover, keyboard focus, a touch or an arrow press pauses it, and it carries on from wherever
+   the visitor left it. The cards are cloned once so the loop has no seam; the copies stay
+   clickable (they open the same checkout) but are hidden from screen readers and the Tab key.
+   While a search is typed the copies hide and the row stands still. Not gated on
+   prefers-reduced-motion, for the same reason as the reviews row: it is slow and pauses on use. */
+const SHELF_DRIFT_SPEED = 26;   // px per second
+function setupShelfDrift() {
+  const row = $('#shelf-groups .shelf-row[data-drift]');
+  const track = row && $('.shelf-track', row);
+  if (!track || row.shelfDrift || track.children.length < 2) return;
+
+  const cards = Array.from(track.children);
+  cards.forEach(card => {
+    const copy = card.cloneNode(true);
+    copy.classList.add('is-copy');
+    copy.setAttribute('aria-hidden', 'true');
+    copy.tabIndex = -1;
+    track.append(copy);
+  });
+  row.classList.add('is-looping');
+
+  // width of one full set of cards = where the first copy starts
+  const loopWidth = () => (track.children[cards.length]?.offsetLeft ?? 0) - cards[0].offsetLeft;
+  const step = () => cards[0].offsetWidth + (parseFloat(getComputedStyle(track).columnGap) || 0);
+  let pos = track.scrollLeft, last = 0, holdUntil = 0;
+  let hover = false, touch = false, focus = false, inView = false, touchTimer = 0;
+
+  row.shelfDrift = {
+    hold(dir) {
+      holdUntil = performance.now() + 3000;
+      const w = loopWidth();
+      if (w > 0 && dir < 0 && track.scrollLeft < step()) track.scrollLeft += w;
+    },
+  };
+
+  const tick = now => {
+    if (!row.isConnected) return;   // the API re-render replaced this row
+    const dt = last ? Math.min(now - last, 64) : 0;
+    last = now;
+    if (inView && !shelfQuery && !hover && !touch && !focus && now > holdUntil) {
+      if (Math.abs(track.scrollLeft - pos) > 2) pos = track.scrollLeft;   // the visitor moved it
+      pos += SHELF_DRIFT_SPEED * dt / 1000;
+      const w = loopWidth();
+      if (w > 0 && pos >= w) pos -= w;
+      track.scrollLeft = pos;
+    } else {
+      pos = track.scrollLeft;
+    }
+    requestAnimationFrame(tick);
+  };
+
+  track.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
+  track.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hover = false; });
+  track.addEventListener('touchstart', () => { touch = true; clearTimeout(touchTimer); }, { passive: true });
+  track.addEventListener('touchend', () => { touchTimer = setTimeout(() => { touch = false; }, 2500); }, { passive: true });
+  row.addEventListener('focusin', () => { focus = true; });
+  row.addEventListener('focusout', () => { focus = false; });
+  new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; }).observe(track);
+  requestAnimationFrame(tick);
+}
 $('#shelf-groups')?.addEventListener('scroll', e => {
   if (e.target.classList?.contains('shelf-track')) syncShelfArrows(e.target.closest('.shelf-row'));
 }, { capture: true, passive: true });
@@ -997,8 +1064,10 @@ function shelfFilter() {
   $$('.shelf-row', root).forEach(row => {
     let n = 0;
     $$('.shelf-item', row).forEach(c => {
-      const hit = !shelfQuery || (c.dataset.q || c.textContent.toLowerCase()).includes(shelfQuery);
-      c.hidden = !hit; n += hit;
+      const copy = c.classList.contains('is-copy');   // loop copies (setupShelfDrift) only show unfiltered
+      const hit = !shelfQuery || (!copy && (c.dataset.q || c.textContent.toLowerCase()).includes(shelfQuery));
+      c.hidden = !hit;
+      if (!copy) n += hit;
     });
     row.hidden = n === 0; any ||= n > 0;
   });
@@ -1015,6 +1084,7 @@ $$('[data-shelf-search]').forEach(form => {
   });
   // Enter → js/boot.js (registered before these deferred scripts, so an early Enter never reloads)
 });
+setupShelfDrift();   // the HTML copy of the rows drifts too, until the API re-render replaces it
 shelfFilter();
 
 /* ══ Actions ══ */

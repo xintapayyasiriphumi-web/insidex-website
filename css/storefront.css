@@ -315,6 +315,8 @@ html { scroll-padding-top: calc(var(--nav-h) + 24px); }
   padding: 2px 2px 6px; margin: -2px -2px 0;
 }
 .shelf-track::-webkit-scrollbar { display: none; }
+/* The Single settings row drifts on its own (js/shop.js setupShelfDrift); snapping would fight it */
+.shelf-row.is-looping .shelf-track { scroll-snap-type: none; }
 .shelf-item {
   scroll-snap-align: start;
   display: grid; grid-template-rows: auto auto 1fr auto; gap: 6px; align-content: start;
