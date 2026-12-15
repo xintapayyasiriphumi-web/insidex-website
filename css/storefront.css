@@ -132,6 +132,10 @@ html { scroll-padding-top: calc(var(--nav-h) + 24px); }
   animation: ix-sweep-once .75s cubic-bezier(.4, 0, .2, 1);
   animation-duration: .75s !important; animation-iteration-count: 1 !important;
 }
+/* Reduced motion: the three main buttons sweep twice after load, then stay still */
+@media (prefers-reduced-motion: reduce) {
+  .btn-shine::after { animation-iteration-count: 2 !important; }
+}
 @keyframes ix-sweep {
   0%   { transform: translateX(-160%) skewX(-22deg); }
   28%  { transform: translateX(360%) skewX(-22deg); }
@@ -290,7 +294,8 @@ html { scroll-padding-top: calc(var(--nav-h) + 24px); }
   font: 800 italic clamp(22px, 2.4vw, 30px)/1.2 var(--font-display); color: var(--text);
 }
 .shelf-group-title > .i { width: 22px; height: 22px; color: var(--ac-hi); align-self: center; }
-.shelf-group-title span { font: 400 15px/1.4 var(--font-body); color: var(--text-3); }
+.shelf-group-title .shelf-row-sub { font: 400 15px/1.4 var(--font-body); color: var(--text-3); }
+.shelf-group-title .shelf-row-name { font: inherit; color: inherit; }
 .shelf-arrows { display: flex; gap: 8px; flex: none; }
 .shelf-arrows .icon-btn {
   width: 42px; height: 42px; border-radius: 0;
@@ -391,9 +396,10 @@ html { scroll-padding-top: calc(var(--nav-h) + 24px); }
   .shelf-head { flex-direction: column; align-items: stretch; }
   .shelf-search { flex: none; }
 }
-/* js/main.js plays the 9:16 cut at 760px and below */
+/* js/main.js loads the 9:16 cut at 760px and below and marks the frame .is-portrait;
+   a window widened after load keeps the 16:9 frame (the portrait cut is cropped, not squashed) */
 @media (max-width: 760px) {
-  .hero-visual .hv-frame { aspect-ratio: 9 / 14; }
+  .hero-visual .hv-frame.is-portrait { aspect-ratio: 9 / 14; }
 }
 @media (max-width: 640px) {
   .hero { padding-top: calc(var(--nav-h) + 28px); }

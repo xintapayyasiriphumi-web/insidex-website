@@ -152,6 +152,18 @@ Actions['menu-close']  = () => toggleMenu(false);
   els.forEach(el => io.observe(el));
 })();
 
+/* ── Sale prices written into the HTML ──
+   <el data-promo-end="ISO time" data-regular="899"> holds a promo price for when the API is
+   unreachable; once the promo has ended it shows the regular price instead.
+   js/shop.js replaces these with the API's own price when /products loads. */
+(() => {
+  const now = Date.now();
+  $$('[data-promo-end]').forEach(el => {
+    const end = Date.parse(el.dataset.promoEnd);
+    if (Number.isFinite(end) && now > end) el.textContent = `฿${Number(el.dataset.regular).toLocaleString()}`;
+  });
+})();
+
 /* ── Count-up numbers ──
    HTML already holds the final value, so nothing breaks if this never runs. */
 (() => {
@@ -325,6 +337,8 @@ Actions.faq = el => {
   const portrait = matchMedia('(max-width: 760px)').matches;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (portrait) video.poster = video.dataset.posterPortrait;
+  // The frame takes the shape of the cut that loads (css/storefront.css .is-portrait), not of the window
+  video.closest('.hv-frame')?.classList.toggle('is-portrait', portrait);
 
   let userPaused = reduce;
   let onScreen = false;

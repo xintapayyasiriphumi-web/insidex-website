@@ -50,6 +50,20 @@ const TRANSLATIONS = {
     'dw.online':'{n} คนออนไลน์','dw.none':'ไม่มีสมาชิกออนไลน์','dw.unavailable':'Widget ไม่พร้อมใช้งาน',
     'shop.loginPay':'Login เพื่อชำระเงิน',
     'shop.loginNote':'Key ส่งเข้า Discord ของคุณ — Login แล้วกลับมาที่คำสั่งซื้อนี้ได้เลย',
+    // Storefront (2026-12-15 redesign)
+    'hero.announce':'ใหม่: ATHENAX วางขายแล้ว',
+    'hero.trust1':'ลงให้ถึงเครื่องผ่าน Remote','hero.trust2':'Support ทาง Discord 24/7',
+    'hero.trust3':'<strong>5.0</strong> จากรีวิวลูกค้า','stat.rating':'คะแนนรีวิว',
+    'tile.settingSub':'เพิ่ม FPS · ลด Input Lag','tile.settingGo':'ดูสินค้า',
+    'tile.osSub':'INSIDEXOS เบา เร็ว ไม่มี Bloatware','tile.osGo':'ไปที่ INSIDEXOS',
+    'tile.tbxSub':'Optimize ครบในโปรแกรมเดียว','tile.tbxGo':'เริ่ม ฿199/เดือน',
+    'tile.discSub':'ติดต่อทีมงาน · เปิด Ticket','tile.discGo':'เข้า Discord',
+    'shelf.picks':'แนะนำ','shelf.picksSub':'ตัวขายดี ของลดราคา และอัปเดตใหม่',
+    'shelf.setting':'Setting รายตัว','shelf.settingSub':'เลือกตัวที่ใช่สำหรับเครื่องคุณ',
+    'shelf.athenax':'ATHENAX Pack','shelf.athenaxSub':'ATHENAX + Setting ในชุดเดียว ถูกกว่าซื้อแยก',
+    'shelf.pack':'Pack V2.5','shelf.packSub':'รวมหลายตัว คุ้มกว่า',
+    'shelf.search':'ค้นหาสินค้า เช่น GOATX, Pack',
+    'shelf.empty':'ไม่พบสินค้าที่ค้นหา ลองพิมพ์ชื่ออื่น เช่น GOATX หรือ Pack',
   },
   en: {
     'nav.products':'Products','nav.shelf':'Categories','nav.about':'About',
@@ -96,6 +110,20 @@ const TRANSLATIONS = {
     'dw.online':'{n} online','dw.none':'No members online','dw.unavailable':'Widget unavailable',
     'shop.loginPay':'Log in to pay',
     'shop.loginNote':'Your key is sent to your Discord — after logging in you come back to this order',
+    // Storefront (2026-12-15 redesign)
+    'hero.announce':'New: ATHENAX is out',
+    'hero.trust1':'Installed on your PC over remote','hero.trust2':'24/7 support on Discord',
+    'hero.trust3':'<strong>5.0</strong> from customer reviews','stat.rating':'Review score',
+    'tile.settingSub':'More FPS · less input lag','tile.settingGo':'View products',
+    'tile.osSub':'INSIDEXOS: light, fast, no bloatware','tile.osGo':'Go to INSIDEXOS',
+    'tile.tbxSub':'Every optimisation in one app','tile.tbxGo':'From ฿199/month',
+    'tile.discSub':'Talk to the team · open a ticket','tile.discGo':'Join Discord',
+    'shelf.picks':'Recommended','shelf.picksSub':'Best seller, deals and the new update',
+    'shelf.setting':'Single settings','shelf.settingSub':'Pick the one for your PC',
+    'shelf.athenax':'ATHENAX Pack','shelf.athenaxSub':'ATHENAX + a setting in one pack, cheaper than buying separately',
+    'shelf.pack':'Pack V2.5','shelf.packSub':'Several in one, better value',
+    'shelf.search':'Search products, e.g. GOATX, Pack',
+    'shelf.empty':'No products match. Try another name, like GOATX or Pack.',
   },
   vi: {
     'nav.products':'Sản phẩm','nav.shelf':'Danh mục','nav.about':'Giới thiệu',
@@ -142,6 +170,20 @@ const TRANSLATIONS = {
     'dw.online':'{n} đang trực tuyến','dw.none':'Không có thành viên trực tuyến','dw.unavailable':'Widget không khả dụng',
     'shop.loginPay':'Đăng nhập để thanh toán',
     'shop.loginNote':'Key được gửi vào Discord của bạn — đăng nhập xong sẽ quay lại đơn hàng này',
+    // Storefront (2026-12-15 redesign)
+    'hero.announce':'Mới: ATHENAX đã mở bán',
+    'hero.trust1':'Cài đặt tận máy qua Remote','hero.trust2':'Hỗ trợ 24/7 qua Discord',
+    'hero.trust3':'<strong>5.0</strong> từ đánh giá khách hàng','stat.rating':'Điểm đánh giá',
+    'tile.settingSub':'Tăng FPS · giảm Input Lag','tile.settingGo':'Xem sản phẩm',
+    'tile.osSub':'INSIDEXOS nhẹ, nhanh, không bloatware','tile.osGo':'Đến INSIDEXOS',
+    'tile.tbxSub':'Tối ưu trọn gói trong một ứng dụng','tile.tbxGo':'Từ ฿199/tháng',
+    'tile.discSub':'Liên hệ đội ngũ · mở Ticket','tile.discGo':'Vào Discord',
+    'shelf.picks':'Đề xuất','shelf.picksSub':'Bán chạy, giảm giá và bản cập nhật mới',
+    'shelf.setting':'Setting lẻ','shelf.settingSub':'Chọn bản phù hợp với máy bạn',
+    'shelf.athenax':'ATHENAX Pack','shelf.athenaxSub':'ATHENAX + Setting trong một gói, rẻ hơn mua lẻ',
+    'shelf.pack':'Pack V2.5','shelf.packSub':'Nhiều bản trong một, tiết kiệm hơn',
+    'shelf.search':'Tìm sản phẩm, ví dụ GOATX, Pack',
+    'shelf.empty':'Không tìm thấy sản phẩm. Thử tên khác, ví dụ GOATX hoặc Pack.',
   },
 };
 
@@ -158,6 +200,10 @@ function setLang(lang) {
   $$('[data-i18n-html]').forEach(el => {
     const html = dict[el.dataset.i18nHtml];
     if (html !== undefined) el.innerHTML = html;
+  });
+  $$('[data-i18n-ph]').forEach(el => {
+    const text = dict[el.dataset.i18nPh];
+    if (text !== undefined) el.placeholder = text;
   });
   // Text that scripts write at runtime (Discord widget, …) re-renders on this
   document.dispatchEvent(new CustomEvent('ix:lang', { detail: lang }));

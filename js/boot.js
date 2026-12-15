@@ -23,6 +23,16 @@ window.ixResolveTheme = function (apiTheme, nowMs) {
   return window.ixSeasonTheme(nowMs) || 'default';
 };
 
+// Product search (nav + shelf head): Enter jumps to the shelf instead of submitting the form.
+// Registered here, before the deferred scripts, so pressing Enter early never reloads the page;
+// js/shop.js does the filtering as the user types.
+document.addEventListener('submit', function (e) {
+  if (!e.target.matches || !e.target.matches('[data-shelf-search]')) return;
+  e.preventDefault();
+  var shelf = document.getElementById('shelf');
+  if (shelf) shelf.scrollIntoView({ behavior: 'smooth' });
+});
+
 // Theme before first paint: ?theme= preview, else last theme the API returned (+ season). js/theme.js confirms it.
 (function () {
   var t = null;

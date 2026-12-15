@@ -144,7 +144,7 @@
 
     <form class="nav-search" role="search" data-shelf-search>
       <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
-      <input type="search" placeholder="ค้นหาสินค้า เช่น GOATX, Pack" aria-label="ค้นหาสินค้า" autocomplete="off">
+      <input type="search" data-i18n-ph="shelf.search" placeholder="ค้นหาสินค้า เช่น GOATX, Pack" aria-label="ค้นหาสินค้า" autocomplete="off">
     </form>
 
     <div class="nav-actions">
@@ -205,7 +205,7 @@
       <div class="hero-copy">
         <p class="hero-kicker">
           <span class="hero-tag">INSIDEX STORE</span>
-          <a href="#" class="announce" data-action="buy" data-pick="13"><span>ใหม่: ATHENAX วางขายแล้ว</span><svg class="i"><use href="#i-arrow"/></svg></a>
+          <a href="#" class="announce" data-action="buy" data-pick="13"><span data-i18n="hero.announce">ใหม่: ATHENAX วางขายแล้ว</span><svg class="i"><use href="#i-arrow"/></svg></a>
         </p>
         <h1 class="hero-title" data-i18n-html="hero.title"><span class="nw">Setting เพิ่ม FPS</span> <span class="nw">และลดดีเลย์</span> <span class="nw hl">สำหรับคอมเล่นเกม</span></h1>
         <p class="hero-desc" data-i18n-html="hero.desc">มี ReShade, Mode และ Windows สำหรับเกมเมอร์ด้วย ทีมงานลงให้ถึงเครื่องผ่าน Remote ไม่ต้องทำเอง ราคาเริ่มต้น ฿39</p>
@@ -219,9 +219,9 @@
         </div>
 
         <ul class="hero-trust">
-          <li><svg class="i"><use href="#i-check"/></svg>ลงให้ถึงเครื่องผ่าน Remote</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Support ทาง Discord 24/7</li>
-          <li><a class="hero-proof" href="#reviews"><svg class="i"><use href="#i-star"/></svg><span><strong>5.0</strong> จากรีวิวลูกค้า</span></a></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span data-i18n="hero.trust1">ลงให้ถึงเครื่องผ่าน Remote</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span data-i18n="hero.trust2">Support ทาง Discord 24/7</span></li>
+          <li><a class="hero-proof" href="#reviews"><svg class="i"><use href="#i-star"/></svg><span data-i18n-html="hero.trust3"><strong>5.0</strong> จากรีวิวลูกค้า</span></a></li>
         </ul>
       </div>
 
@@ -242,7 +242,7 @@
         </div>
         <a href="#" class="hv-buybar" data-action="buy" data-pick="13">
           <span class="hv-buybar-name">ATHENAX<small>Control Center — Weapon Control + Tuning Performance</small></span>
-          <span class="hv-buybar-price"><s class="price-was"><span class="sr-only">ราคาปกติ </span>฿899</s> ฿479</span>
+          <span class="hv-buybar-price" data-promo-end="2026-12-31T23:59:59+07:00" data-regular="899" data-price-of="13"><s class="price-was"><span class="sr-only">ราคาปกติ </span>฿899</s> ฿479</span>
           <span class="btn btn-primary btn-sm btn-shine" data-i18n="btn.order">สั่งซื้อ</span>
         </a>
       </div>
@@ -255,7 +255,7 @@
       </div>
       <div class="stat">
         <div class="stat-num">5.0</div>
-        <div class="stat-label">คะแนนรีวิว</div>
+        <div class="stat-label" data-i18n="stat.rating">คะแนนรีวิว</div>
       </div>
       <div class="stat">
         <div class="stat-num">24/7</div>
@@ -277,29 +277,29 @@
         <span class="tile-num" aria-hidden="true">01</span>
         <span class="tile-icon"><svg class="i"><use href="#i-gear"/></svg></span>
         <span class="tile-title">SETTING</span>
-        <span class="tile-sub">เพิ่ม FPS · ลด Input Lag</span>
-        <span class="tile-go">ดูสินค้า <svg class="i"><use href="#i-arrow"/></svg></span>
+        <span class="tile-sub" data-i18n="tile.settingSub">เพิ่ม FPS · ลด Input Lag</span>
+        <span class="tile-go"><span data-i18n="tile.settingGo">ดูสินค้า</span> <svg class="i"><use href="#i-arrow"/></svg></span>
       </a>
       <a href="https://os.insidex.online/" target="_blank" rel="noopener" class="card card-hover tile">
         <span class="tile-num" aria-hidden="true">02</span>
         <span class="tile-icon"><svg class="i"><use href="#i-monitor"/></svg></span>
         <span class="tile-title">WINDOWS OS</span>
-        <span class="tile-sub">INSIDEXOS เบา เร็ว ไม่มี Bloatware</span>
-        <span class="tile-go">ไปที่ INSIDEXOS <svg class="i"><use href="#i-arrow"/></svg></span>
+        <span class="tile-sub" data-i18n="tile.osSub">INSIDEXOS เบา เร็ว ไม่มี Bloatware</span>
+        <span class="tile-go"><span data-i18n="tile.osGo">ไปที่ INSIDEXOS</span> <svg class="i"><use href="#i-arrow"/></svg></span>
       </a>
       <a href="#toolbox-premium" class="card card-hover tile">
         <span class="tile-num" aria-hidden="true">03</span>
         <span class="tile-icon"><svg class="i"><use href="#i-box"/></svg></span>
         <span class="tile-title">TOOLBOX</span>
-        <span class="tile-sub">Optimize ครบในโปรแกรมเดียว</span>
-        <span class="tile-go">เริ่ม ฿199/เดือน <svg class="i"><use href="#i-arrow"/></svg></span>
+        <span class="tile-sub" data-i18n="tile.tbxSub">Optimize ครบในโปรแกรมเดียว</span>
+        <span class="tile-go"><span data-i18n="tile.tbxGo">เริ่ม ฿199/เดือน</span> <svg class="i"><use href="#i-arrow"/></svg></span>
       </a>
       <a href="https://discord.gg/7thT8xaRpw" target="_blank" rel="noopener" class="card card-hover tile">
         <span class="tile-num" aria-hidden="true">04</span>
         <span class="tile-icon"><svg class="i"><use href="#i-discord"/></svg></span>
         <span class="tile-title">DISCORD</span>
-        <span class="tile-sub">ติดต่อทีมงาน · เปิด Ticket</span>
-        <span class="tile-go">เข้า Discord <svg class="i"><use href="#i-arrow"/></svg></span>
+        <span class="tile-sub" data-i18n="tile.discSub">ติดต่อทีมงาน · เปิด Ticket</span>
+        <span class="tile-go"><span data-i18n="tile.discGo">เข้า Discord</span> <svg class="i"><use href="#i-arrow"/></svg></span>
       </a>
     </div>
   </div>
@@ -318,14 +318,14 @@
       </div>
       <form class="shelf-search" role="search" data-shelf-search>
         <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
-        <input type="search" placeholder="ค้นหาสินค้า เช่น GOATX, Pack" aria-label="ค้นหาสินค้า" autocomplete="off">
+        <input type="search" data-i18n-ph="shelf.search" placeholder="ค้นหาสินค้า เช่น GOATX, Pack" aria-label="ค้นหาสินค้า" autocomplete="off">
       </form>
     </div>
 
     <div id="shelf-groups">
       <div class="shelf-row">
         <div class="shelf-row-head">
-          <h3 class="shelf-group-title"><svg class="i"><use href="#i-flame"/></svg>แนะนำ <span>ตัวขายดี ของลดราคา และอัปเดตใหม่</span></h3>
+          <h3 class="shelf-group-title"><svg class="i"><use href="#i-flame"/></svg><span class="shelf-row-name" data-i18n="shelf.picks">แนะนำ</span> <span class="shelf-row-sub" data-i18n="shelf.picksSub">ตัวขายดี ของลดราคา และอัปเดตใหม่</span></h3>
           <div class="shelf-arrows">
             <button class="icon-btn" type="button" data-action="shelf-scroll" data-dir="-1" aria-label="เลื่อนซ้าย"><svg class="i"><use href="#i-chev-l"/></svg></button>
             <button class="icon-btn" type="button" data-action="shelf-scroll" data-dir="1" aria-label="เลื่อนขวา"><svg class="i"><use href="#i-chev-r"/></svg></button>
@@ -342,7 +342,7 @@
           <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/athenax.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><span class="shelf-badge is-sale">SALE</span></span>
           <span class="shelf-label">ATHENAX</span>
           <span class="shelf-desc">Control Center — Weapon Control + Tuning Performance</span>
-          <span class="shelf-foot"><span class="shelf-price"><s class="price-was"><span class="sr-only">ราคาปกติ </span>฿899</s>฿479</span><span class="btn btn-primary btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span></span>
+          <span class="shelf-foot"><span class="shelf-price" data-promo-end="2026-12-31T23:59:59+07:00" data-regular="899"><s class="price-was"><span class="sr-only">ราคาปกติ </span>฿899</s>฿479</span><span class="btn btn-primary btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span></span>
         </button>
         <button class="card card-hover shelf-item" data-action="buy" data-pick="5" data-tone="goat" data-q="goatx v2.5 goatx setting v2.5 — 40 tweaks">
           <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/goatx-v2-5.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><span class="shelf-badge is-new">V2.5</span></span>
@@ -359,7 +359,7 @@
       </div>
       <div class="shelf-row">
         <div class="shelf-row-head">
-          <h3 class="shelf-group-title"><svg class="i"><use href="#i-gear"/></svg>Setting รายตัว <span>เลือกตัวที่ใช่สำหรับเครื่องคุณ</span></h3>
+          <h3 class="shelf-group-title"><svg class="i"><use href="#i-gear"/></svg><span class="shelf-row-name" data-i18n="shelf.setting">Setting รายตัว</span> <span class="shelf-row-sub" data-i18n="shelf.settingSub">เลือกตัวที่ใช่สำหรับเครื่องคุณ</span></h3>
           <div class="shelf-arrows">
             <button class="icon-btn" type="button" data-action="shelf-scroll" data-dir="-1" aria-label="เลื่อนซ้าย"><svg class="i"><use href="#i-chev-l"/></svg></button>
             <button class="icon-btn" type="button" data-action="shelf-scroll" data-dir="1" aria-label="เลื่อนขวา"><svg class="i"><use href="#i-chev-r"/></svg></button>
@@ -412,7 +412,7 @@
           <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/athenax.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
           <span class="shelf-label">ATHENAX</span>
           <span class="shelf-desc">Control Center — Weapon Control + Tuning Performance</span>
-          <span class="shelf-foot"><span class="shelf-price"><s class="price-was"><span class="sr-only">ราคาปกติ </span>฿899</s>฿479</span><span class="btn btn-primary btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span></span>
+          <span class="shelf-foot"><span class="shelf-price" data-promo-end="2026-12-31T23:59:59+07:00" data-regular="899"><s class="price-was"><span class="sr-only">ราคาปกติ </span>฿899</s>฿479</span><span class="btn btn-primary btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span></span>
         </button>
         <button class="card card-hover shelf-item" data-action="buy" data-pick="11" data-tone="support" data-q="supportx บริการ remote ลง setting + os + ดูแลเครื่องครบจบ">
           <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/supportx.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
@@ -423,7 +423,7 @@
       </div>
       <div class="shelf-row">
         <div class="shelf-row-head">
-          <h3 class="shelf-group-title"><svg class="i"><use href="#i-box"/></svg>ATHENAX Pack <span>ATHENAX + Setting ในชุดเดียว ถูกกว่าซื้อแยก</span></h3>
+          <h3 class="shelf-group-title"><svg class="i"><use href="#i-box"/></svg><span class="shelf-row-name" data-i18n="shelf.athenax">ATHENAX Pack</span> <span class="shelf-row-sub" data-i18n="shelf.athenaxSub">ATHENAX + Setting ในชุดเดียว ถูกกว่าซื้อแยก</span></h3>
           <div class="shelf-arrows">
             <button class="icon-btn" type="button" data-action="shelf-scroll" data-dir="-1" aria-label="เลื่อนซ้าย"><svg class="i"><use href="#i-chev-l"/></svg></button>
             <button class="icon-btn" type="button" data-action="shelf-scroll" data-dir="1" aria-label="เลื่อนขวา"><svg class="i"><use href="#i-chev-r"/></svg></button>
@@ -457,7 +457,7 @@
       </div>
       <div class="shelf-row">
         <div class="shelf-row-head">
-          <h3 class="shelf-group-title"><svg class="i"><use href="#i-box"/></svg>Pack V2.5 <span>รวมหลายตัว คุ้มกว่า</span></h3>
+          <h3 class="shelf-group-title"><svg class="i"><use href="#i-box"/></svg><span class="shelf-row-name" data-i18n="shelf.pack">Pack V2.5</span> <span class="shelf-row-sub" data-i18n="shelf.packSub">รวมหลายตัว คุ้มกว่า</span></h3>
           <div class="shelf-arrows">
             <button class="icon-btn" type="button" data-action="shelf-scroll" data-dir="-1" aria-label="เลื่อนซ้าย"><svg class="i"><use href="#i-chev-l"/></svg></button>
             <button class="icon-btn" type="button" data-action="shelf-scroll" data-dir="1" aria-label="เลื่อนขวา"><svg class="i"><use href="#i-chev-r"/></svg></button>
@@ -484,7 +484,7 @@
         </button></div>
       </div>
     </div>
-    <p class="shelf-empty" id="shelfEmpty" hidden>ไม่พบสินค้าที่ค้นหา ลองพิมพ์ชื่ออื่น เช่น GOATX หรือ Pack</p>
+    <p class="shelf-empty" id="shelfEmpty" data-i18n="shelf.empty" hidden>ไม่พบสินค้าที่ค้นหา ลองพิมพ์ชื่ออื่น เช่น GOATX หรือ Pack</p>
 
     <div class="v25-links reveal">
       <a href="https://settinginfo.insidex.online/" target="_blank" rel="noopener" class="btn btn-outline">ดูรายละเอียด Setting ทุกเวอร์ชัน <svg class="i"><use href="#i-arrow"/></svg></a>

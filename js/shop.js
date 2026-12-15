@@ -874,14 +874,15 @@ async function openHistory() {
 /* ══ Product shelf (#shelf on the page) ══
    Built from the same /products list as the shop, so a new product, name or price shows up
    here without editing index.html. The HTML holds a copy of the cards for when the API fails. */
+// title / sub are js/i18n.js keys (shelf.*), so the rows follow the language picker
 const SHELF_GROUPS = [
-  { title: 'Setting รายตัว', sub: 'เลือกตัวที่ใช่สำหรับเครื่องคุณ', icon: 'i-gear', cats: ['v25', 'setting', 'supportx'] },
-  { title: 'ATHENAX Pack', sub: 'ATHENAX + Setting ในชุดเดียว ถูกกว่าซื้อแยก', icon: 'i-box', cats: ['athenax-pack'] },
-  { title: 'Pack V2.5', sub: 'รวมหลายตัว คุ้มกว่า', icon: 'i-box', cats: ['pack'] },
+  { title: 'shelf.setting', sub: 'shelf.settingSub', icon: 'i-gear', cats: ['v25', 'setting', 'supportx'] },
+  { title: 'shelf.athenax', sub: 'shelf.athenaxSub', icon: 'i-box', cats: ['athenax-pack'] },
+  { title: 'shelf.pack', sub: 'shelf.packSub', icon: 'i-box', cats: ['pack'] },
 ];
 // The first row: the featured pick (HOT), whatever is on promo right now (SALE), the V2.5 update (NEW).
 // Every label comes from the API's own data, so nothing here claims sales numbers.
-const SHELF_PICKS = { title: 'แนะนำ', sub: 'ตัวขายดี ของลดราคา และอัปเดตใหม่', icon: 'i-flame' };
+const SHELF_PICKS = { title: 'shelf.picks', sub: 'shelf.picksSub', icon: 'i-flame' };
 
 /* Each product's colour comes from its box art (css/brand.css [data-tone]).
    Packs are checked first because their names contain the single products. */
@@ -925,7 +926,7 @@ function renderShelfRow(group, cards) {
   return `
       <div class="shelf-row">
         <div class="shelf-row-head">
-          <h3 class="shelf-group-title"><svg class="i"><use href="#${group.icon}"/></svg>${esc(group.title)} <span>${esc(group.sub)}</span></h3>
+          <h3 class="shelf-group-title"><svg class="i"><use href="#${group.icon}"/></svg><span class="shelf-row-name" data-i18n="${group.title}">${esc(tr(group.title))}</span> <span class="shelf-row-sub" data-i18n="${group.sub}">${esc(tr(group.sub))}</span></h3>
           <div class="shelf-arrows">
             <button class="icon-btn" type="button" data-action="shelf-scroll" data-dir="-1" aria-label="เลื่อนซ้าย"><svg class="i"><use href="#i-chev-l"/></svg></button>
             <button class="icon-btn" type="button" data-action="shelf-scroll" data-dir="1" aria-label="เลื่อนขวา"><svg class="i"><use href="#i-chev-r"/></svg></button>
@@ -945,7 +946,7 @@ async function renderShelf() {
   const sorted = [...products].sort((a, b) => rank(a) - rank(b) || a.id - b.id);
   const live = p => { const s = productState(p); return !s.soon && !s.out; };
   const picks = [
-    ...sorted.filter(p => p.id === FEATURED_ID).map(p => [p, 'hot']),
+    ...sorted.filter(p => p.id === FEATURED_ID && live(p)).map(p => [p, 'hot']),
     ...sorted.filter(p => p.id !== FEATURED_ID && p.promo && live(p)).map(p => [p, 'sale']),
     ...sorted.filter(p => p.id !== FEATURED_ID && !p.promo && p.category === 'v25' && live(p)).map(p => [p, 'new']),
   ];
@@ -955,6 +956,18 @@ async function renderShelf() {
       return items.length ? renderShelfRow(g, items.map(p => renderShelfCard(p)).join('')) : '';
     }).join('');
   shelfFilter();
+  heroPrices(products);
+}
+
+/* Prices written into the page outside the shelf (the hero's ATHENAX buy bar) follow the API too:
+   the struck price only while a promo or pack price is live */
+function heroPrices(products) {
+  $$('[data-price-of]').forEach(el => {
+    const p = products.find(x => x.id === Number(el.dataset.priceOf));
+    if (!p) return;
+    el.innerHTML = `${hasPromo(p) ? `${wasHtml(p)} ` : ''}฿${fmt(p.price)}`;
+    el.removeAttribute('data-promo-end');
+  });
 }
 
 /* Shelf rows scroll sideways; the arrows move one screen of cards and grey out at the ends */
@@ -1000,10 +1013,7 @@ $$('[data-shelf-search]').forEach(form => {
     $$('[data-shelf-search] input').forEach(i => { if (i !== input) i.value = input.value; });
     shelfFilter();
   });
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    $('#shelf')?.scrollIntoView({ behavior: 'smooth' });
-  });
+  // Enter → js/boot.js (registered before these deferred scripts, so an early Enter never reloads)
 });
 shelfFilter();
 
