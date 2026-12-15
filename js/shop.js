@@ -875,10 +875,13 @@ async function openHistory() {
    Built from the same /products list as the shop, so a new product, name or price shows up
    here without editing index.html. The HTML holds a copy of the cards for when the API fails. */
 const SHELF_GROUPS = [
-  { title: 'Setting รายตัว', cats: ['v25', 'setting', 'supportx'] },
-  { title: 'ATHENAX Pack <span>— ATHENAX + Setting ในชุดเดียว ถูกกว่าซื้อแยก</span>', cats: ['athenax-pack'] },
-  { title: 'Pack V2.5 <span>— รวมหลายตัว คุ้มกว่า</span>', cats: ['pack'] },
+  { title: 'Setting รายตัว', sub: 'เลือกตัวที่ใช่สำหรับเครื่องคุณ', icon: 'i-gear', cats: ['v25', 'setting', 'supportx'] },
+  { title: 'ATHENAX Pack', sub: 'ATHENAX + Setting ในชุดเดียว ถูกกว่าซื้อแยก', icon: 'i-box', cats: ['athenax-pack'] },
+  { title: 'Pack V2.5', sub: 'รวมหลายตัว คุ้มกว่า', icon: 'i-box', cats: ['pack'] },
 ];
+// The first row: the featured pick (HOT), whatever is on promo right now (SALE), the V2.5 update (NEW).
+// Every label comes from the API's own data, so nothing here claims sales numbers.
+const SHELF_PICKS = { title: 'แนะนำ', sub: 'ตัวขายดี ของลดราคา และอัปเดตใหม่', icon: 'i-flame' };
 
 /* Each product's colour comes from its box art (css/brand.css [data-tone]).
    Packs are checked first because their names contain the single products. */
@@ -890,25 +893,46 @@ const SHELF_TONES = [
 ];
 const toneOf = name => (SHELF_TONES.find(([re]) => re.test(name || '')) || [, ''])[1];
 
-function renderShelfCard(p, hot = false) {
+// badge: '' | 'hot' | 'sale' | 'new'
+const SHELF_BADGES = {
+  hot:  '<span class="shelf-badge is-hot"><svg class="i"><use href="#i-flame"/></svg>HOT</span>',
+  sale: '<span class="shelf-badge is-sale">SALE</span>',
+  new:  '<span class="shelf-badge is-new">V2.5</span>',
+};
+
+function renderShelfCard(p, badge = '') {
   const { soon, out } = productState(p);
   const tone = toneOf(p.name);
-  const foot = soon ? '<span class="shelf-note">เร็วๆ นี้</span>'
+  const price = soon ? '<span class="shelf-note">เร็วๆ นี้</span>'
     : out ? '<span class="shelf-note">สินค้าหมด</span>'
-    : `${hasPromo(p) ? wasHtml(p) : ''}<span class="shelf-price">฿${fmt(p.price)}</span>`;
+    : `<span class="shelf-price">${hasPromo(p) ? wasHtml(p) : ''}฿${fmt(p.price)}</span>`;
   // the whole card is the button; this only shows that it can be bought
-  const buy = soon || out ? '' : `
-          <span class="btn ${hot ? 'btn-primary' : 'btn-ghost'} btn-sm shelf-buy" data-i18n="btn.order">${esc(tr('btn.order'))}</span>`;
+  const buy = soon || out ? '' : `<span class="btn btn-primary btn-sm shelf-buy" data-i18n="btn.order">${esc(tr('btn.order'))}</span>`;
   const media = p.image_url
     ? `<img src="${esc(p.image_url)}" alt="" width="640" height="640" loading="lazy" decoding="async">`
     : '<svg class="i"><use href="#i-gear"/></svg>';
+  const q = `${p.name} ${p.description || ''}`.toLowerCase();
   return `
-        <button class="card card-hover shelf-item${hot ? ' is-hot' : ''}${out && !soon ? ' is-out' : ''}" data-action="buy" data-pick="${Number(p.id)}"${tone ? ` data-tone="${tone}"` : ''}>
-          <span class="shelf-img">${media}</span>${hot ? '\n          <span class="chip chip-hot shelf-badge"><svg class="i"><use href="#i-flame"/></svg>HOT</span>' : ''}
+        <button class="card card-hover shelf-item${out && !soon ? ' is-out' : ''}" data-action="buy" data-pick="${Number(p.id)}"${tone ? ` data-tone="${tone}"` : ''} data-q="${esc(q)}">
+          <span class="shelf-img">${media}${SHELF_BADGES[badge] || ''}</span>
           <span class="shelf-label">${esc(p.name)}</span>
           <span class="shelf-desc">${esc(p.description || '')}</span>
-          <span class="shelf-foot">${foot}</span>${buy}
+          <span class="shelf-foot">${price}${buy}</span>
         </button>`;
+}
+
+function renderShelfRow(group, cards) {
+  return `
+      <div class="shelf-row">
+        <div class="shelf-row-head">
+          <h3 class="shelf-group-title"><svg class="i"><use href="#${group.icon}"/></svg>${esc(group.title)} <span>${esc(group.sub)}</span></h3>
+          <div class="shelf-arrows">
+            <button class="icon-btn" type="button" data-action="shelf-scroll" data-dir="-1" aria-label="เลื่อนซ้าย"><svg class="i"><use href="#i-chev-l"/></svg></button>
+            <button class="icon-btn" type="button" data-action="shelf-scroll" data-dir="1" aria-label="เลื่อนขวา"><svg class="i"><use href="#i-chev-r"/></svg></button>
+          </div>
+        </div>
+        <div class="shelf-track">${cards}</div>
+      </div>`;
 }
 
 async function renderShelf() {
@@ -919,17 +943,69 @@ async function renderShelf() {
 
   const rank = p => SHELF_GROUPS.flatMap(g => g.cats).indexOf(catOf(p));
   const sorted = [...products].sort((a, b) => rank(a) - rank(b) || a.id - b.id);
-  // The shop's featured product (MAX PACK V2.5) is pinned above the groups as the HOT pick
-  const featured = sorted.find(p => p.id === FEATURED_ID);
-  const pinned = featured
-    ? `<h3 class="shelf-group-title">ยอดฮิต <span>— ตัวขายดีของร้าน</span></h3><div class="shelf-grid is-pinned">${renderShelfCard(featured, true)}</div>`
-    : '';
-  root.innerHTML = pinned + SHELF_GROUPS.map(g => {
-    const items = sorted.filter(p => p !== featured && g.cats.includes(catOf(p)));
-    if (!items.length) return '';
-    return `<h3 class="shelf-group-title">${g.title}</h3><div class="shelf-grid">${items.map(p => renderShelfCard(p)).join('')}</div>`;
-  }).join('');
+  const live = p => { const s = productState(p); return !s.soon && !s.out; };
+  const picks = [
+    ...sorted.filter(p => p.id === FEATURED_ID).map(p => [p, 'hot']),
+    ...sorted.filter(p => p.id !== FEATURED_ID && p.promo && live(p)).map(p => [p, 'sale']),
+    ...sorted.filter(p => p.id !== FEATURED_ID && !p.promo && p.category === 'v25' && live(p)).map(p => [p, 'new']),
+  ];
+  root.innerHTML = (picks.length ? renderShelfRow(SHELF_PICKS, picks.map(([p, b]) => renderShelfCard(p, b)).join('')) : '')
+    + SHELF_GROUPS.map(g => {
+      const items = sorted.filter(p => g.cats.includes(catOf(p)));
+      return items.length ? renderShelfRow(g, items.map(p => renderShelfCard(p)).join('')) : '';
+    }).join('');
+  shelfFilter();
 }
+
+/* Shelf rows scroll sideways; the arrows move one screen of cards and grey out at the ends */
+function syncShelfArrows(row) {
+  const t = $('.shelf-track', row);
+  const [prev, next] = $$('.shelf-arrows button', row);
+  if (!t || !prev) return;
+  prev.disabled = t.scrollLeft < 4;
+  next.disabled = t.scrollLeft + t.clientWidth > t.scrollWidth - 4;
+}
+const syncAllShelfArrows = () => $$('#shelf-groups .shelf-row').forEach(syncShelfArrows);
+Actions['shelf-scroll'] = el => {
+  const t = $('.shelf-track', el.closest('.shelf-row'));
+  t.scrollBy({ left: Number(el.dataset.dir) * t.clientWidth * .9, behavior: 'smooth' });
+};
+$('#shelf-groups')?.addEventListener('scroll', e => {
+  if (e.target.classList?.contains('shelf-track')) syncShelfArrows(e.target.closest('.shelf-row'));
+}, { capture: true, passive: true });
+window.addEventListener('resize', syncAllShelfArrows);
+
+/* Product search (nav + shelf head share one query): filters the cards, hides empty rows */
+let shelfQuery = '';
+function shelfFilter() {
+  const root = $('#shelf-groups');
+  if (!root) return;
+  let any = false;
+  $$('.shelf-row', root).forEach(row => {
+    let n = 0;
+    $$('.shelf-item', row).forEach(c => {
+      const hit = !shelfQuery || (c.dataset.q || c.textContent.toLowerCase()).includes(shelfQuery);
+      c.hidden = !hit; n += hit;
+    });
+    row.hidden = n === 0; any ||= n > 0;
+  });
+  const empty = $('#shelfEmpty');
+  if (empty) empty.hidden = any;
+  syncAllShelfArrows();
+}
+$$('[data-shelf-search]').forEach(form => {
+  const input = $('input', form);
+  input.addEventListener('input', () => {
+    shelfQuery = input.value.trim().toLowerCase();
+    $$('[data-shelf-search] input').forEach(i => { if (i !== input) i.value = input.value; });
+    shelfFilter();
+  });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    $('#shelf')?.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+shelfFilter();
 
 /* ══ Actions ══ */
 Actions.buy = (el, e) => {

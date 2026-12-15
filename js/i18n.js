@@ -8,7 +8,7 @@ const TRANSLATIONS = {
   th: {
     'nav.products':'สินค้า','nav.shelf':'หมวดหมู่','nav.about':'เกี่ยวกับ',
     'nav.reviews':'รีวิว','nav.community':'ชุมชน','nav.login':'Login Discord',
-    'hero.title':'<span class="nw">Setting เพิ่ม FPS</span> <span class="nw">และลดดีเลย์</span> <span class="nw">สำหรับคอมเล่นเกม</span>',
+    'hero.title':'<span class="nw">Setting เพิ่ม FPS</span> <span class="nw">และลดดีเลย์</span> <span class="nw hl">สำหรับคอมเล่นเกม</span>',
     'hero.desc':'มี ReShade, Mode และ Windows สำหรับเกมเมอร์ด้วย ทีมงานลงให้ถึงเครื่องผ่าน Remote ไม่ต้องทำเอง ราคาเริ่มต้น ฿39',
     'hero.buy':'ซื้อสินค้า','hero.view':'ดูสินค้า ↓',
     'stat.customers':'ลูกค้าที่พึงพอใจ','stat.categories':'หมวดสินค้า',
@@ -54,7 +54,7 @@ const TRANSLATIONS = {
   en: {
     'nav.products':'Products','nav.shelf':'Categories','nav.about':'About',
     'nav.reviews':'Reviews','nav.community':'Community','nav.login':'Login Discord',
-    'hero.title':'FPS and input‑lag settings for gaming PCs',
+    'hero.title':'FPS and input‑lag settings <span class="hl">for gaming PCs</span>',
     'hero.desc':'Plus ReShade, mods and a gaming build of Windows. Our team installs it on your PC over remote, so there is nothing to set up yourself. From ฿39.',
     'hero.buy':'Buy Products','hero.view':'View Products ↓',
     'stat.customers':'Satisfied Customers','stat.categories':'Categories',
@@ -100,7 +100,7 @@ const TRANSLATIONS = {
   vi: {
     'nav.products':'Sản phẩm','nav.shelf':'Danh mục','nav.about':'Giới thiệu',
     'nav.reviews':'Đánh giá','nav.community':'Cộng đồng','nav.login':'Login Discord',
-    'hero.title':'Setting tăng FPS và giảm độ trễ cho PC chơi game',
+    'hero.title':'Setting tăng FPS và giảm độ trễ <span class="hl">cho PC chơi game</span>',
     'hero.desc':'Có cả ReShade, Mode và Windows cho game thủ. Đội ngũ cài đặt từ xa lên máy của bạn, không cần tự làm. Giá từ ฿39.',
     'hero.buy':'Mua sản phẩm','hero.view':'Xem sản phẩm ↓',
     'stat.customers':'Khách hàng hài lòng','stat.categories':'Danh mục',

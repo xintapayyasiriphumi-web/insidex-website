@@ -69,6 +69,7 @@
 <link rel="stylesheet" href="css/redesign.css">
 <link rel="stylesheet" href="css/brand.css">
 <link rel="stylesheet" href="css/minimal.css">
+<link rel="stylesheet" href="css/storefront.css">
 
 <!-- ══ Scripts (order matters: boot → main → i18n → shop → theme → discord) ══ -->
 <script src="js/boot.js"></script>
@@ -107,6 +108,7 @@
   <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></g></symbol>
   <symbol id="i-chev-l" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></symbol>
   <symbol id="i-chev-r" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
@@ -140,6 +142,11 @@
       <a href="#discord" class="nav-link" data-i18n="nav.community">ชุมชน</a>
     </nav>
 
+    <form class="nav-search" role="search" data-shelf-search>
+      <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+      <input type="search" placeholder="ค้นหาสินค้า เช่น GOATX, Pack" aria-label="ค้นหาสินค้า" autocomplete="off">
+    </form>
+
     <div class="nav-actions">
       <div class="lang-picker" role="group" aria-label="ภาษา">
         <button class="lang-btn" data-action="lang" data-lang="th" title="ภาษาไทย" aria-label="ภาษาไทย">
@@ -153,12 +160,12 @@
         </button>
       </div>
 
-      <a href="https://cozy-healing-production-ee02.up.railway.app/auth/discord" class="btn btn-primary btn-sm" id="loginBtn" aria-label="Login Discord">
+      <a href="https://cozy-healing-production-ee02.up.railway.app/auth/discord" class="btn btn-outline btn-sm" id="loginBtn" aria-label="Login Discord">
         <svg class="i"><use href="#i-discord"/></svg>
         <span data-i18n="nav.login">Login Discord</span>
       </a>
 
-      <button class="btn btn-outline btn-sm nav-shop" type="button" data-action="buy" aria-label="ซื้อสินค้า">
+      <button class="btn btn-primary btn-sm nav-shop btn-shine" type="button" data-action="buy" aria-label="ซื้อสินค้า">
         <svg class="i"><use href="#i-cart"/></svg><span data-i18n="hero.buy">ซื้อสินค้า</span>
       </button>
 
@@ -192,25 +199,30 @@
 
 <!-- ══ HERO ══ -->
 <section class="hero" id="top">
+  <div class="hero-wordmark" aria-hidden="true"><span>INSIDEX</span></div>
   <div class="container">
     <div class="hero-grid">
       <div class="hero-copy">
-        <a href="#" class="announce" data-action="buy" data-pick="13">
-          <span>ใหม่: ATHENAX วางขายแล้ว</span>
-          <svg class="i"><use href="#i-arrow"/></svg>
-        </a>
-        <h1 class="hero-title" data-i18n-html="hero.title"><span class="nw">Setting เพิ่ม FPS</span> <span class="nw">และลดดีเลย์</span> <span class="nw">สำหรับคอมเล่นเกม</span></h1>
+        <p class="hero-kicker">
+          <span class="hero-tag">INSIDEX STORE</span>
+          <a href="#" class="announce" data-action="buy" data-pick="13"><span>ใหม่: ATHENAX วางขายแล้ว</span><svg class="i"><use href="#i-arrow"/></svg></a>
+        </p>
+        <h1 class="hero-title" data-i18n-html="hero.title"><span class="nw">Setting เพิ่ม FPS</span> <span class="nw">และลดดีเลย์</span> <span class="nw hl">สำหรับคอมเล่นเกม</span></h1>
         <p class="hero-desc" data-i18n-html="hero.desc">มี ReShade, Mode และ Windows สำหรับเกมเมอร์ด้วย ทีมงานลงให้ถึงเครื่องผ่าน Remote ไม่ต้องทำเอง ราคาเริ่มต้น ฿39</p>
 
         <div class="hero-cta">
-          <a href="#" class="btn btn-primary btn-lg" data-action="buy">
+          <a href="#" class="btn btn-primary btn-lg btn-shine" data-action="buy">
             <svg class="i"><use href="#i-cart"/></svg>
             <span data-i18n="hero.buy">ซื้อสินค้า</span>
           </a>
           <a href="#shelf" class="btn btn-ghost btn-lg" data-i18n="hero.view">ดูสินค้า ↓</a>
         </div>
 
-        <a class="hero-proof" href="#reviews"><svg class="i"><use href="#i-star"/></svg><span><strong>5.0</strong> จากรีวิวลูกค้า</span></a>
+        <ul class="hero-trust">
+          <li><svg class="i"><use href="#i-check"/></svg>ลงให้ถึงเครื่องผ่าน Remote</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Support ทาง Discord 24/7</li>
+          <li><a class="hero-proof" href="#reviews"><svg class="i"><use href="#i-star"/></svg><span><strong>5.0</strong> จากรีวิวลูกค้า</span></a></li>
+        </ul>
       </div>
 
       <!-- ATHENAX (on sale since 2026-12-07 20:00 +07) in the hero. Muted looping preview;
@@ -223,16 +235,15 @@
                  data-src-portrait="assets/video/athenax-preview-9x16.mp4"
                  data-poster-portrait="assets/video/athenax-poster-9x16.webp"
                  aria-label="คลิปตัวอย่างโปรแกรม ATHENAX"></video>
+          <span class="hv-new">NEW</span>
           <button class="icon-btn soon-toggle" type="button" data-action="athenax-toggle" aria-label="หยุดคลิป" hidden>
             <svg class="i"><use href="#i-pause"/></svg>
           </button>
         </div>
-        <a href="#" class="hv-card hv-card-top hv-buy" data-action="buy" data-pick="13">
-          <span>
-            <span class="hv-title">ATHENAX วางขายแล้ว</span>
-            <span class="hv-sub"><s class="price-was"><span class="sr-only">ราคาปกติ </span>฿899</s> <strong>฿479</strong> · สั่งซื้อ</span>
-          </span>
-          <svg class="i"><use href="#i-arrow"/></svg>
+        <a href="#" class="hv-buybar" data-action="buy" data-pick="13">
+          <span class="hv-buybar-name">ATHENAX<small>Control Center — Weapon Control + Tuning Performance</small></span>
+          <span class="hv-buybar-price"><s class="price-was"><span class="sr-only">ราคาปกติ </span>฿899</s> ฿479</span>
+          <span class="btn btn-primary btn-sm btn-shine" data-i18n="btn.order">สั่งซื้อ</span>
         </a>
       </div>
     </div>
@@ -243,8 +254,8 @@
         <div class="stat-label" data-i18n="stat.customers">ลูกค้าที่พึงพอใจ</div>
       </div>
       <div class="stat">
-        <div class="stat-num" data-count="4">4</div>
-        <div class="stat-label" data-i18n="stat.categories">หมวดสินค้า</div>
+        <div class="stat-num">5.0</div>
+        <div class="stat-label">คะแนนรีวิว</div>
       </div>
       <div class="stat">
         <div class="stat-num">24/7</div>
@@ -258,9 +269,229 @@
   </div>
 </section>
 
-<div class="tape-wrap" aria-hidden="true">
-  <div class="tape"><div class="tape-row"><span>INSIDEX STORE <svg class="i"><use href="#i-gear"/></svg></span><span>INSIDEX STORE <svg class="i"><use href="#i-gear"/></svg></span><span>INSIDEX STORE <svg class="i"><use href="#i-gear"/></svg></span><span>INSIDEX STORE <svg class="i"><use href="#i-gear"/></svg></span><span>INSIDEX STORE <svg class="i"><use href="#i-gear"/></svg></span><span>INSIDEX STORE <svg class="i"><use href="#i-gear"/></svg></span><span>INSIDEX STORE <svg class="i"><use href="#i-gear"/></svg></span><span>INSIDEX STORE <svg class="i"><use href="#i-gear"/></svg></span><span>INSIDEX STORE <svg class="i"><use href="#i-gear"/></svg></span><span>INSIDEX STORE <svg class="i"><use href="#i-gear"/></svg></span><span>INSIDEX STORE <svg class="i"><use href="#i-gear"/></svg></span><span>INSIDEX STORE <svg class="i"><use href="#i-gear"/></svg></span></div></div>
-</div>
+<!-- ══ SHORTCUTS ══ -->
+<section class="section section-tight shortcuts" aria-label="ทางลัด">
+  <div class="container">
+    <div class="tiles">
+      <a href="#shelf" class="card card-hover tile">
+        <span class="tile-num" aria-hidden="true">01</span>
+        <span class="tile-icon"><svg class="i"><use href="#i-gear"/></svg></span>
+        <span class="tile-title">SETTING</span>
+        <span class="tile-sub">เพิ่ม FPS · ลด Input Lag</span>
+        <span class="tile-go">ดูสินค้า <svg class="i"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a href="https://os.insidex.online/" target="_blank" rel="noopener" class="card card-hover tile">
+        <span class="tile-num" aria-hidden="true">02</span>
+        <span class="tile-icon"><svg class="i"><use href="#i-monitor"/></svg></span>
+        <span class="tile-title">WINDOWS OS</span>
+        <span class="tile-sub">INSIDEXOS เบา เร็ว ไม่มี Bloatware</span>
+        <span class="tile-go">ไปที่ INSIDEXOS <svg class="i"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a href="#toolbox-premium" class="card card-hover tile">
+        <span class="tile-num" aria-hidden="true">03</span>
+        <span class="tile-icon"><svg class="i"><use href="#i-box"/></svg></span>
+        <span class="tile-title">TOOLBOX</span>
+        <span class="tile-sub">Optimize ครบในโปรแกรมเดียว</span>
+        <span class="tile-go">เริ่ม ฿199/เดือน <svg class="i"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a href="https://discord.gg/7thT8xaRpw" target="_blank" rel="noopener" class="card card-hover tile">
+        <span class="tile-num" aria-hidden="true">04</span>
+        <span class="tile-icon"><svg class="i"><use href="#i-discord"/></svg></span>
+        <span class="tile-title">DISCORD</span>
+        <span class="tile-sub">ติดต่อทีมงาน · เปิด Ticket</span>
+        <span class="tile-go">เข้า Discord <svg class="i"><use href="#i-arrow"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRODUCT SHELF ══
+     Rows come from GET /products (js/shop.js renderShelf) so names, images and prices always
+     match the shop. The rows below are a copy for when the API is slow or down. -->
+<section class="section" id="shelf">
+  <div class="container">
+    <div class="shelf-head">
+      <div class="section-head left">
+        <span class="eyebrow reveal">สินค้าทั้งหมด</span>
+        <h2 class="section-title reveal" data-i18n="sec.shelfTitle">ชั้นวางสินค้า</h2>
+        <p class="section-desc reveal" data-i18n="sec.shelfDesc">กดที่สินค้าเพื่อสั่งซื้อ — ชื่อและราคาตรงกับหน้าร้าน</p>
+      </div>
+      <form class="shelf-search" role="search" data-shelf-search>
+        <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+        <input type="search" placeholder="ค้นหาสินค้า เช่น GOATX, Pack" aria-label="ค้นหาสินค้า" autocomplete="off">
+      </form>
+    </div>
+
+    <div id="shelf-groups">
+      <div class="shelf-row">
+        <div class="shelf-row-head">
+          <h3 class="shelf-group-title"><svg class="i"><use href="#i-flame"/></svg>แนะนำ <span>ตัวขายดี ของลดราคา และอัปเดตใหม่</span></h3>
+          <div class="shelf-arrows">
+            <button class="icon-btn" type="button" data-action="shelf-scroll" data-dir="-1" aria-label="เลื่อนซ้าย"><svg class="i"><use href="#i-chev-l"/></svg></button>
+            <button class="icon-btn" type="button" data-action="shelf-scroll" data-dir="1" aria-label="เลื่อนขวา"><svg class="i"><use href="#i-chev-r"/></svg></button>
+          </div>
+        </div>
+        <div class="shelf-track">
+        <button class="card card-hover shelf-item" data-action="buy" data-pick="8" data-tone="max" data-q="max pack → v2.5 goatx + ultimatex + ultimatex plus v2.5 ครบ 3 ตัวฮิต !">
+          <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/max-pack-v2-5.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><span class="shelf-badge is-hot"><svg class="i"><use href="#i-flame"/></svg>HOT</span></span>
+          <span class="shelf-label">Max Pack → v2.5</span>
+          <span class="shelf-desc">GOATX + ULTIMATEX + ULTIMATEX PLUS V2.5 ครบ 3 ตัวฮิต !</span>
+          <span class="shelf-foot"><span class="shelf-price">฿1,708</span><span class="btn btn-primary btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span></span>
+        </button>
+        <button class="card card-hover shelf-item" data-action="buy" data-pick="13" data-tone="chrome" data-q="athenax control center — weapon control + tuning performance">
+          <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/athenax.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><span class="shelf-badge is-sale">SALE</span></span>
+          <span class="shelf-label">ATHENAX</span>
+          <span class="shelf-desc">Control Center — Weapon Control + Tuning Performance</span>
+          <span class="shelf-foot"><span class="shelf-price"><s class="price-was"><span class="sr-only">ราคาปกติ </span>฿899</s>฿479</span><span class="btn btn-primary btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span></span>
+        </button>
+        <button class="card card-hover shelf-item" data-action="buy" data-pick="5" data-tone="goat" data-q="goatx v2.5 goatx setting v2.5 — 40 tweaks">
+          <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/goatx-v2-5.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><span class="shelf-badge is-new">V2.5</span></span>
+          <span class="shelf-label">GOATX V2.5</span>
+          <span class="shelf-desc">GOATX Setting V2.5 — 40 tweaks</span>
+          <span class="shelf-foot"><span class="shelf-price">฿648</span><span class="btn btn-primary btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span></span>
+        </button>
+        <button class="card card-hover shelf-item" data-action="buy" data-pick="7" data-tone="shx" data-q="shx v2.5 shx setting v2.5">
+          <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/shx-v2-5.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><span class="shelf-badge is-new">V2.5</span></span>
+          <span class="shelf-label">SHX V2.5</span>
+          <span class="shelf-desc">SHX Setting V2.5</span>
+          <span class="shelf-foot"><span class="shelf-price">฿488</span><span class="btn btn-primary btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span></span>
+        </button></div>
+      </div>
+      <div class="shelf-row">
+        <div class="shelf-row-head">
+          <h3 class="shelf-group-title"><svg class="i"><use href="#i-gear"/></svg>Setting รายตัว <span>เลือกตัวที่ใช่สำหรับเครื่องคุณ</span></h3>
+          <div class="shelf-arrows">
+            <button class="icon-btn" type="button" data-action="shelf-scroll" data-dir="-1" aria-label="เลื่อนซ้าย"><svg class="i"><use href="#i-chev-l"/></svg></button>
+            <button class="icon-btn" type="button" data-action="shelf-scroll" data-dir="1" aria-label="เลื่อนขวา"><svg class="i"><use href="#i-chev-r"/></svg></button>
+          </div>
+        </div>
+        <div class="shelf-track">
+        <button class="card card-hover shelf-item" data-action="buy" data-pick="5" data-tone="goat" data-q="goatx v2.5 goatx setting v2.5 — 40 tweaks">
+          <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/goatx-v2-5.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
+          <span class="shelf-label">GOATX V2.5</span>
+          <span class="shelf-desc">GOATX Setting V2.5 — 40 tweaks</span>
+          <span class="shelf-foot"><span class="shelf-price">฿648</span><span class="btn btn-primary btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span></span>
+        </button>
+        <button class="card card-hover shelf-item" data-action="buy" data-pick="7" data-tone="shx" data-q="shx v2.5 shx setting v2.5">
+          <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/shx-v2-5.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
+          <span class="shelf-label">SHX V2.5</span>
+          <span class="shelf-desc">SHX Setting V2.5</span>
+          <span class="shelf-foot"><span class="shelf-price">฿488</span><span class="btn btn-primary btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span></span>
+        </button>
+        <button class="card card-hover shelf-item" data-action="buy" data-pick="1" data-tone="goat" data-q="goatx v2.0 the best setting of insidex">
+          <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/goatx-v2-0.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
+          <span class="shelf-label">GOATX v2.0</span>
+          <span class="shelf-desc">The best Setting Of InsideX</span>
+          <span class="shelf-foot"><span class="shelf-price">฿429</span><span class="btn btn-primary btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span></span>
+        </button>
+        <button class="card card-hover shelf-item" data-action="buy" data-pick="2" data-tone="plus" data-q="ultimatexxplus the best duo setting of insidex">
+          <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/ultimatex-plus.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
+          <span class="shelf-label">ULTIMATEXXPLUS</span>
+          <span class="shelf-desc">The best duo setting of InsideX</span>
+          <span class="shelf-foot"><span class="shelf-price">฿629</span><span class="btn btn-primary btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span></span>
+        </button>
+        <button class="card card-hover shelf-item" data-action="buy" data-pick="3" data-tone="ultimate" data-q="ultimatex the best setting of the year">
+          <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/ultimatex.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
+          <span class="shelf-label">ULTIMATEX</span>
+          <span class="shelf-desc">The best setting of the year</span>
+          <span class="shelf-foot"><span class="shelf-price">฿399</span><span class="btn btn-primary btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span></span>
+        </button>
+        <button class="card card-hover shelf-item" data-action="buy" data-pick="4" data-tone="shx" data-q="shx v.2 classic style setting">
+          <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/shx-v-2.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
+          <span class="shelf-label">Shx V.2</span>
+          <span class="shelf-desc">Classic Style Setting</span>
+          <span class="shelf-foot"><span class="shelf-price">฿309</span><span class="btn btn-primary btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span></span>
+        </button>
+        <button class="card card-hover shelf-item" data-action="buy" data-pick="12" data-tone="net" data-q="internet x best internet setting by.insidex">
+          <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/internet-x.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
+          <span class="shelf-label">Internet X</span>
+          <span class="shelf-desc">Best Internet Setting By.INSIDEX</span>
+          <span class="shelf-foot"><span class="shelf-price">฿179</span><span class="btn btn-primary btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span></span>
+        </button>
+        <button class="card card-hover shelf-item" data-action="buy" data-pick="13" data-tone="chrome" data-q="athenax control center — weapon control + tuning performance">
+          <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/athenax.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
+          <span class="shelf-label">ATHENAX</span>
+          <span class="shelf-desc">Control Center — Weapon Control + Tuning Performance</span>
+          <span class="shelf-foot"><span class="shelf-price"><s class="price-was"><span class="sr-only">ราคาปกติ </span>฿899</s>฿479</span><span class="btn btn-primary btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span></span>
+        </button>
+        <button class="card card-hover shelf-item" data-action="buy" data-pick="11" data-tone="support" data-q="supportx บริการ remote ลง setting + os + ดูแลเครื่องครบจบ">
+          <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/supportx.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
+          <span class="shelf-label">SupportX</span>
+          <span class="shelf-desc">บริการ Remote ลง Setting + OS + ดูแลเครื่องครบจบ</span>
+          <span class="shelf-foot"><span class="shelf-price">฿7,999</span><span class="btn btn-primary btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span></span>
+        </button></div>
+      </div>
+      <div class="shelf-row">
+        <div class="shelf-row-head">
+          <h3 class="shelf-group-title"><svg class="i"><use href="#i-box"/></svg>ATHENAX Pack <span>ATHENAX + Setting ในชุดเดียว ถูกกว่าซื้อแยก</span></h3>
+          <div class="shelf-arrows">
+            <button class="icon-btn" type="button" data-action="shelf-scroll" data-dir="-1" aria-label="เลื่อนซ้าย"><svg class="i"><use href="#i-chev-l"/></svg></button>
+            <button class="icon-btn" type="button" data-action="shelf-scroll" data-dir="1" aria-label="เลื่อนขวา"><svg class="i"><use href="#i-chev-r"/></svg></button>
+          </div>
+        </div>
+        <div class="shelf-track">
+        <button class="card card-hover shelf-item" data-action="buy" data-pick="14" data-tone="aegis" data-q="aegis pack athenax + shx v2">
+          <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/aegis-pack.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
+          <span class="shelf-label">AEGIS PACK</span>
+          <span class="shelf-desc">ATHENAX + SHX V2</span>
+          <span class="shelf-foot"><span class="shelf-price"><s class="price-was"><span class="sr-only">ราคาซื้อแยก </span>฿788</s>฿699</span><span class="btn btn-primary btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span></span>
+        </button>
+        <button class="card card-hover shelf-item" data-action="buy" data-pick="15" data-tone="odyssey" data-q="odyssey pack athenax + goatx v2">
+          <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/odyssey-pack.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
+          <span class="shelf-label">ODYSSEY PACK</span>
+          <span class="shelf-desc">ATHENAX + GOATX V2</span>
+          <span class="shelf-foot"><span class="shelf-price"><s class="price-was"><span class="sr-only">ราคาซื้อแยก </span>฿888</s>฿799</span><span class="btn btn-primary btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span></span>
+        </button>
+        <button class="card card-hover shelf-item" data-action="buy" data-pick="16" data-tone="olympus" data-q="olympus pack athenax + max pack v2 (goatx + ultimatex + ultimatexplus)">
+          <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/olympus-pack.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
+          <span class="shelf-label">OLYMPUS PACK</span>
+          <span class="shelf-desc">ATHENAX + MAX PACK V2 (GOATX + ULTIMATEX + ULTIMATEXPLUS)</span>
+          <span class="shelf-foot"><span class="shelf-price"><s class="price-was"><span class="sr-only">ราคาซื้อแยก </span>฿1,358</s>฿1,199</span><span class="btn btn-primary btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span></span>
+        </button>
+        <button class="card card-hover shelf-item" data-action="buy" data-pick="17" data-tone="pantheon" data-q="pantheon pack athenax + max pack v2.5 (goatx + ultimatex + ultimatexplus v2.5)">
+          <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/pantheon-pack.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
+          <span class="shelf-label">PANTHEON PACK</span>
+          <span class="shelf-desc">ATHENAX + MAX PACK V2.5 (GOATX + ULTIMATEX + ULTIMATEXPLUS V2.5)</span>
+          <span class="shelf-foot"><span class="shelf-price"><s class="price-was"><span class="sr-only">ราคาซื้อแยก </span>฿2,167</s>฿1,999</span><span class="btn btn-primary btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span></span>
+        </button></div>
+      </div>
+      <div class="shelf-row">
+        <div class="shelf-row-head">
+          <h3 class="shelf-group-title"><svg class="i"><use href="#i-box"/></svg>Pack V2.5 <span>รวมหลายตัว คุ้มกว่า</span></h3>
+          <div class="shelf-arrows">
+            <button class="icon-btn" type="button" data-action="shelf-scroll" data-dir="-1" aria-label="เลื่อนซ้าย"><svg class="i"><use href="#i-chev-l"/></svg></button>
+            <button class="icon-btn" type="button" data-action="shelf-scroll" data-dir="1" aria-label="เลื่อนขวา"><svg class="i"><use href="#i-chev-r"/></svg></button>
+          </div>
+        </div>
+        <div class="shelf-track">
+        <button class="card card-hover shelf-item" data-action="buy" data-pick="8" data-tone="max" data-q="max pack → v2.5 goatx + ultimatex + ultimatex plus v2.5 ครบ 3 ตัวฮิต !">
+          <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/max-pack-v2-5.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
+          <span class="shelf-label">Max Pack → v2.5</span>
+          <span class="shelf-desc">GOATX + ULTIMATEX + ULTIMATEX PLUS V2.5 ครบ 3 ตัวฮิต !</span>
+          <span class="shelf-foot"><span class="shelf-price">฿1,708</span><span class="btn btn-primary btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span></span>
+        </button>
+        <button class="card card-hover shelf-item" data-action="buy" data-pick="9" data-tone="chrome" data-q="goat pack → v2.5 goatx + ultimatex v2.5">
+          <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/goat-pack-v2-5.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
+          <span class="shelf-label">Goat Pack → v2.5</span>
+          <span class="shelf-desc">GOATX + ULTIMATEX V2.5</span>
+          <span class="shelf-foot"><span class="shelf-price">฿1,267</span><span class="btn btn-primary btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span></span>
+        </button>
+        <button class="card card-hover shelf-item" data-action="buy" data-pick="10" data-tone="copper" data-q="elite pack → v2.5 ultimatex + ultimatex plus v2.5">
+          <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/elite-pack-v2-5.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
+          <span class="shelf-label">Elite Pack → v2.5</span>
+          <span class="shelf-desc">ULTIMATEX + ULTIMATEX PLUS V2.5</span>
+          <span class="shelf-foot"><span class="shelf-price">฿1,298</span><span class="btn btn-primary btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span></span>
+        </button></div>
+      </div>
+    </div>
+    <p class="shelf-empty" id="shelfEmpty" hidden>ไม่พบสินค้าที่ค้นหา ลองพิมพ์ชื่ออื่น เช่น GOATX หรือ Pack</p>
+
+    <div class="v25-links reveal">
+      <a href="https://settinginfo.insidex.online/" target="_blank" rel="noopener" class="btn btn-outline">ดูรายละเอียด Setting ทุกเวอร์ชัน <svg class="i"><use href="#i-arrow"/></svg></a>
+      <a href="https://os.insidex.online/" target="_blank" rel="noopener" class="btn btn-ghost">INSIDEXOS — Custom Windows <svg class="i"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
 
 <!-- ══ GOATX V2.5 FEATURE ══ -->
 <section class="section section-tight" id="update">
@@ -313,123 +544,6 @@
         </div>
       </div>
     </article>
-  </div>
-</section>
-
-<!-- ══ PRODUCT SHELF ══
-     Cards come from GET /products (js/shop.js renderShelf) so names, images and prices always
-     match the shop. The cards below are a copy for when the API is slow or down. -->
-<section class="section" id="shelf">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow reveal">สินค้าทั้งหมด</span>
-      <h2 class="section-title reveal" data-i18n="sec.shelfTitle">ชั้นวางสินค้า</h2>
-      <p class="section-desc reveal" data-i18n="sec.shelfDesc">กดที่สินค้าเพื่อสั่งซื้อ — ชื่อและราคาตรงกับหน้าร้าน</p>
-    </div>
-
-    <div id="shelf-groups">
-      <h3 class="shelf-group-title">ยอดฮิต <span>— ตัวขายดีของร้าน</span></h3>
-      <div class="shelf-grid is-pinned">
-        <button class="card card-hover shelf-item is-hot" data-action="buy" data-pick="8" data-tone="max">
-          <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/max-pack-v2-5.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
-          <span class="chip chip-hot shelf-badge"><svg class="i"><use href="#i-flame"/></svg>HOT</span>
-          <span class="shelf-label">Max Pack → v2.5</span>
-          <span class="shelf-desc">GOATX + ULTIMATEX + ULTIMATEX PLUS V2.5 ครบ 3 ตัวฮิต !</span>
-          <span class="shelf-foot"><span class="shelf-price">฿1,708</span></span>
-          <span class="btn btn-primary btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span>
-        </button>
-      </div>
-
-      <h3 class="shelf-group-title">Setting รายตัว</h3>
-      <div class="shelf-grid">
-        <button class="card card-hover shelf-item" data-action="buy" data-pick="5" data-tone="goat">
-          <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/goatx-v2-5.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
-          <span class="shelf-label">GOATX V2.5</span>
-          <span class="shelf-desc">GOATX Setting V2.5 — 39 tweaks</span>
-          <span class="shelf-foot"><span class="shelf-price">฿648</span></span>
-          <span class="btn btn-ghost btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span>
-        </button>
-        <button class="card card-hover shelf-item" data-action="buy" data-pick="7" data-tone="shx">
-          <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/shx-v2-5.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
-          <span class="shelf-label">SHX V2.5</span>
-          <span class="shelf-desc">SHX Setting V2.5</span>
-          <span class="shelf-foot"><span class="shelf-price">฿488</span></span>
-          <span class="btn btn-ghost btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span>
-        </button>
-        <button class="card card-hover shelf-item" data-action="buy" data-pick="1" data-tone="goat">
-          <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/goatx-v2-0.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
-          <span class="shelf-label">GOATX v2.0</span>
-          <span class="shelf-desc">The best Setting Of InsideX</span>
-          <span class="shelf-foot"><span class="shelf-price">฿429</span></span>
-          <span class="btn btn-ghost btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span>
-        </button>
-        <button class="card card-hover shelf-item" data-action="buy" data-pick="2" data-tone="plus">
-          <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/ultimatex-plus.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
-          <span class="shelf-label">ULTIMATEX PLUS</span>
-          <span class="shelf-desc">The best duo setting of InsideX</span>
-          <span class="shelf-foot"><span class="shelf-price">฿629</span></span>
-          <span class="btn btn-ghost btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span>
-        </button>
-        <button class="card card-hover shelf-item" data-action="buy" data-pick="3" data-tone="ultimate">
-          <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/ultimatex.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
-          <span class="shelf-label">ULTIMATEX</span>
-          <span class="shelf-desc">The best setting of the year</span>
-          <span class="shelf-foot"><span class="shelf-price">฿399</span></span>
-          <span class="btn btn-ghost btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span>
-        </button>
-        <button class="card card-hover shelf-item" data-action="buy" data-pick="4" data-tone="shx">
-          <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/shx-v-2.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
-          <span class="shelf-label">Shx V.2</span>
-          <span class="shelf-desc">Classic Style Setting</span>
-          <span class="shelf-foot"><span class="shelf-price">฿309</span></span>
-          <span class="btn btn-ghost btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span>
-        </button>
-        <button class="card card-hover shelf-item" data-action="buy" data-pick="12" data-tone="net">
-          <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/internet-x.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
-          <span class="shelf-label">Internet X</span>
-          <span class="shelf-desc">Best Internet Setting By.INSIDEX</span>
-          <span class="shelf-foot"><span class="shelf-price">฿179</span></span>
-          <span class="btn btn-ghost btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span>
-        </button>
-        <button class="card card-hover shelf-item" data-action="buy" data-pick="13" data-tone="chrome">
-          <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/athenax.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
-          <span class="shelf-label">ATHENAX</span>
-          <span class="shelf-desc">Control Center — Weapon Control + Tuning Performance</span>
-          <span class="shelf-foot"><span class="shelf-price"><s class="price-was"><span class="sr-only">ราคาปกติ </span>฿899</s> ฿479</span></span>
-          <span class="btn btn-ghost btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span>
-        </button>
-        <button class="card card-hover shelf-item" data-action="buy" data-pick="11" data-tone="support">
-          <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/supportx.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
-          <span class="shelf-label">SupportX</span>
-          <span class="shelf-desc">บริการ Remote ลง Setting + OS + ดูแลเครื่องครบจบ</span>
-          <span class="shelf-foot"><span class="shelf-price">฿7,999</span></span>
-          <span class="btn btn-ghost btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span>
-        </button>
-      </div>
-
-      <h3 class="shelf-group-title">Pack V2.5 <span>— รวมหลายตัว คุ้มกว่า</span></h3>
-      <div class="shelf-grid">
-        <button class="card card-hover shelf-item" data-action="buy" data-pick="9" data-tone="chrome">
-          <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/goat-pack-v2-5.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
-          <span class="shelf-label">Goat Pack → v2.5</span>
-          <span class="shelf-desc">GOATX + ULTIMATEX V2.5</span>
-          <span class="shelf-foot"><span class="shelf-price">฿1,267</span></span>
-          <span class="btn btn-ghost btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span>
-        </button>
-        <button class="card card-hover shelf-item" data-action="buy" data-pick="10" data-tone="copper">
-          <span class="shelf-img"><img src="https://insidex.online/assets/img/shop/elite-pack-v2-5.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
-          <span class="shelf-label">Elite Pack → v2.5</span>
-          <span class="shelf-desc">ULTIMATEX + ULTIMATEX PLUS V2.5</span>
-          <span class="shelf-foot"><span class="shelf-price">฿1,298</span></span>
-          <span class="btn btn-ghost btn-sm shelf-buy" data-i18n="btn.order">สั่งซื้อ</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="v25-links reveal">
-      <a href="https://settinginfo.insidex.online/" target="_blank" rel="noopener" class="btn btn-outline">ดูรายละเอียด Setting ทุกเวอร์ชัน <svg class="i"><use href="#i-arrow"/></svg></a>
-      <a href="https://os.insidex.online/" target="_blank" rel="noopener" class="btn btn-ghost">INSIDEXOS — Custom Windows <svg class="i"><use href="#i-arrow"/></svg></a>
-    </div>
   </div>
 </section>
 
