@@ -152,6 +152,35 @@ Actions['menu-close']  = () => toggleMenu(false);
   els.forEach(el => io.observe(el));
 })();
 
+/* ── Break-out 3D frames ([data-pop3d]: GOATX feature, UPDATE V2.5) ──
+   The whole card is the hover area; its .pop3d-stage leans toward the pointer and eases back flat
+   when the pointer leaves. Driven by rAF (not CSS transitions) so it also runs with reduced motion
+   on, which base.css would otherwise flatten. Touch screens keep the still, overhanging pose. */
+(() => {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const MAX_X = 6, MAX_Y = 9;   // degrees
+  $$('[data-pop3d]').forEach(media => {
+    const stage = $('.pop3d-stage', media);
+    const area = media.closest('.feature, .soon') || media;
+    if (!stage) return;
+    let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+    const frame = () => {
+      x += (tx - x) * .12; y += (ty - y) * .12;
+      if (Math.abs(tx - x) < .01 && Math.abs(ty - y) < .01) { x = tx; y = ty; raf = 0; }
+      else raf = requestAnimationFrame(frame);
+      stage.style.transform = `rotateX(${x.toFixed(2)}deg) rotateY(${y.toFixed(2)}deg)`;
+    };
+    const go = () => { raf ||= requestAnimationFrame(frame); };
+    area.addEventListener('pointermove', e => {
+      const r = media.getBoundingClientRect();
+      const px = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1) - .5;
+      const py = Math.min(Math.max((e.clientY - r.top) / r.height, 0), 1) - .5;
+      tx = -py * 2 * MAX_X; ty = px * 2 * MAX_Y; go();
+    }, { passive: true });
+    area.addEventListener('pointerleave', () => { tx = 0; ty = 0; go(); });
+  });
+})();
+
 /* ── Sale prices written into the HTML ──
    <el data-promo-end="ISO time" data-regular="899"> holds a promo price for when the API is
    unreachable; once the promo has ended it shows the regular price instead.

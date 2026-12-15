@@ -909,6 +909,7 @@ const SHELF_3D = new Set([
   'max-pack-v2-5', 'odyssey-pack', 'olympus-pack', 'pantheon-pack', 'shx-v-2', 'shx-v2-5', 'supportx',
   'ultimatex-plus', 'ultimatex',
 ]);
+const SHELF_3D_NAMED = new Set(['aegis-pack', 'odyssey-pack', 'olympus-pack', 'pantheon-pack']);   // <name>-text.webp
 function shelfMedia(url) {
   const name = (url.match(/\/assets\/img\/shop\/([a-z0-9-]+)\.webp$/i) || [])[1];
   if (!name || !SHELF_3D.has(name)) return { cls: '', html: `<img src="${esc(url)}" alt="" width="640" height="640" loading="lazy" decoding="async">` };
@@ -916,6 +917,8 @@ function shelfMedia(url) {
   return {
     cls: ' is-3d',
     html: `<img class="shelf-bg" src="${base}-bg.webp" alt="" width="320" height="320" loading="lazy" decoding="async">`
+      // ATHENAX packs: their printed name (AEGIS, ODYSSEY, …) stays sharp over the blurred backdrop
+      + (SHELF_3D_NAMED.has(name) ? `<img class="shelf-text" src="${base}-text.webp" alt="" width="640" height="640" loading="lazy" decoding="async">` : '')
       + '<span class="shelf-shadow" aria-hidden="true"></span>'
       + `<img class="shelf-box" src="${base}.webp" alt="" width="640" height="640" loading="lazy" decoding="async">`,
   };
