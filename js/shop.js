@@ -901,6 +901,26 @@ const SHELF_BADGES = {
   new:  '<span class="shelf-badge is-new">V2.5</span>',
 };
 
+/* 3D boxes: assets/img/shop-3d/<name>.webp is the box cut out of the shop art (transparent, same
+   640x640 canvas) and <name>-bg.webp the art with the box painted out and blurred. A product whose
+   image has no cutout yet renders as the flat image, exactly as before. */
+const SHELF_3D = new Set([
+  'aegis-pack', 'athenax', 'elite-pack-v2-5', 'goat-pack-v2-5', 'goatx-v2-0', 'goatx-v2-5', 'internet-x',
+  'max-pack-v2-5', 'odyssey-pack', 'olympus-pack', 'pantheon-pack', 'shx-v-2', 'shx-v2-5', 'supportx',
+  'ultimatex-plus', 'ultimatex',
+]);
+function shelfMedia(url) {
+  const name = (url.match(/\/assets\/img\/shop\/([a-z0-9-]+)\.webp$/i) || [])[1];
+  if (!name || !SHELF_3D.has(name)) return { cls: '', html: `<img src="${esc(url)}" alt="" width="640" height="640" loading="lazy" decoding="async">` };
+  const base = `assets/img/shop-3d/${name}`;
+  return {
+    cls: ' is-3d',
+    html: `<img class="shelf-bg" src="${base}-bg.webp" alt="" width="320" height="320" loading="lazy" decoding="async">`
+      + '<span class="shelf-shadow" aria-hidden="true"></span>'
+      + `<img class="shelf-box" src="${base}.webp" alt="" width="640" height="640" loading="lazy" decoding="async">`,
+  };
+}
+
 function renderShelfCard(p, badge = '') {
   const { soon, out } = productState(p);
   const tone = toneOf(p.name);
@@ -909,13 +929,11 @@ function renderShelfCard(p, badge = '') {
     : `<span class="shelf-price">${hasPromo(p) ? wasHtml(p) : ''}฿${fmt(p.price)}</span>`;
   // the whole card is the button; this only shows that it can be bought
   const buy = soon || out ? '' : `<span class="btn btn-primary btn-sm shelf-buy" data-i18n="btn.order">${esc(tr('btn.order'))}</span>`;
-  const media = p.image_url
-    ? `<img src="${esc(p.image_url)}" alt="" width="640" height="640" loading="lazy" decoding="async">`
-    : '<svg class="i"><use href="#i-gear"/></svg>';
+  const media = p.image_url ? shelfMedia(p.image_url) : { cls: '', html: '<svg class="i"><use href="#i-gear"/></svg>' };
   const q = `${p.name} ${p.description || ''}`.toLowerCase();
   return `
         <button class="card card-hover shelf-item${out && !soon ? ' is-out' : ''}" data-action="buy" data-pick="${Number(p.id)}"${tone ? ` data-tone="${tone}"` : ''} data-q="${esc(q)}">
-          <span class="shelf-img">${media}${SHELF_BADGES[badge] || ''}</span>
+          <span class="shelf-img${media.cls}">${media.html}${SHELF_BADGES[badge] || ''}</span>
           <span class="shelf-label">${esc(p.name)}</span>
           <span class="shelf-desc">${esc(p.description || '')}</span>
           <span class="shelf-foot">${price}${buy}</span>
@@ -1054,6 +1072,57 @@ $('#shelf-groups')?.addEventListener('scroll', e => {
   if (e.target.classList?.contains('shelf-track')) syncShelfArrows(e.target.closest('.shelf-row'));
 }, { capture: true, passive: true });
 window.addEventListener('resize', syncAllShelfArrows);
+
+/* 3D tilt: the box under the pointer leans toward it and lifts off its backdrop, the backdrop
+   drifts the other way. Driven from JS (one delegated listener, one rAF loop that sleeps when
+   nothing moves) because base.css flattens CSS transitions under prefers-reduced-motion, which
+   is on for many customers. Touch screens get a still, lifted pose from CSS instead. */
+(() => {
+  const root = $('#shelf-groups');
+  if (!root || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const MAX_X = 8, MAX_Y = 11;   // degrees
+  const live = new Map();        // .shelf-img → { tx, ty, tl, x, y, l }
+  let raf = 0;
+
+  const paint = (img, st) => {
+    const box = $('.shelf-box', img), bg = $('.shelf-bg', img), sh = $('.shelf-shadow', img);
+    box.style.transform = `perspective(900px) rotateX(${st.x.toFixed(2)}deg) rotateY(${st.y.toFixed(2)}deg) scale(${(1 + .05 * st.l).toFixed(3)})`;
+    bg.style.transform = `scale(1.12) translate(${(-st.y * .35).toFixed(2)}px, ${(st.x * .35).toFixed(2)}px)`;
+    sh.style.opacity = (.55 + .45 * st.l).toFixed(2);
+    sh.style.transform = `translate(${(-st.y * .9).toFixed(2)}px, ${(4 * st.l).toFixed(2)}px) scale(${(1 + .08 * st.l).toFixed(3)})`;
+  };
+  const frame = () => {
+    raf = 0;
+    live.forEach((st, img) => {
+      const k = .16;
+      st.x += (st.tx - st.x) * k; st.y += (st.ty - st.y) * k; st.l += (st.tl - st.l) * k;
+      const done = Math.abs(st.tx - st.x) < .02 && Math.abs(st.ty - st.y) < .02 && Math.abs(st.tl - st.l) < .005;
+      if (done) { st.x = st.tx; st.y = st.ty; st.l = st.tl; }
+      if (img.isConnected) paint(img, st);
+      if (done && st.tl === 0 || !img.isConnected) live.delete(img);
+    });
+    if (live.size) raf = requestAnimationFrame(frame);
+  };
+  const aim = (img, tx, ty, tl) => {
+    const st = live.get(img) || { x: 0, y: 0, l: 0 };
+    Object.assign(st, { tx, ty, tl });
+    live.set(img, st);
+    raf ||= requestAnimationFrame(frame);
+  };
+
+  let current = null;
+  root.addEventListener('pointermove', e => {
+    const img = e.target.closest?.('.shelf-item')?.querySelector('.shelf-img.is-3d');
+    if (current && current !== img) aim(current, 0, 0, 0);
+    current = img;
+    if (!img) return;
+    const r = img.getBoundingClientRect();
+    const px = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1) - .5;
+    const py = Math.min(Math.max((e.clientY - r.top) / r.height, 0), 1) - .5;
+    aim(img, -py * 2 * MAX_X, px * 2 * MAX_Y, 1);
+  }, { passive: true });
+  root.addEventListener('pointerleave', () => { if (current) aim(current, 0, 0, 0); current = null; });
+})();
 
 /* Product search (nav + shelf head share one query): filters the cards, hides empty rows */
 let shelfQuery = '';

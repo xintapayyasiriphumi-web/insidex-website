@@ -327,8 +327,27 @@ html { scroll-padding-top: calc(var(--nav-h) + 24px); }
 .shelf-item:hover { background: #0c0a12; }
 .shelf-item.is-out { opacity: .55; }
 .shelf-img { position: relative; display: block; aspect-ratio: 1; margin: 0 0 8px; overflow: hidden; background: #050407; border-radius: 0; }
-.shelf-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s var(--ease); }
-.shelf-item:hover .shelf-img img { transform: scale(1.035); }
+.shelf-img:not(.is-3d) img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s var(--ease); }
+.shelf-item:hover .shelf-img:not(.is-3d) img { transform: scale(1.035); }
+
+/* 3D box (js/shop.js shelfMedia + tilt): blurred, box-free backdrop · soft floor shadow · the box.
+   The box sits exactly where it was printed; on hover JS tilts it toward the pointer and lifts it.
+   Everything stays inside the square (overflow hidden), so the rows never clip it oddly. */
+.shelf-img.is-3d { isolation: isolate; }
+.shelf-img.is-3d > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.shelf-bg { z-index: 0; object-fit: cover; transform: scale(1.12); filter: brightness(.55) saturate(1.1); }
+.shelf-shadow {
+  position: absolute; z-index: 1; left: 18%; right: 18%; bottom: 6%; height: 12%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, .85), rgba(0, 0, 0, 0));
+  opacity: .55; pointer-events: none;
+}
+.shelf-box { z-index: 2; transform-origin: 50% 55%; will-change: transform; }
+.shelf-img.is-3d .shelf-badge { z-index: 3; }
+/* Touch screens: no pointer to follow, so the box rests slightly lifted */
+@media (hover: none), (pointer: coarse) {
+  .shelf-img.is-3d .shelf-box { transform: perspective(900px) rotateY(-5deg) scale(1.03); }
+  .shelf-img.is-3d .shelf-shadow { opacity: .85; transform: translate(4px, 3px) scale(1.06); }
+}
 .shelf-badge {
   position: absolute; top: 8px; left: 8px;
   display: inline-flex; align-items: center; gap: 4px;
