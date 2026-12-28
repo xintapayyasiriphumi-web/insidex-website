@@ -67,8 +67,8 @@
     const p = shelfProducts.find(x => x.id === PICKS[cur]);
     if (!p) return;   // API down: the HTML copy stays
     const { soon, out } = productState(p);
-    const box = boxOf(p) || p.image_url;
-    $('#blAnswer').innerHTML = `${box ? `<img src="${esc(box)}" alt="" width="384" height="514" decoding="async">` : ''}
+    $('#blAnswer').dataset.blade = toneOf(p.name);
+    $('#blAnswer').innerHTML = `<span class="shelf-img">${shelfMedia(p)}</span>
       <p class="bl-answer-name">${esc(shelfName(p))}</p>
       <p class="bl-answer-why" data-i18n="bl.a${cur}">${esc(tr(`bl.a${cur}`))}</p>
       <div class="shelf-foot">${shelfPrice(p)}${soon || out ? '' : `<button class="btn btn-primary btn-sm" type="button" data-action="buy" data-pick="${Number(p.id)}"><span data-i18n="btn.order">${esc(tr('btn.order'))}</span></button>`}</div>`;
