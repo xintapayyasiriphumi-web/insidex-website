@@ -355,7 +355,6 @@ html { scroll-padding-top: calc(var(--nav-h) + 24px); }
   padding: 5px 8px 4px; font: 800 italic 12px/1 var(--font-display); letter-spacing: .06em;
   color: #fff; background: var(--ac);
 }
-.shelf-badge.is-sale { color: #0b0a10; background: #f4f2fb; }
 .shelf-badge.is-new { color: var(--ac-text); background: #0b0912; border: 1px solid var(--line-accent); }
 .shelf-badge .i { width: 12px; height: 12px; }
 .shelf-label { font: 700 italic 17px/1.25 var(--font-display); text-transform: uppercase; color: var(--text); }

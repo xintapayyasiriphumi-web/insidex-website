@@ -154,6 +154,9 @@ main .eyebrow { display: none; }
 /* .shelf-img img.… outranks storefront.css's flat-image rule */
 .shelf-img:not(.is-3d) img.shelf-box { position: relative; z-index: 1; width: auto; max-width: 90%; height: 250px; object-fit: contain; transform-origin: center; will-change: auto; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
 .shelf-item:hover .shelf-img:not(.is-3d) img.shelf-box { transform: translateY(-6px); }
+/* The wall stays quiet: blades are dim until a card is pointed at. The featured pack keeps its colour. */
+.shelf-item .bl-cut use { opacity: .26; transition: opacity .25s; }
+.shelf-item:is(:hover, :focus-visible, :has(.is-hot)) .bl-cut use { opacity: 1; }
 /* the card's own light, once per visit of the mouse */
 @media (hover: hover) {
   .shelf-item:hover .bl-light path { animation: bl-slash .6s cubic-bezier(.45, 0, .3, 1) both; }

@@ -894,9 +894,9 @@ const toneOf = name => (SHELF_TONES.find(([re]) => re.test(name || '')) || [, 'a
 // Labels come from the API's own data (featured id, running promo), so nothing here claims sales numbers
 const SHELF_BADGES = {
   hot:  '<span class="shelf-badge is-hot">HOT</span>',
-  sale: '<span class="shelf-badge is-sale">SALE</span>',
 };
-const badgeOf = p => p.id === FEATURED_ID ? 'hot' : p.promo && hasPromo(p) ? 'sale' : '';
+// only the featured pack: in a sale nearly every card would carry one, and the struck price says it already
+const badgeOf = p => p.id === FEATURED_ID ? 'hot' : '';
 
 /* assets/img/box/<name>.webp is the box cut out of the shop art. A product whose image has no
    cutout yet renders as the flat image, without a blade behind it. */
