@@ -66,6 +66,7 @@ const TRANSLATIONS = {
     'shelf.search':'ค้นหาสินค้า เช่น GOATX, Pack',
     'shelf.empty':'ไม่พบสินค้าที่ค้นหา ลองพิมพ์ชื่ออื่น เช่น GOATX หรือ Pack',
     // Blade storefront: hero, shelf blurbs (by product id), Jibi
+    'show.g0':'ภาพตรงขึ้น','show.g1':'สิงง่าย','show.g2':'Input Lag ต่ำลง','show.g3':'การตอบสนองเห็นผลทุกเกม','show.g4':'วงนัวตัวไหลขึ้น',
     'bl.until':'ถึง {date}',
     'bl.all':'ทั้งหมด',
     'bl.shelfTitle':'เลือกตัวที่ใช่',
@@ -157,6 +158,7 @@ const TRANSLATIONS = {
     'shelf.search':'Search products, e.g. GOATX, Pack',
     'shelf.empty':'No products match. Try another name, like GOATX or Pack.',
     // Blade storefront: hero, shelf blurbs (by product id), Jibi
+    'show.g0':'Truer picture','show.g1':'Easier to stay on target','show.g2':'Lower input lag','show.g3':'A response you notice in every game','show.g4':'Smoother movement in crowded fights',
     'bl.until':'until {date}',
     'bl.all':'All',
     'bl.shelfTitle':'Pick yours',
@@ -248,6 +250,7 @@ const TRANSLATIONS = {
     'shelf.search':'Tìm sản phẩm, ví dụ GOATX, Pack',
     'shelf.empty':'Không tìm thấy sản phẩm. Thử tên khác, ví dụ GOATX hoặc Pack.',
     // Blade storefront: hero, shelf blurbs (by product id), Jibi
+    'show.g0':'Hình ảnh chuẩn hơn','show.g1':'Bám mục tiêu dễ hơn','show.g2':'Input Lag thấp hơn','show.g3':'Phản hồi rõ rệt trong mọi game','show.g4':'Di chuyển mượt hơn khi giao tranh đông',
     'bl.until':'đến {date}',
     'bl.all':'Tất cả',
     'bl.shelfTitle':'Chọn bản của bạn',

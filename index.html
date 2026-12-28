@@ -522,66 +522,70 @@
   </div>
 </section>
 
-<!-- ══ GOATX V2.5 FEATURE ══ -->
-<section class="section section-tight" id="update">
+<!-- ══ GOATX V2.5 ══
+     Same parts as the hero: one still blade in the box's colour, the whole box in front of it.
+     Prices are the regular ones until js/shop.js heroPrices puts in the live price. -->
+<section class="bl-show" id="update" data-blade="goat">
+  <div class="bl-show-art">
+    <svg class="bl-cut" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-card"/><g class="bl-light" clip-path="url(#cut-card)"><path style="--dx:136px;--dy:-279px" d="M-53.9,345.0 225.8,150.8 223.3,155.8 -56.4,350.0zM-59.9,357.2 219.8,163.0 195.0,214.1 -84.7,408.3z"/></g></svg>
+    <img src="assets/img/box/hero-goatx.webp" alt="กล่อง GOATX V2.5" width="897" height="1202" loading="lazy" decoding="async">
+  </div>
   <div class="container">
-    <article class="feature reveal">
-      <div class="feature-body">
-        <h2 class="feature-title">GOATX</h2>
-        <p class="feature-sub">Setting V2.5</p>
-        <ul class="check-list">
-          <li>ภาพตรงขึ้น</li>
-          <li>สิงง่าย</li>
-          <li>Input Lag ต่ำลง</li>
-          <li>การตอบสนองเห็นผลทุกเกม</li>
-          <li>วงนัวตัวไหลขึ้น</li>
-        </ul>
-        <div class="feature-cta" id="goatxBuyRow">
-          <a href="#" class="btn btn-primary btn-lg" data-action="buy" data-product="5">
-            <svg class="i"><use href="#i-cart"/></svg> ซื้อ GOATX V2.5
-          </a>
-        </div>
+    <div class="bl-show-copy">
+      <h2 class="bl-show-title">GOATX V2.5</h2>
+      <ul class="bl-points">
+        <li data-i18n="show.g0">ภาพตรงขึ้น</li>
+        <li data-i18n="show.g1">สิงง่าย</li>
+        <li data-i18n="show.g2">Input Lag ต่ำลง</li>
+        <li data-i18n="show.g3">การตอบสนองเห็นผลทุกเกม</li>
+        <li data-i18n="show.g4">วงนัวตัวไหลขึ้น</li>
+      </ul>
+      <div class="bl-buyline">
+        <p class="bl-show-price" data-price-of="5">฿648</p>
+        <div class="bl-cta"><button class="btn btn-primary btn-lg" type="button" data-action="buy" data-pick="5" data-buy-of="5"><span data-i18n="btn.order">สั่งซื้อ</span></button></div>
       </div>
-      <!-- Break-out 3D (js/main.js pop3d): the box-free art sits in a smaller panel, the box stays full size
-           in front of it, so it pokes out past the panel; the stack tilts toward the pointer. -->
-      <div class="feature-media pop3d" data-pop3d>
-        <div class="pop3d-stage">
-          <div class="pop3d-panel"><img class="pop3d-bg" src="assets/img/pop3d/goatx-bg.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async"></div>
-          <img class="pop3d-layer is-box" style="--z:70px" src="assets/img/pop3d/goatx-box.webp" alt="GOATX Setting V2.5" width="1200" height="1200" loading="lazy" decoding="async">
-        </div>
-      </div>
-    </article>
+    </div>
   </div>
 </section>
 
-<!-- ══ UPDATE V2.5 — the banner that used to sit in the hero ══ -->
-<section class="section section-tight" id="v25">
+<!-- ══ UPDATE V2.5 ══ MAX PACK large, the other V2.5 products as rows; each row opens the checkout -->
+<section class="bl-show is-flip" id="v25" data-blade="max">
+  <div class="bl-show-art">
+    <svg class="bl-cut" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-card"/><g class="bl-light" clip-path="url(#cut-card)"><path style="--dx:136px;--dy:-279px" d="M-53.9,345.0 225.8,150.8 223.3,155.8 -56.4,350.0zM-59.9,357.2 219.8,163.0 195.0,214.1 -84.7,408.3z"/></g></svg>
+    <img src="assets/img/box/hero-max.webp" alt="กล่อง MAX PACK V2.5" width="861" height="1240" loading="lazy" decoding="async">
+  </div>
   <div class="container">
-    <article class="card soon soon-square reveal">
-      <div class="soon-media pop3d" data-pop3d>
-        <div class="pop3d-stage">
-          <div class="pop3d-panel"><img class="pop3d-bg" src="assets/img/pop3d/v25-bg.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async"></div>
-          <img class="pop3d-layer is-box" style="--z:55px" src="assets/img/pop3d/v25-boxes.webp" alt="UPDATE V2.5 — GOATX, SHX, ULTIMATEX, ULTIMATEX Plus" width="1200" height="1200" loading="lazy" decoding="async">
-          <img class="pop3d-layer is-text" style="--z:95px" src="assets/img/pop3d/v25-text.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async">
-        </div>
+    <div class="bl-show-copy">
+      <h2 class="bl-show-title">UPDATE V2.5</h2>
+      <h3 class="bl-show-name">MAX PACK V2.5</h3>
+      <p class="bl-show-desc" data-i18n="blurb.8">GOATX + ULTIMATEX + PLUS รุ่น V2.5 ครบ 3 ตัว</p>
+      <div class="bl-buyline">
+        <p class="bl-show-price" data-price-of="8">฿1,708</p>
+        <div class="bl-cta"><button class="btn btn-primary btn-lg" type="button" data-action="buy" data-pick="8" data-buy-of="8"><span data-i18n="btn.order">สั่งซื้อ</span></button></div>
       </div>
-      <div class="soon-body">
-        <p class="soon-status"><span class="live-dot"></span>อัปเดตใหม่</p>
-        <h2 class="soon-title">UPDATE V2.5</h2>
-        <p class="soon-sub">GOATX · SHX · ULTIMATEX · ULTIMATEX Plus</p>
-        <ul class="soon-list">
-          <li><strong>Max Pack → v2.5</strong><span>GOATX + ULTIMATEX + ULTIMATEX PLUS V2.5 ครบ 3 ตัวฮิต !</span></li>
-          <li><strong>GOATX V2.5</strong><span>GOATX Setting V2.5 — 39 tweaks</span></li>
-          <li><strong>SHX V2.5</strong><span>SHX Setting V2.5</span></li>
-          <li><strong>Goat Pack → v2.5</strong><span>GOATX + ULTIMATEX V2.5</span></li>
-          <li><strong>Elite Pack → v2.5</strong><span>ULTIMATEX + ULTIMATEX PLUS V2.5</span></li>
-        </ul>
-        <div class="soon-cta">
-          <a href="#" class="btn btn-primary btn-lg" data-action="buy" data-pick="8"><svg class="i"><use href="#i-cart"/></svg> ซื้อ Max Pack V2.5</a>
-          <a href="#shelf" class="btn btn-ghost btn-lg">ดูสินค้า ↓</a>
-        </div>
-      </div>
-    </article>
+      <ul class="bl-rows">
+        <li><button class="bl-row" type="button" data-action="buy" data-pick="5" data-buy-of="5">
+          <img src="assets/img/box/goatx-v2-5.webp" alt="" width="384" height="514" loading="lazy" decoding="async">
+          <span class="bl-row-text"><b>GOATX V2.5</b><span data-i18n="blurb.5">ทำมาเพื่อ FiveM โดยเฉพาะ</span></span>
+          <span class="bl-row-price" data-price-of="5">฿648</span>
+        </button></li>
+        <li><button class="bl-row" type="button" data-action="buy" data-pick="7" data-buy-of="7">
+          <img src="assets/img/box/shx-v2-5.webp" alt="" width="384" height="514" loading="lazy" decoding="async">
+          <span class="bl-row-text"><b>SHX V2.5</b><span data-i18n="blurb.7">เน้นเน็ตและปิง</span></span>
+          <span class="bl-row-price" data-price-of="7">฿488</span>
+        </button></li>
+        <li><button class="bl-row" type="button" data-action="buy" data-pick="9" data-buy-of="9">
+          <img src="assets/img/box/goat-pack-v2-5.webp" alt="" width="384" height="514" loading="lazy" decoding="async">
+          <span class="bl-row-text"><b>GOAT PACK V2.5</b><span data-i18n="blurb.9">GOATX + ULTIMATEX รุ่น V2.5</span></span>
+          <span class="bl-row-price" data-price-of="9">฿1,267</span>
+        </button></li>
+        <li><button class="bl-row" type="button" data-action="buy" data-pick="10" data-buy-of="10">
+          <img src="assets/img/box/elite-pack-v2-5.webp" alt="" width="384" height="514" loading="lazy" decoding="async">
+          <span class="bl-row-text"><b>ELITE PACK V2.5</b><span data-i18n="blurb.10">ULTIMATEX + PLUS รุ่น V2.5</span></span>
+          <span class="bl-row-price" data-price-of="10">฿1,298</span>
+        </button></li>
+      </ul>
+    </div>
   </div>
 </section>
 
