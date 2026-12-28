@@ -62,4 +62,5 @@
     render();
   };
   document.addEventListener('ix:products', render);
+  render();   // the list may have arrived before this file did
 })();

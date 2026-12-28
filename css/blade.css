@@ -191,7 +191,7 @@ main .eyebrow { display: none; }
 
 /* the full link row needs the room here; the shelf has its own search */
 @media (min-width: 1341px) and (max-width: 1480px) { .nav-search { display: none; } .nav-actions { margin-left: auto; } }
-@media (min-width: 1481px) { .nav-inner { max-width: 1440px; } }
+@media (min-width: 1481px) { :root { --container: 1400px; } }
 @media (max-width: 1080px) {
   .bl-stage { height: clamp(470px, 60vw, 640px); }
   .bl-box, #blScene3 .bl-box { height: min(88%, 55vw); }
