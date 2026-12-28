@@ -874,279 +874,159 @@ async function openHistory() {
 /* ══ Product shelf (#shelf on the page) ══
    Built from the same /products list as the shop, so a new product, name or price shows up
    here without editing index.html. The HTML holds a copy of the cards for when the API fails. */
-// title / sub are js/i18n.js keys (shelf.*), so the rows follow the language picker
+// title / sub are js/i18n.js keys (shelf.*), so the headings follow the language picker
 const SHELF_GROUPS = [
-  { title: 'shelf.setting', sub: 'shelf.settingSub', icon: 'i-gear', cats: ['v25', 'setting', 'supportx'], drift: true },
-  { title: 'shelf.athenax', sub: 'shelf.athenaxSub', icon: 'i-box', cats: ['athenax-pack'] },
-  { title: 'shelf.pack', sub: 'shelf.packSub', icon: 'i-box', cats: ['pack'] },
+  { type: 'pack', title: 'shelf.pack', sub: 'shelf.packSub', cats: ['pack'] },
+  { type: 'setting', title: 'shelf.setting', sub: 'shelf.settingSub', cats: ['v25', 'setting', 'supportx'] },
+  { type: 'pack', title: 'shelf.athenax', sub: 'shelf.athenaxSub', cats: ['athenax-pack'] },
 ];
-// The first row: the featured pick (HOT), whatever is on promo right now (SALE), the V2.5 update (NEW).
-// Every label comes from the API's own data, so nothing here claims sales numbers.
-const SHELF_PICKS = { title: 'shelf.picks', sub: 'shelf.picksSub', icon: 'i-flame' };
 
-/* Each product's colour comes from its box art (css/brand.css [data-tone]).
-   Packs are checked first because their names contain the single products. */
+/* Each product's blade colour comes from its box art (css/blade.css [data-blade]); unknown names
+   get the shop's violet. Packs are checked first because their names contain the single products. */
 const SHELF_TONES = [
-  [/aegis/i, 'aegis'], [/odyssey/i, 'odyssey'], [/olympus/i, 'olympus'], [/pantheon/i, 'pantheon'],
+  [/aegis/i, 'shx'], [/odyssey/i, 'goat'], [/olympus|pantheon/i, 'max'],
   [/max/i, 'max'], [/goat\s*pack/i, 'chrome'], [/elite/i, 'copper'],
   [/goat/i, 'goat'], [/plus/i, 'plus'], [/ultimate/i, 'ultimate'],
-  [/shx/i, 'shx'], [/internet/i, 'net'], [/support/i, 'support'], [/athena/i, 'chrome'],
+  [/shx/i, 'shx'], [/internet/i, 'net'], [/support/i, 'max'], [/athena/i, 'athenax'],
 ];
-const toneOf = name => (SHELF_TONES.find(([re]) => re.test(name || '')) || [, ''])[1];
+const toneOf = name => (SHELF_TONES.find(([re]) => re.test(name || '')) || [, 'athenax'])[1];
 
-// badge: '' | 'hot' | 'sale' | 'new'
+// Labels come from the API's own data (featured id, running promo), so nothing here claims sales numbers
 const SHELF_BADGES = {
-  hot:  '<span class="shelf-badge is-hot"><svg class="i"><use href="#i-flame"/></svg>HOT</span>',
+  hot:  '<span class="shelf-badge is-hot">HOT</span>',
   sale: '<span class="shelf-badge is-sale">SALE</span>',
-  new:  '<span class="shelf-badge is-new">V2.5</span>',
 };
+const badgeOf = p => p.id === FEATURED_ID ? 'hot' : p.promo && hasPromo(p) ? 'sale' : '';
 
-/* 3D boxes: assets/img/shop-3d/<name>.webp is the box cut out of the shop art (transparent, same
-   640x640 canvas) and <name>-bg.webp the art with the box painted out and blurred. A product whose
-   image has no cutout yet renders as the flat image, exactly as before. */
-const SHELF_3D = new Set([
+/* assets/img/box/<name>.webp is the box cut out of the shop art. A product whose image has no
+   cutout yet renders as the flat image, without a blade behind it. */
+const SHELF_BOXES = new Set([
   'aegis-pack', 'athenax', 'elite-pack-v2-5', 'goat-pack-v2-5', 'goatx-v2-0', 'goatx-v2-5', 'internet-x',
   'max-pack-v2-5', 'odyssey-pack', 'olympus-pack', 'pantheon-pack', 'shx-v-2', 'shx-v2-5', 'supportx',
   'ultimatex-plus', 'ultimatex',
 ]);
-const SHELF_3D_NAMED = new Set(['aegis-pack', 'odyssey-pack', 'olympus-pack', 'pantheon-pack']);   // <name>-text.webp
-function shelfMedia(url) {
-  const name = (url.match(/\/assets\/img\/shop\/([a-z0-9-]+)\.webp$/i) || [])[1];
-  if (!name || !SHELF_3D.has(name)) return { cls: '', html: `<img src="${esc(url)}" alt="" width="640" height="640" loading="lazy" decoding="async">` };
-  const base = `assets/img/shop-3d/${name}`;
-  return {
-    cls: ' is-3d',
-    html: `<img class="shelf-bg" src="${base}-bg.webp" alt="" width="320" height="320" loading="lazy" decoding="async">`
-      // ATHENAX packs: their printed name (AEGIS, ODYSSEY, …) stays sharp over the blurred backdrop
-      + (SHELF_3D_NAMED.has(name) ? `<img class="shelf-text" src="${base}-text.webp" alt="" width="640" height="640" loading="lazy" decoding="async">` : '')
-      + '<span class="shelf-shadow" aria-hidden="true"></span>'
-      + `<img class="shelf-box" src="${base}.webp" alt="" width="640" height="640" loading="lazy" decoding="async">`,
-  };
+function boxOf(p) {
+  const name = (String(p.image_url || '').match(/\/assets\/img\/shop\/([a-z0-9-]+)\.webp$/i) || [])[1];
+  return name && SHELF_BOXES.has(name) ? `assets/img/box/${name}.webp` : '';
+}
+function shelfMedia(p) {
+  const box = boxOf(p);
+  if (box) return '<svg class="bl-cut is-narrow" aria-hidden="true"><use href="#blade-card"/></svg><svg class="bl-cut is-wide" aria-hidden="true"><use href="#blade-wide"/></svg>'
+    + `<img class="shelf-box" src="${box}" alt="" loading="lazy" decoding="async">`;
+  return p.image_url
+    ? `<img class="shelf-flat" src="${esc(p.image_url)}" alt="" width="640" height="640" loading="lazy" decoding="async">`
+    : '<svg class="i"><use href="#i-gear"/></svg>';
 }
 
-function renderShelfCard(p, badge = '') {
+// How a name reads on the page; the checkout shows the API's own spelling
+const shelfName = p => String(p.name || '').replace(/\s*→\s*/, ' ').replace(/XXPLUS$/i, 'X PLUS');
+// One line per product in the page language (js/i18n.js blurb.<id>), else the API's description
+const blurbKey = p => (TRANSLATIONS.th[`blurb.${p.id}`] ? `blurb.${p.id}` : '');
+
+function shelfPrice(p) {
   const { soon, out } = productState(p);
-  const tone = toneOf(p.name);
-  const price = soon ? '<span class="shelf-note">เร็วๆ นี้</span>'
-    : out ? '<span class="shelf-note">สินค้าหมด</span>'
-    : `<span class="shelf-price">${hasPromo(p) ? wasHtml(p) : ''}฿${fmt(p.price)}</span>`;
+  if (soon || out) { const k = soon ? 'shelf.soon' : 'shelf.out'; return `<span class="shelf-note" data-i18n="${k}">${esc(tr(k))}</span>`; }
+  return `<span class="shelf-price">฿${fmt(p.price)}${hasPromo(p) ? wasHtml(p) : ''}</span>`;
+}
+
+function renderShelfCard(p) {
+  const { soon, out } = productState(p);
   // the whole card is the button; this only shows that it can be bought
-  const buy = soon || out ? '' : `<span class="btn btn-primary btn-sm shelf-buy" data-i18n="btn.order">${esc(tr('btn.order'))}</span>`;
-  const media = p.image_url ? shelfMedia(p.image_url) : { cls: '', html: '<svg class="i"><use href="#i-gear"/></svg>' };
-  const q = `${p.name} ${p.description || ''}`.toLowerCase();
+  const buy = soon || out ? '' : `<span class="btn btn-primary btn-sm shelf-buy"><span data-i18n="btn.order">${esc(tr('btn.order'))}</span></span>`;
+  const key = blurbKey(p);
+  const desc = key ? tr(key) : p.description || '';
+  const q = `${p.name} ${shelfName(p)} ${p.description || ''} ${desc}`.toLowerCase();
   return `
-        <button class="card card-hover shelf-item${out && !soon ? ' is-out' : ''}" data-action="buy" data-pick="${Number(p.id)}"${tone ? ` data-tone="${tone}"` : ''} data-q="${esc(q)}">
-          <span class="shelf-img${media.cls}">${media.html}${SHELF_BADGES[badge] || ''}</span>
-          <span class="shelf-label">${esc(p.name)}</span>
-          <span class="shelf-desc">${esc(p.description || '')}</span>
-          <span class="shelf-foot">${price}${buy}</span>
+        <button class="shelf-item${out && !soon ? ' is-out' : ''}" type="button" data-action="buy" data-pick="${Number(p.id)}" data-blade="${toneOf(p.name)}" data-q="${esc(q)}">
+          <span class="shelf-img">${shelfMedia(p)}${soon || out ? '' : SHELF_BADGES[badgeOf(p)] || ''}</span>
+          <span class="shelf-label">${esc(shelfName(p))}</span>
+          <span class="shelf-desc"${key ? ` data-i18n="${key}"` : ''}>${esc(desc)}</span>
+          <span class="shelf-foot">${shelfPrice(p)}${buy}</span>
         </button>`;
 }
 
 function renderShelfRow(group, cards) {
   return `
-      <div class="shelf-row"${group.drift ? ' data-drift' : ''}>
-        <div class="shelf-row-head">
-          <h3 class="shelf-group-title"><svg class="i"><use href="#${group.icon}"/></svg><span class="shelf-row-name" data-i18n="${group.title}">${esc(tr(group.title))}</span> <span class="shelf-row-sub" data-i18n="${group.sub}">${esc(tr(group.sub))}</span></h3>
-          <div class="shelf-arrows">
-            <button class="icon-btn" type="button" data-action="shelf-scroll" data-dir="-1" aria-label="เลื่อนซ้าย"><svg class="i"><use href="#i-chev-l"/></svg></button>
-            <button class="icon-btn" type="button" data-action="shelf-scroll" data-dir="1" aria-label="เลื่อนขวา"><svg class="i"><use href="#i-chev-r"/></svg></button>
-          </div>
-        </div>
-        <div class="shelf-track">${cards}</div>
+      <div class="shelf-row" data-type="${group.type}">
+        <h3 class="shelf-group-title"><span class="shelf-row-name" data-i18n="${group.title}">${esc(tr(group.title))}</span> <span class="shelf-row-sub" data-i18n="${group.sub}">${esc(tr(group.sub))}</span></h3>
+        <div class="shelf-grid">${cards}</div>
       </div>`;
 }
 
+let shelfProducts = [];   // last /products answer; js/blade.js reads it for Jibi's advice
 async function renderShelf() {
   const root = $('#shelf-groups');
   if (!root) return;
-  let products;
-  try { products = await fetchProducts(); } catch { return; }   // keep the HTML copy
+  try { shelfProducts = await fetchProducts(); } catch { return; }   // keep the HTML copy
 
-  const rank = p => SHELF_GROUPS.flatMap(g => g.cats).indexOf(catOf(p));
-  const sorted = [...products].sort((a, b) => rank(a) - rank(b) || a.id - b.id);
-  const live = p => { const s = productState(p); return !s.soon && !s.out; };
-  const picks = [
-    ...sorted.filter(p => p.id === FEATURED_ID && live(p)).map(p => [p, 'hot']),
-    ...sorted.filter(p => p.id !== FEATURED_ID && p.promo && live(p)).map(p => [p, 'sale']),
-    ...sorted.filter(p => p.id !== FEATURED_ID && !p.promo && p.category === 'v25' && live(p)).map(p => [p, 'new']),
-  ];
-  root.innerHTML = (picks.length ? renderShelfRow(SHELF_PICKS, picks.map(([p, b]) => renderShelfCard(p, b)).join('')) : '')
-    + SHELF_GROUPS.map(g => {
-      const items = sorted.filter(p => g.cats.includes(catOf(p)));
-      return items.length ? renderShelfRow(g, items.map(p => renderShelfCard(p)).join('')) : '';
-    }).join('');
-  setupShelfDrift();
+  root.innerHTML = SHELF_GROUPS.map(g => {
+    const items = shelfProducts.filter(p => g.cats.includes(catOf(p)))
+      .sort((a, b) => g.cats.indexOf(catOf(a)) - g.cats.indexOf(catOf(b)) || a.id - b.id);
+    return items.length ? renderShelfRow(g, items.map(renderShelfCard).join('')) : '';
+  }).join('');
   shelfFilter();
-  heroPrices(products);
+  heroPrices();
+  document.dispatchEvent(new CustomEvent('ix:products'));
 }
 
-/* Prices written into the page outside the shelf (the hero's ATHENAX buy bar) follow the API too:
-   the struck price only while a promo or pack price is live */
-function heroPrices(products) {
+/* Prices written into the page outside the shelf (hero, ATHENAX buy bar) follow the API too:
+   the struck price only while a promo or pack price is live, "until" only while a promo has an end,
+   and a sold-out product says so instead of offering a button. */
+function heroPrices() {
+  const find = id => shelfProducts.find(p => p.id === Number(id));
   $$('[data-price-of]').forEach(el => {
-    const p = products.find(x => x.id === Number(el.dataset.priceOf));
+    const p = find(el.dataset.priceOf);
     if (!p) return;
-    el.innerHTML = `${hasPromo(p) ? `${wasHtml(p)} ` : ''}฿${fmt(p.price)}`;
+    const { soon, out } = productState(p);
+    el.innerHTML = soon || out ? esc(tr(soon ? 'shelf.soon' : 'shelf.out')) : `฿${fmt(p.price)}${hasPromo(p) ? ` ${wasHtml(p)}` : ''}`;
     el.removeAttribute('data-promo-end');
   });
-}
-
-/* Shelf rows scroll sideways; the arrows move one screen of cards and grey out at the ends */
-function syncShelfArrows(row) {
-  const t = $('.shelf-track', row);
-  const [prev, next] = $$('.shelf-arrows button', row);
-  if (!t || !prev) return;
-  if (row.classList.contains('is-looping') && !shelfQuery) { prev.disabled = next.disabled = false; return; }   // a loop has no ends
-  prev.disabled = t.scrollLeft < 4;
-  next.disabled = t.scrollLeft + t.clientWidth > t.scrollWidth - 4;
-}
-const syncAllShelfArrows = () => $$('#shelf-groups .shelf-row').forEach(syncShelfArrows);
-Actions['shelf-scroll'] = el => {
-  const row = el.closest('.shelf-row');
-  const t = $('.shelf-track', row);
-  const dir = Number(el.dataset.dir);
-  row.shelfDrift?.hold(dir);   // a drifting row pauses, and wraps before going back past its start
-  t.scrollBy({ left: dir * t.clientWidth * .9, behavior: 'smooth' });
-};
-
-/* The Single settings row drifts on its own and loops, like the reviews row (js/main.js):
-   hover, keyboard focus, a touch or an arrow press pauses it, and it carries on from wherever
-   the visitor left it. The cards are cloned once so the loop has no seam; the copies stay
-   clickable (they open the same checkout) but are hidden from screen readers and the Tab key.
-   While a search is typed the copies hide and the row stands still. Not gated on
-   prefers-reduced-motion, for the same reason as the reviews row: it is slow and pauses on use. */
-const SHELF_DRIFT_SPEED = 26;   // px per second
-function setupShelfDrift() {
-  const row = $('#shelf-groups .shelf-row[data-drift]');
-  const track = row && $('.shelf-track', row);
-  if (!track || row.shelfDrift || track.children.length < 2) return;
-
-  const cards = Array.from(track.children);
-  cards.forEach(card => {
-    const copy = card.cloneNode(true);
-    copy.classList.add('is-copy');
-    copy.setAttribute('aria-hidden', 'true');
-    copy.tabIndex = -1;
-    track.append(copy);
+  $$('[data-price-now]').forEach(el => {
+    const p = find(el.dataset.priceNow);
+    if (p) el.textContent = `฿${fmt(p.price)}`;
   });
-  row.classList.add('is-looping');
-
-  // width of one full set of cards = where the first copy starts
-  const loopWidth = () => (track.children[cards.length]?.offsetLeft ?? 0) - cards[0].offsetLeft;
-  const step = () => cards[0].offsetWidth + (parseFloat(getComputedStyle(track).columnGap) || 0);
-  let pos = track.scrollLeft, last = 0, holdUntil = 0;
-  let hover = false, touch = false, focus = false, inView = false, touchTimer = 0;
-
-  row.shelfDrift = {
-    hold(dir) {
-      holdUntil = performance.now() + 3000;
-      const w = loopWidth();
-      if (w > 0 && dir < 0 && track.scrollLeft < step()) track.scrollLeft += w;
-    },
-  };
-
-  const tick = now => {
-    if (!row.isConnected) return;   // the API re-render replaced this row
-    const dt = last ? Math.min(now - last, 64) : 0;
-    last = now;
-    if (inView && !shelfQuery && !hover && !touch && !focus && now > holdUntil) {
-      if (Math.abs(track.scrollLeft - pos) > 2) pos = track.scrollLeft;   // the visitor moved it
-      pos += SHELF_DRIFT_SPEED * dt / 1000;
-      const w = loopWidth();
-      if (w > 0 && pos >= w) pos -= w;
-      track.scrollLeft = pos;
-    } else {
-      pos = track.scrollLeft;
-    }
-    requestAnimationFrame(tick);
-  };
-
-  track.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
-  track.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hover = false; });
-  track.addEventListener('touchstart', () => { touch = true; clearTimeout(touchTimer); }, { passive: true });
-  track.addEventListener('touchend', () => { touchTimer = setTimeout(() => { touch = false; }, 2500); }, { passive: true });
-  row.addEventListener('focusin', () => { focus = true; });
-  row.addEventListener('focusout', () => { focus = false; });
-  new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; }).observe(track);
-  requestAnimationFrame(tick);
+  $$('[data-until-of]').forEach(el => {
+    const p = find(el.dataset.untilOf);
+    const end = p && hasPromo(p) && !productState(p).out ? Date.parse(p.promo?.ends_at) : NaN;
+    el.textContent = Number.isFinite(end) ? tr('bl.until', {
+      date: new Date(end).toLocaleDateString(document.documentElement.lang || 'th', { day: 'numeric', month: 'short', timeZone: 'Asia/Bangkok' }),
+    }) : '';
+  });
+  $$('[data-buy-of]').forEach(el => {
+    const p = find(el.dataset.buyOf);
+    if (!p) return;
+    const { soon, out } = productState(p);
+    el.disabled = soon || out;
+  });
 }
-$('#shelf-groups')?.addEventListener('scroll', e => {
-  if (e.target.classList?.contains('shelf-track')) syncShelfArrows(e.target.closest('.shelf-row'));
-}, { capture: true, passive: true });
-window.addEventListener('resize', syncAllShelfArrows);
+document.addEventListener('ix:lang', heroPrices);
 
-/* 3D tilt: the box under the pointer leans toward it and lifts off its backdrop, the backdrop
-   drifts the other way. Driven from JS (one delegated listener, one rAF loop that sleeps when
-   nothing moves) because base.css flattens CSS transitions under prefers-reduced-motion, which
-   is on for many customers. Touch screens get a still, lifted pose from CSS instead. */
-(() => {
-  const root = $('#shelf-groups');
-  if (!root || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  const MAX_X = 8, MAX_Y = 11;   // degrees
-  const live = new Map();        // .shelf-img → { tx, ty, tl, x, y, l }
-  let raf = 0;
-
-  const paint = (img, st) => {
-    const box = $('.shelf-box', img), bg = $('.shelf-bg', img), sh = $('.shelf-shadow', img);
-    box.style.transform = `perspective(900px) rotateX(${st.x.toFixed(2)}deg) rotateY(${st.y.toFixed(2)}deg) scale(${(1 + .05 * st.l).toFixed(3)})`;
-    bg.style.transform = `scale(1.12) translate(${(-st.y * .35).toFixed(2)}px, ${(st.x * .35).toFixed(2)}px)`;
-    sh.style.opacity = (.55 + .45 * st.l).toFixed(2);
-    sh.style.transform = `translate(${(-st.y * .9).toFixed(2)}px, ${(4 * st.l).toFixed(2)}px) scale(${(1 + .08 * st.l).toFixed(3)})`;
-  };
-  const frame = () => {
-    raf = 0;
-    live.forEach((st, img) => {
-      const k = .16;
-      st.x += (st.tx - st.x) * k; st.y += (st.ty - st.y) * k; st.l += (st.tl - st.l) * k;
-      const done = Math.abs(st.tx - st.x) < .02 && Math.abs(st.ty - st.y) < .02 && Math.abs(st.tl - st.l) < .005;
-      if (done) { st.x = st.tx; st.y = st.ty; st.l = st.tl; }
-      if (img.isConnected) paint(img, st);
-      if (done && st.tl === 0 || !img.isConnected) live.delete(img);
-    });
-    if (live.size) raf = requestAnimationFrame(frame);
-  };
-  const aim = (img, tx, ty, tl) => {
-    const st = live.get(img) || { x: 0, y: 0, l: 0 };
-    Object.assign(st, { tx, ty, tl });
-    live.set(img, st);
-    raf ||= requestAnimationFrame(frame);
-  };
-
-  let current = null;
-  root.addEventListener('pointermove', e => {
-    const img = e.target.closest?.('.shelf-item')?.querySelector('.shelf-img.is-3d');
-    if (current && current !== img) aim(current, 0, 0, 0);
-    current = img;
-    if (!img) return;
-    const r = img.getBoundingClientRect();
-    const px = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1) - .5;
-    const py = Math.min(Math.max((e.clientY - r.top) / r.height, 0), 1) - .5;
-    aim(img, -py * 2 * MAX_X, px * 2 * MAX_Y, 1);
-  }, { passive: true });
-  root.addEventListener('pointerleave', () => { if (current) aim(current, 0, 0, 0); current = null; });
-})();
-
-/* Product search (nav + shelf head share one query): filters the cards, hides empty rows */
+/* Product search (nav + shelf head share one query) and the type buttons filter the same cards */
 let shelfQuery = '';
+let shelfType = 'all';
 function shelfFilter() {
   const root = $('#shelf-groups');
   if (!root) return;
   let any = false;
+  root.classList.toggle('is-searching', !!shelfQuery);   // wide cards go back to one column
   $$('.shelf-row', root).forEach(row => {
     let n = 0;
     $$('.shelf-item', row).forEach(c => {
-      const copy = c.classList.contains('is-copy');   // loop copies (setupShelfDrift) only show unfiltered
-      const hit = !shelfQuery || (!copy && (c.dataset.q || c.textContent.toLowerCase()).includes(shelfQuery));
+      const hit = !shelfQuery || c.dataset.q.includes(shelfQuery);
       c.hidden = !hit;
-      if (!copy) n += hit;
+      n += hit;
     });
-    row.hidden = n === 0; any ||= n > 0;
+    row.hidden = n === 0 || (shelfType !== 'all' && row.dataset.type !== shelfType);
+    any ||= !row.hidden;
   });
   const empty = $('#shelfEmpty');
   if (empty) empty.hidden = any;
-  syncAllShelfArrows();
 }
+Actions['shelf-filter'] = el => {
+  shelfType = el.dataset.filter;
+  $$('[data-action="shelf-filter"]').forEach(b => b.setAttribute('aria-pressed', String(b === el)));
+  shelfFilter();
+};
 $$('[data-shelf-search]').forEach(form => {
   const input = $('input', form);
   input.addEventListener('input', () => {
@@ -1156,7 +1036,6 @@ $$('[data-shelf-search]').forEach(form => {
   });
   // Enter → js/boot.js (registered before these deferred scripts, so an early Enter never reloads)
 });
-setupShelfDrift();   // the HTML copy of the rows drifts too, until the API re-render replaces it
 shelfFilter();
 
 /* ══ Actions ══ */

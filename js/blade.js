@@ -1,0 +1,65 @@
+/* ══════════════════════════════════════════════════
+   INSIDEX — Hero product switcher + Jibi's advice (css/blade.css)
+   Loads after shop.js: uses its product list, prices and Actions.buy.
+══════════════════════════════════════════════════ */
+
+/* ── Hero: four products, one shown at a time ── */
+(() => {
+  const stage = $('#blStage');
+  const tabs = $$('#blTabs .bl-tab');
+  const scenes = $$('.bl-scene', stage);
+  let cur = 0;
+
+  const load = s => {
+    const img = $('img[data-src]', s);
+    if (img) { img.src = img.dataset.src; img.removeAttribute('data-src'); }
+  };
+  // the three hidden boxes load once the page itself is done, so the first view stays light
+  if (document.readyState === 'complete') scenes.forEach(load);
+  else window.addEventListener('load', () => scenes.forEach(load), { once: true });
+
+  function show(i) {
+    if (i === cur) return;
+    cur = i;
+    load(scenes[i]);
+    stage.dataset.blade = scenes[i].dataset.blade;   // blades keep still, only their colour changes
+    scenes.forEach((s, j) => {
+      s.classList.toggle('is-on', j === i);
+      s.classList.toggle('is-in', j === i);
+      s.inert = j !== i;
+    });
+    tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(j === i)); t.tabIndex = j === i ? 0 : -1; });
+  }
+  tabs.forEach((t, i) => t.addEventListener('click', () => show(i)));
+  $('#blTabs').addEventListener('keydown', e => {
+    const n = { ArrowRight: cur + 1, ArrowLeft: cur - 1, Home: 0, End: tabs.length - 1 }[e.key];
+    if (n === undefined) return;
+    e.preventDefault();
+    show((n + tabs.length) % tabs.length);
+    tabs[cur].focus();
+  });
+})();
+
+/* ── Jibi: pick a problem, get one product ── */
+(() => {
+  const PICKS = [5, 2, 3, 7, 8];   // product id per question (js/i18n.js bl.q0… / bl.a0…)
+  let cur = 0;
+  function render() {
+    const p = shelfProducts.find(x => x.id === PICKS[cur]);
+    if (!p) return;   // API down: the HTML copy stays
+    const { soon, out } = productState(p);
+    const box = boxOf(p) || p.image_url;
+    $('#blAnswer').innerHTML = `${box ? `<img src="${esc(box)}" alt="" width="384" height="514" decoding="async">` : ''}
+      <p class="bl-answer-name">${esc(shelfName(p))}</p>
+      <p class="bl-answer-why" data-i18n="bl.a${cur}">${esc(tr(`bl.a${cur}`))}</p>
+      <div class="shelf-foot">${shelfPrice(p)}${soon || out ? '' : `<button class="btn btn-primary btn-sm" type="button" data-action="buy" data-pick="${Number(p.id)}"><span data-i18n="btn.order">${esc(tr('btn.order'))}</span></button>`}</div>`;
+  }
+  Actions.jibi = el => {
+    if (!shelfProducts.length) { openShop(PICKS[Number(el.dataset.i)]); return; }   // no list yet: the shop has its own retry
+    cur = Number(el.dataset.i);
+    $$('#blChoices button').forEach(b => b.setAttribute('aria-pressed', String(b === el)));
+    $('#blJibi').src = 'assets/img/jibi-ok.webp';
+    render();
+  };
+  document.addEventListener('ix:products', render);
+})();

@@ -1,6 +1,6 @@
 /* ══════════════════════════════════════════════════
    INSIDEX — Core helpers + UI interactions
-   Load order (all defer): main.js → i18n.js → shop.js → discord.js
+   Load order (all defer): main.js → i18n.js → shop.js → blade.js → discord.js
 ══════════════════════════════════════════════════ */
 
 /* ── Helpers (shared by the other scripts) ── */
