@@ -878,8 +878,14 @@ async function openHistory() {
 const SHELF_GROUPS = [
   { type: 'pack', title: 'shelf.pack', sub: 'shelf.packSub', cats: ['pack'] },
   { type: 'setting', title: 'shelf.setting', sub: 'shelf.settingSub', cats: ['v25', 'setting', 'supportx'] },
+  { type: 'setting', title: 'shelf.old', sub: 'shelf.oldSub', cats: ['v25', 'setting'], old: true },
   { type: 'pack', title: 'shelf.athenax', sub: 'shelf.athenaxSub', cats: ['athenax-pack'] },
 ];
+// Earlier versions whose box looks like the current one: still sold, in a small row of their own
+const OLD_VERSIONS = new Set([1, 4]);   // GOATX v2.0, Shx V.2
+const groupItems = (g, list) => list
+  .filter(p => g.cats.includes(catOf(p)) && OLD_VERSIONS.has(p.id) === !!g.old)
+  .sort((a, b) => g.cats.indexOf(catOf(a)) - g.cats.indexOf(catOf(b)) || a.id - b.id);
 
 /* Each product's blade colour comes from its box art (css/blade.css [data-blade]); unknown names
    get the shop's violet. Packs are checked first because their names contain the single products. */
@@ -951,7 +957,7 @@ function renderShelfCard(p) {
 
 function renderShelfRow(group, cards) {
   return `
-      <div class="shelf-row" data-type="${group.type}">
+      <div class="shelf-row${group.old ? ' is-old' : ''}" data-type="${group.type}">
         <h3 class="shelf-group-title"><span class="shelf-row-name" data-i18n="${group.title}">${esc(tr(group.title))}</span> <span class="shelf-row-sub" data-i18n="${group.sub}">${esc(tr(group.sub))}</span></h3>
         <div class="shelf-grid">${cards}</div>
       </div>`;
@@ -964,8 +970,7 @@ async function renderShelf() {
   try { shelfProducts = await fetchProducts(); } catch { return; }   // keep the HTML copy
 
   root.innerHTML = SHELF_GROUPS.map(g => {
-    const items = shelfProducts.filter(p => g.cats.includes(catOf(p)))
-      .sort((a, b) => g.cats.indexOf(catOf(a)) - g.cats.indexOf(catOf(b)) || a.id - b.id);
+    const items = groupItems(g, shelfProducts);
     return items.length ? renderShelfRow(g, items.map(renderShelfCard).join('')) : '';
   }).join('');
   shelfFilter();
