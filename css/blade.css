@@ -237,18 +237,21 @@ main .eyebrow { display: none; }
   .bl-h1 { padding-top: 24px; }
   .bl-h1 .big { font-size: clamp(56px, 17.4vw, 78px); line-height: 1.13; }
   .bl-h1:lang(vi) .big { font-size: clamp(44px, 14vw, 62px); }
-  .bl-h1 .sub { margin-top: 2px; font-size: 18px; }
+  .bl-h1 .sub { margin-top: 2px; font-size: 18px; text-shadow: 0 0 3px var(--bg), 0 0 6px var(--bg), 0 0 10px var(--bg); }   /* crosses the blades */
   .bl-scene { display: block; }
-  .bl-box, #blScene3 .bl-box { position: absolute; right: 6px; bottom: 82px; height: calc(100% - 346px); min-height: 220px; }
+  .bl-box, #blScene3 .bl-box { position: absolute; right: 6px; bottom: 99px; height: calc(100% - 360px); min-height: 220px; }
   /* price and button sit on their own black strip, below the blades */
   .bl-copy { position: absolute; inset: auto var(--gutter) 0; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 8px; padding-bottom: 16px; }
   .bl-copy::before { content: ""; position: absolute; z-index: -1; inset: -14px calc(var(--gutter) * -1) 0; background: var(--bg); }
   .bl-name { font-size: 21px; }
-  .bl-price { grid-column: 1; font-size: 36px; gap: 0 8px; }
-  .bl-price .price-was { font-size: 17px; }
-  .bl-price small { font-size: 14px; }
+  /* old price over end date, beside the price: the strip is the same height for every product */
+  .bl-price { grid-column: 1; justify-self: start; position: relative; flex-wrap: nowrap; font-size: 36px; white-space: nowrap; }
+  .bl-price:has(.price-was) { padding-right: 92px; }
+  .bl-price .price-was, .bl-price small { position: absolute; left: calc(100% - 84px); margin: 0; }
+  .bl-price .price-was { top: 4px; font-size: 16px; }
+  .bl-price small { bottom: 4px; font-size: 13.5px; }
   .bl-cta { grid-area: 1 / 2 / span 2; margin: 0 -10px 0 0; }
-  .bl-cta .btn-primary.btn-lg:not(.modal *) { --h: 58px; min-height: 58px; padding-inline: 38px; font-size: 19px; }
+  .bl-cta .btn-primary.btn-lg:not(.modal *) { --h: 58px; min-height: 58px; padding-inline: 30px; font-size: 18px; }
   .bl-tabs { padding-inline: 4px; }
   .bl-tab { min-height: 64px; padding: 4px 10px; justify-content: center; text-align: center; }
   .bl-tab::before { inset-inline: calc(64px * var(--tan) / 2 - 13px); }
