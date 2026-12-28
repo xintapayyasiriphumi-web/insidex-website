@@ -909,9 +909,13 @@ function boxOf(p) {
   const name = (String(p.image_url || '').match(/\/assets\/img\/shop\/([a-z0-9-]+)\.webp$/i) || [])[1];
   return name && SHELF_BOXES.has(name) ? `assets/img/box/${name}.webp` : '';
 }
+// The blades behind a box, and the light that runs up them on hover (css/blade.css .bl-light)
+const bladeSvg = (kind, id, light) => `<svg class="bl-cut is-${kind}" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-${id}"/>${light}</svg>`;
+const SHELF_BLADES = bladeSvg('narrow', 'card', '<g class="bl-light" clip-path="url(#cut-card)"><path style="--dx:136px;--dy:-279px" d="M-53.9,345.0 225.8,150.8 223.3,155.8 -56.4,350.0zM-59.9,357.2 219.8,163.0 195.0,214.1 -84.7,408.3z"/></g>')
+  + bladeSvg('wide', 'wide', '<g class="bl-light" clip-path="url(#cut-wide)"><path style="--dx:146px;--dy:-300px" d="M-164.6,330.0 -73.9,267.0 -75.8,270.9 -166.5,333.9zM-169.2,339.5 -78.5,276.5 -97.8,316.0 -188.5,379.0z"/><path style="--dx:145px;--dy:-298px" d="M-55.1,290.0 96.1,185.0 94.2,188.9 -57.0,293.9zM-59.7,299.5 91.5,194.5 72.2,234.0 -79.0,339.0z"/><path style="--dx:175px;--dy:-359px" d="M28.1,390.0 134.0,316.5 132.1,320.4 26.2,393.9zM23.5,399.5 129.4,326.0 110.1,365.5 4.2,439.0z"/></g>');
 function shelfMedia(p) {
   const box = boxOf(p);
-  if (box) return '<svg class="bl-cut is-narrow" aria-hidden="true"><use href="#blade-card"/></svg><svg class="bl-cut is-wide" aria-hidden="true"><use href="#blade-wide"/></svg>'
+  if (box) return SHELF_BLADES
     + `<img class="shelf-box" src="${box}" alt="" loading="lazy" decoding="async">`;
   return p.image_url
     ? `<img class="shelf-flat" src="${esc(p.image_url)}" alt="" width="640" height="640" loading="lazy" decoding="async">`

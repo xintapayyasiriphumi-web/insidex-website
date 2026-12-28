@@ -2,7 +2,7 @@
    INSIDEX — Blade skin (loaded last)
    Every slant is the 64° stroke of the INX logo (26° off vertical).
    Black ground; violet only on buttons, the chosen item and the seams; other colours come from the
-   product boxes. Backdrops stand still: only the box, and the light on the hero blades, move.
+   product boxes. Backdrops stand still: only the box, and the light on the blades, move.
    The modals (checkout, account, policy) keep their own look.
 ══════════════════════════════════════════════════ */
 :root {
@@ -103,6 +103,8 @@ main .eyebrow { display: none; }
   .bl-scene.is-in .bl-copy { animation-duration: .22s !important; }
   .bl-stage.is-lit .bl-light path { animation-duration: .75s !important; }
   .shelf-img .shelf-box { transition-duration: .3s !important; }
+  .shelf-item:hover .bl-light path { animation-duration: .6s !important; }
+  .shelf-item:hover .is-wide .bl-light path { animation-duration: .95s !important; }
 }
 
 .bl-tabs { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -152,6 +154,17 @@ main .eyebrow { display: none; }
 /* .shelf-img img.… outranks storefront.css's flat-image rule */
 .shelf-img:not(.is-3d) img.shelf-box { position: relative; z-index: 1; width: auto; max-width: 90%; height: 250px; object-fit: contain; transform-origin: center; will-change: auto; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
 .shelf-item:hover .shelf-img:not(.is-3d) img.shelf-box { transform: translateY(-6px); }
+/* the card's own light, once per visit of the mouse */
+@media (hover: hover) {
+  .shelf-item:hover .bl-light path { animation: bl-slash .6s cubic-bezier(.45, 0, .3, 1) both; }
+  .shelf-item:hover .is-wide .bl-light path { animation-duration: .95s; }   /* a wide card shows only the middle of the blades */
+  .shelf-item:hover .bl-light path:nth-of-type(2) { animation-delay: .08s; }
+  .shelf-item:hover .bl-light path:nth-of-type(3) { animation-delay: .16s; }
+  /* …so its light starts part-way, already at the card's edge */
+  .shelf-item:hover .is-wide .bl-light path:nth-of-type(1) { animation-delay: -.22s; }
+  .shelf-item:hover .is-wide .bl-light path:nth-of-type(2) { animation-delay: -.14s; }
+  .shelf-item:hover .is-wide .bl-light path:nth-of-type(3) { animation-delay: -.06s; }
+}
 .shelf-img:not(.is-3d) img.shelf-flat { width: auto; height: 100%; object-fit: contain; }
 .shelf-item:hover .shelf-img:not(.is-3d) img.shelf-flat { transform: none; }
 .shelf-badge { z-index: 2; top: 0; left: 0; padding: 7px 10px 6px; }
@@ -220,7 +233,7 @@ main .eyebrow { display: none; }
   .bl-price .price-was { font-size: 20px; }
   .bl-price small { font-size: 15px; }
   .bl-blades { overflow: visible; }
-  .bl-blades polygon:nth-child(-n+2), .bl-light:first-of-type { display: none; }
+  .bl-blades polygon:nth-child(-n+2), .bl-blades .bl-light:first-of-type { display: none; }
   .bl-tab { padding-inline: 22px; }
   .bl-tab img { display: none; }
   .shelf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -247,7 +260,7 @@ main .eyebrow { display: none; }
   .btn-primary.nav-shop:not(.modal *) { width: 56px; padding: 0; justify-content: center; }
   .bl-stage { height: clamp(500px, calc(100svh - var(--nav-h) - 68px), 660px); }
   .bl-blades { width: 100%; }
-  .bl-blades polygon:nth-child(-n+2), .bl-light:first-of-type { display: inline; }
+  .bl-blades polygon:nth-child(-n+2), .bl-blades .bl-light:first-of-type { display: inline; }
   .bl-stage.is-lit .bl-light path { animation-name: bl-slash-low; }   /* gone before it reaches the headline */
   .bl-h1 { padding-top: 24px; }
   .bl-h1 .big { font-size: clamp(56px, 17.4vw, 78px); line-height: 1.13; }
