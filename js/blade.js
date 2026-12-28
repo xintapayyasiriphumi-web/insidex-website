@@ -63,15 +63,32 @@
   const PICKS = [5, 2, 3, 7, 8];   // product id per question (js/i18n.js bl.q0… / bl.a0…)
   const POSES = ['fivem', 'mouse', 'windows', 'ping', 'all'].map(n => `assets/img/jibi/${n}.webp`);   // Jibi per question
   let cur = 0;
+  // The previous box and its blades lie over the new ones and fade out. Name, price and button change at once.
+  async function fadeBox(old, tone, now) {
+    const src = el => $('img', el)?.getAttribute('src');
+    if (!old || !src(old) || src(old) === src(now)) return;
+    $$('.is-out', old).forEach(e => e.remove());
+    old.classList.add('is-out');
+    old.dataset.blade = tone;
+    old.setAttribute('aria-hidden', 'true');
+    now.append(old);
+    const next = new Image();
+    next.src = src(now);
+    await next.decode().catch(() => {});
+    old.classList.add('is-fading');
+    setTimeout(() => old.remove(), 400);
+  }
   function render() {
     const p = shelfProducts.find(x => x.id === PICKS[cur]);
     if (!p) return;   // API down: the HTML copy stays
     const { soon, out } = productState(p);
-    $('#blAnswer').dataset.blade = toneOf(p.name);
-    $('#blAnswer').innerHTML = `<span class="shelf-img">${shelfMedia(p)}</span>
+    const card = $('#blAnswer'), old = $('.shelf-img', card), tone = card.dataset.blade;
+    card.dataset.blade = toneOf(p.name);
+    card.innerHTML = `<span class="shelf-img">${shelfMedia(p)}</span>
       <p class="bl-answer-name">${esc(shelfName(p))}</p>
       <p class="bl-answer-why" data-i18n="bl.a${cur}">${esc(tr(`bl.a${cur}`))}</p>
       <div class="shelf-foot">${shelfPrice(p)}${soon || out ? '' : `<button class="btn btn-primary btn-sm" type="button" data-action="buy" data-pick="${Number(p.id)}"><span data-i18n="btn.order">${esc(tr('btn.order'))}</span></button>`}</div>`;
+    fadeBox(old, tone, $('.shelf-img', card));
   }
   // The old pose fades out over the new one fading in. Waits for the picture, and only the last tap counts.
   async function pose(src) {

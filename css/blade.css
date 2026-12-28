@@ -103,7 +103,7 @@ main .eyebrow { display: none; }
   .bl-scene.is-in .bl-copy { animation-duration: .22s !important; }
   .bl-stage.is-lit .bl-light path { animation-duration: .75s !important; }
   .shelf-img .shelf-box { transition-duration: .3s !important; }
-  .bl-jibi :is(.is-in, .is-out) { animation-duration: .32s !important; }
+  .bl-jibi :is(.is-in, .is-out), .bl-answer .is-fading { animation-duration: .32s !important; }
   .shelf-item:hover .bl-light path { animation-duration: .6s !important; }
   .shelf-item:hover .is-wide .bl-light path { animation-duration: .95s !important; }
 }
@@ -219,6 +219,8 @@ main .eyebrow { display: none; }
 .bl-answer { align-self: stretch; display: flex; flex-direction: column; margin: 28px 0; padding: 0 24px 24px; background: var(--bg); }
 .bl-answer .shelf-img { flex: 1 0 264px; width: auto; height: 264px; margin: 0 -24px 18px; }   /* to the card's edges, blades in full colour */
 .bl-answer .shelf-img:not(.is-3d) img.shelf-box { height: 236px; }
+.bl-answer .shelf-img.is-out { position: absolute; inset: 0; z-index: 2; height: 100%; margin: 0; }
+.bl-answer .is-fading { animation: bl-out .32s ease-in-out both; }
 .bl-answer-name { margin: 0; font: 800 italic 28px/1.25 var(--font-display); text-transform: uppercase; }
 .bl-answer-why { min-height: 3.2em; margin: 2px 0 0; line-height: 1.6; color: var(--text-2); }   /* two lines kept, so the section never moves */
 .bl-answer .shelf-foot { display: flex; margin-top: 16px; }
