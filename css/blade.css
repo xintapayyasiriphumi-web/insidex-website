@@ -174,7 +174,9 @@ main .eyebrow { display: none; }
 .shelf-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; font-size: 27px; line-height: 1.2; color: var(--text); }
 .shelf-price .price-was { display: inline; margin: 0; font: 500 15.5px/1 var(--font-body); color: var(--text-2); }
 .shelf-note { font-size: 16px; line-height: 40px; color: var(--text-2); }
-.shelf-item .shelf-buy { --h: 42px; margin-right: -11px; padding: 0 26px; }
+/* straight on the picture's right edge, cut only on the inner side (as in the hero) */
+.shelf-foot .btn-primary.btn-sm:not(.modal *) { --h: 42px; --cut: calc(var(--h) * var(--tan)); min-height: 0; height: var(--h); margin: 0 0 0 auto; padding: 0 18px 0 calc(14px + var(--cut)); }
+:root[data-theme] .shelf-foot .btn-primary.btn-sm:not(.modal *)::before { inset: 0; transform: none; clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%); }
 
 /* Rows end flush: three left over → the first card is wide; one left over → it spans the row */
 #shelf-groups:not(.is-searching) .shelf-item:first-child:nth-last-child(4n+3) { grid-column: span 2; }
@@ -300,7 +302,7 @@ main .eyebrow { display: none; }
   .shelf-price { font-size: 24px; }
   /* two narrow cards per row: price on one line, the button under it at full width */
   .shelf-item .shelf-foot { flex-direction: column; align-items: stretch; }
-  .shelf-item .shelf-buy { width: auto; margin-inline: -11px; }
+  .shelf-item .shelf-foot .btn-primary.btn-sm:not(.modal *) { margin: 0; }
   #shelf-groups:not(.is-searching) .shelf-item:first-child:nth-last-child(odd) .shelf-foot { flex-direction: row; align-items: center; }
   /* the Discord button would sit on the last hero tab: it comes in once the page is scrolled */
   .fab { transition: opacity .2s, visibility .2s; }
