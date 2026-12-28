@@ -103,6 +103,7 @@ main .eyebrow { display: none; }
   .bl-scene.is-in .bl-copy { animation-duration: .22s !important; }
   .bl-stage.is-lit .bl-light path { animation-duration: .75s !important; }
   .shelf-img .shelf-box { transition-duration: .3s !important; }
+  .bl-jibi :is(.is-in, .is-out) { animation-duration: .32s !important; }
   .shelf-item:hover .bl-light path { animation-duration: .6s !important; }
   .shelf-item:hover .is-wide .bl-light path { animation-duration: .95s !important; }
 }
@@ -205,6 +206,10 @@ main .eyebrow { display: none; }
 .bl-jibi { position: relative; display: flex; align-items: flex-end; height: 430px; margin-top: -56px; }
 .bl-jibi svg { position: absolute; left: 0; bottom: 0; height: 100%; width: auto; aspect-ratio: 400 / 430; overflow: visible; clip-path: inset(0 0 0 -200px); }
 .bl-jibi img { position: relative; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }   /* every pose is drawn on the same canvas */
+.bl-jibi .is-in { animation: bl-in .32s ease-out both; }
+.bl-jibi img.is-out { position: absolute; inset: 0; animation: bl-out .32s ease-in both; }
+@keyframes bl-in { from { opacity: 0; } }
+@keyframes bl-out { to { opacity: 0; } }
 .bl-ask { align-self: start; padding-bottom: 44px; }
 .bl-ask .section-title { margin: 0; font-size: clamp(30px, 3.3vw, 46px); line-height: 1.25; }
 .bl-choices { display: grid; margin-top: 18px; }

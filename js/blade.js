@@ -73,10 +73,29 @@
       <p class="bl-answer-why" data-i18n="bl.a${cur}">${esc(tr(`bl.a${cur}`))}</p>
       <div class="shelf-foot">${shelfPrice(p)}${soon || out ? '' : `<button class="btn btn-primary btn-sm" type="button" data-action="buy" data-pick="${Number(p.id)}"><span data-i18n="btn.order">${esc(tr('btn.order'))}</span></button>`}</div>`;
   }
+  // The old pose fades out over the new one fading in. Waits for the picture, and only the last tap counts.
+  async function pose(src) {
+    const img = $('#blJibi'), next = new Image();
+    next.src = src;
+    await next.decode().catch(() => {});
+    if (POSES[cur] !== src || img.getAttribute('src') === src) return;
+    $$('.bl-jibi .is-out').forEach(e => e.remove());
+    const old = img.cloneNode();
+    old.removeAttribute('id');
+    old.loading = 'eager';
+    old.alt = '';
+    old.className = 'is-out';
+    img.after(old);
+    img.src = src;
+    img.classList.remove('is-in');
+    void img.offsetWidth;   // restart the fade
+    img.classList.add('is-in');
+    setTimeout(() => old.remove(), 400);
+  }
   Actions.jibi = el => {
     cur = Number(el.dataset.i);
     $$('#blChoices button').forEach(b => b.setAttribute('aria-pressed', String(b === el)));
-    $('#blJibi').src = POSES[cur];
+    pose(POSES[cur]);
     if (!shelfProducts.length) { openShop(PICKS[cur]); return; }   // no list yet: the shop has its own retry
     render();
   };
