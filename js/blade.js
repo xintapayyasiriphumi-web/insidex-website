@@ -61,6 +61,7 @@
 /* ── Jibi: pick a problem, get one product ── */
 (() => {
   const PICKS = [5, 2, 3, 7, 8];   // product id per question (js/i18n.js bl.q0… / bl.a0…)
+  const POSES = ['fivem', 'mouse', 'windows', 'ping', 'all'].map(n => `assets/img/jibi/${n}.webp`);   // Jibi per question
   let cur = 0;
   function render() {
     const p = shelfProducts.find(x => x.id === PICKS[cur]);
@@ -73,12 +74,17 @@
       <div class="shelf-foot">${shelfPrice(p)}${soon || out ? '' : `<button class="btn btn-primary btn-sm" type="button" data-action="buy" data-pick="${Number(p.id)}"><span data-i18n="btn.order">${esc(tr('btn.order'))}</span></button>`}</div>`;
   }
   Actions.jibi = el => {
-    if (!shelfProducts.length) { openShop(PICKS[Number(el.dataset.i)]); return; }   // no list yet: the shop has its own retry
     cur = Number(el.dataset.i);
     $$('#blChoices button').forEach(b => b.setAttribute('aria-pressed', String(b === el)));
-    $('#blJibi').src = 'assets/img/jibi-ok.webp';
+    $('#blJibi').src = POSES[cur];
+    if (!shelfProducts.length) { openShop(PICKS[cur]); return; }   // no list yet: the shop has its own retry
     render();
   };
+  // the first pose is lazy; once it is wanted, fetch the others so a tap swaps at once
+  const jibi = $('#blJibi');
+  const rest = () => POSES.slice(1).forEach(src => { new Image().src = src; });
+  if (jibi.complete && jibi.naturalWidth) rest();
+  else jibi.addEventListener('load', rest, { once: true });
   document.addEventListener('ix:products', render);
   render();   // the list may have arrived before this file did
 })();

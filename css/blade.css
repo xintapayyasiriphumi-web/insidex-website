@@ -187,10 +187,10 @@ main .eyebrow { display: none; }
 
 /* ── Jibi ── */
 .bl-help { --step: 62%; margin-top: 64px; padding: 0; }
-.bl-help-in { display: grid; grid-template-columns: minmax(220px, .8fr) 1.15fr 1fr; gap: 20px 48px; align-items: end; }
+.bl-help-in { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 1.04fr) minmax(0, .92fr); gap: 20px 48px; align-items: end; }
 .bl-jibi { position: relative; display: flex; align-items: flex-end; height: 430px; margin-top: -56px; }
-.bl-jibi svg { position: absolute; left: 0; bottom: 0; height: 100%; width: auto; aspect-ratio: 400 / 430; }
-.bl-jibi img { position: relative; width: auto; max-width: none; height: 100%; margin-left: -10px; }
+.bl-jibi svg { position: absolute; left: 0; bottom: 0; height: 100%; width: auto; aspect-ratio: 400 / 430; overflow: visible; clip-path: inset(0 0 0 -200px); }
+.bl-jibi img { position: relative; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }   /* every pose is drawn on the same canvas */
 .bl-ask { align-self: start; padding-bottom: 44px; }
 .bl-ask .section-title { margin: 0; font-size: clamp(30px, 3.3vw, 46px); line-height: 1.25; }
 .bl-choices { display: grid; margin-top: 18px; }
@@ -200,8 +200,9 @@ main .eyebrow { display: none; }
 .bl-answer { align-self: stretch; display: flex; flex-direction: column; justify-content: flex-end; margin: 28px 0; padding: 26px; background: var(--bg); }
 .bl-answer img { align-self: center; width: auto; height: 190px; margin-bottom: 16px; }
 .bl-answer-name { margin: 0; font: 800 italic 28px/1.25 var(--font-display); text-transform: uppercase; }
-.bl-answer-why { margin: 2px 0 0; color: var(--text-2); }
+.bl-answer-why { min-height: 3.2em; margin: 2px 0 0; line-height: 1.6; color: var(--text-2); }   /* two lines kept, so the section never moves */
 .bl-answer .shelf-foot { display: flex; margin-top: 16px; }
+@media (min-width: 1081px) and (max-width: 1240px) { .bl-answer { padding-inline: 16px; } .bl-answer .shelf-price { font-size: 23px; } }
 
 /* ── Clip, numbers, shortcuts ── */
 .bl-clip { padding-top: var(--section-y); }
@@ -246,7 +247,7 @@ main .eyebrow { display: none; }
   #shelf-groups:not(.is-searching) .shelf-item:last-child:nth-child(n) .bl-cut.is-narrow { display: block; }
   #shelf-groups:not(.is-searching) .shelf-item:first-child:nth-last-child(odd) .bl-cut.is-wide { display: block; }
   #shelf-groups:not(.is-searching) .shelf-item:first-child:nth-last-child(odd) .bl-cut.is-narrow { display: none; }
-  .bl-help-in { grid-template-columns: .8fr 1.2fr; }
+  .bl-help-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 20px 32px; }
   .bl-answer { grid-column: 1 / -1; margin: 0 0 40px; }
   .bl-ask { padding-bottom: 24px; }
   .bl-clip-grid { grid-template-columns: 1fr; }
@@ -309,9 +310,10 @@ main .eyebrow { display: none; }
   body:has(.nav:not(.scrolled)) .fab { opacity: 0; visibility: hidden; }
   .bl-help { margin-top: 84px; --step: 70%; }
   .bl-help-in { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .bl-jibi { grid-area: 1 / 1; justify-content: flex-end; height: 215px; margin-top: 40px; }
-  .bl-jibi svg { left: auto; right: -6px; }
+  .bl-answer { order: 3; }
+  .bl-jibi { order: 1; justify-content: center; height: 260px; margin-top: 4px; }
+  .bl-jibi svg { left: 50%; transform: translateX(-50%); }
   .bl-ask { display: contents; }
-  .bl-ask .section-title { grid-area: 1 / 1; z-index: 1; align-self: start; max-width: 62%; font-size: 28px; }
-  .bl-choices { position: relative; margin: 0 0 20px; background: var(--ink2); }
+  .bl-ask .section-title { padding-top: 12px; font-size: 30px; }
+  .bl-choices { order: 2; position: relative; margin: 0 0 20px; background: var(--ink2); }
 }
