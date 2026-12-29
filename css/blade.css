@@ -251,7 +251,7 @@ main .eyebrow { display: none; }
 .bl-show-price { margin: 0; font: 800 italic clamp(38px, 3.4vw, 54px)/1.15 var(--font-display); color: var(--text); }
 .bl-show-price .price-was { margin-left: 6px; font: 500 21px/1 var(--font-body); color: var(--text-2); }
 .bl-show-name { margin: 18px 0 0; font: 800 italic 28px/1.25 var(--font-display); color: var(--text); }
-.bl-show-desc { margin: 2px 0 0; line-height: 1.6; text-wrap: balance; color: var(--text-2); }
+.bl-show-desc { margin: 2px 0 0; line-height: 1.6; color: var(--text-2); }
 .bl-rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
 .bl-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 16px; width: 100%; min-height: 76px; padding: 8px 12px 8px 0; text-align: left; color: var(--text); background: none; border: 0; border-bottom: 1px solid var(--rule); cursor: pointer; }
 .bl-row:hover { background: var(--ink3); }
@@ -316,7 +316,7 @@ main .eyebrow { display: none; }
 .bl-reasons li { padding: 22px 0; }
 .bl-reasons li + li { border-top: 1px solid var(--rule); }
 .bl-reasons h3 { margin: 0 0 4px; font: 800 italic clamp(24px, 2.5vw, 40px)/1.3 var(--font-display); color: var(--text); }
-.bl-reasons p { max-width: 52ch; margin: 0; text-wrap: balance; font-size: 18px; line-height: 1.65; color: var(--text-2); }
+.bl-reasons p { max-width: 52ch; margin: 0; font-size: 18px; line-height: 1.65; color: var(--text-2); }
 .bl-why-art { position: relative; height: var(--h); overflow: hidden; background: #cfd3dc; clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%); }
 .bl-why-art img { position: absolute; top: 22px; right: 0; width: auto; height: 136%; max-width: none; }
 
