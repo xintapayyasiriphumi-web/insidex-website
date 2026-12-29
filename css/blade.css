@@ -251,7 +251,7 @@ main .eyebrow { display: none; }
 .bl-show-price { margin: 0; font: 800 italic clamp(38px, 3.4vw, 54px)/1.15 var(--font-display); color: var(--text); }
 .bl-show-price .price-was { margin-left: 6px; font: 500 21px/1 var(--font-body); color: var(--text-2); }
 .bl-show-name { margin: 18px 0 0; font: 800 italic 28px/1.25 var(--font-display); color: var(--text); }
-.bl-show-desc { margin: 2px 0 0; line-height: 1.6; color: var(--text-2); }
+.bl-show-desc { margin: 2px 0 0; line-height: 1.6; text-wrap: balance; color: var(--text-2); }
 .bl-rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
 .bl-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 16px; width: 100%; min-height: 76px; padding: 8px 12px 8px 0; text-align: left; color: var(--text); background: none; border: 0; border-bottom: 1px solid var(--rule); cursor: pointer; }
 .bl-row:hover { background: var(--ink3); }
@@ -316,7 +316,7 @@ main .eyebrow { display: none; }
 .bl-reasons li { padding: 22px 0; }
 .bl-reasons li + li { border-top: 1px solid var(--rule); }
 .bl-reasons h3 { margin: 0 0 4px; font: 800 italic clamp(24px, 2.5vw, 40px)/1.3 var(--font-display); color: var(--text); }
-.bl-reasons p { max-width: 52ch; margin: 0; font-size: 18px; line-height: 1.65; color: var(--text-2); }
+.bl-reasons p { max-width: 52ch; margin: 0; text-wrap: balance; font-size: 18px; line-height: 1.65; color: var(--text-2); }
 .bl-why-art { position: relative; height: var(--h); overflow: hidden; background: #cfd3dc; clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%); }
 .bl-why-art img { position: absolute; top: 22px; right: 0; width: auto; height: 136%; max-width: none; }
 
@@ -330,6 +330,28 @@ main .eyebrow { display: none; }
 .bl-tbx .bl-buyline { max-width: none; margin: 20px 0; }
 .bl-tbx .bl-show-price small { font: 500 18px/1 var(--font-body); color: var(--text-2); }
 .bl-tbx .bl-row { grid-template-columns: minmax(0, 1fr) auto; min-height: 68px; padding-right: 0; }
+
+/* ── Showcase ── clip list beside one large player; the cut comes off while a clip plays */
+.bl-reel { padding: 72px 0 64px; }
+.bl-reel-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.72fr); gap: 24px; align-items: center; }
+.bl-reel .section-title { margin: 0; }
+.bl-reel .section-desc { margin: 4px 0 20px; }
+.bl-reel .bl-row { position: relative; grid-template-columns: 104px minmax(0, 1fr) auto; gap: 14px; min-height: 84px; padding-right: 0; }
+.bl-clip-thumb { display: block; height: 60px; clip-path: polygon(29px 0, 100% 0, calc(100% - 29px) 100%, 0 100%); }
+.bl-reel .bl-clip-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.bl-row-time { font: 600 15px/1 var(--font-body); font-variant-numeric: tabular-nums; color: var(--text-2); }
+.bl-reel .bl-row[aria-pressed="true"]::before { content: ""; position: absolute; left: 0; bottom: -2px; width: 100%; height: 3px; background: var(--ac); }
+.bl-reel .bl-cta { display: flex; margin-top: 24px; }
+.bl-reel .bl-cta .btn-primary.btn-lg:not(.modal *) { --h: 58px; padding: 0 calc(28px + var(--cut)) 0 32px; font-size: 20px; }
+:root[data-theme] .bl-reel .bl-cta .btn-primary.btn-lg:not(.modal *)::before { clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%); }
+.bl-player { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; clip-path: polygon(27.43% 0, 100% 0, 100% 100%, 0 100%); scroll-margin-top: 104px; }   /* 27.43% = 9/16 of the logo slope */
+.bl-player > img { cursor: pointer; }
+.bl-player.playing { clip-path: none; }
+.bl-player > img, .bl-player > iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.bl-play { position: absolute; top: 50%; left: 57%; display: grid; place-items: center; width: 132px; height: 76px; color: #fff; background: rgba(6, 5, 10, .86); border: 0; transform: translate(-50%, -50%); clip-path: polygon(37px 0, 100% 0, calc(100% - 37px) 100%, 0 100%); cursor: pointer; }
+.bl-play .i { width: 30px; height: 30px; }
+.bl-player:hover .bl-play, .bl-play:focus-visible { background: var(--ac); }
+.bl-player.playing .bl-play { display: none; }
 
 /* ── Clip, numbers, shortcuts ── */
 .bl-clip { padding-top: var(--section-y); }
@@ -381,6 +403,8 @@ main .eyebrow { display: none; }
   .bl-ask { padding-bottom: 24px; }
   .bl-clip-grid { grid-template-columns: 1fr; }
   .bl-clip .hero-visual { max-width: 720px; }
+  .bl-reel-in { grid-template-columns: minmax(0, 1fr); }
+  .bl-player { order: -1; }
   .bl-why-in { --h: 480px; grid-template-columns: minmax(0, 1fr) min(55.5%, 440px); }
   .bl-reasons p { font-size: 17px; }
   .bl-why-art img { height: 113%; }
@@ -448,6 +472,10 @@ main .eyebrow { display: none; }
   /* the Discord button would sit on the last hero tab: it comes in once the page is scrolled */
   .fab { transition: opacity .2s, visibility .2s; }
   body:has(.nav:not(.scrolled)) .fab { opacity: 0; visibility: hidden; }
+  .bl-reel { padding: 56px 0 48px; }
+  .bl-play { width: 100px; height: 58px; clip-path: polygon(28px 0, 100% 0, calc(100% - 28px) 100%, 0 100%); }
+  .bl-reel .bl-row { grid-template-columns: 92px minmax(0, 1fr) auto; gap: 10px; }
+  .bl-reel .bl-row-text b { font-size: 16px; }
   .bl-why { padding: 56px 0 24px; }
   .bl-why-in { --h: min(320px, 82vw); grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .bl-why-art { order: -1; }

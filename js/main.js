@@ -215,59 +215,34 @@ Actions['menu-close']  = () => toggleMenu(false);
   $$('[data-count]').forEach(el => io.observe(el));
 })();
 
-/* ── Showcase slider + lazy YouTube ── */
+/* ── Showcase: one player, a row per clip; YouTube loads only once a clip is played ── */
 (() => {
-  const viewport = $('#sliderOuter');
-  const track = $('#sliderTrack');
-  if (!track) return;
-  const slides = $$('.slide', track);
-  const dots = $$('.dot', $('#sliderDots'));
-  let index = 0;
+  const player = $('#clipPlayer');
+  if (!player) return;
+  const rows = $$('[data-action="clip"]');
+  let current = rows.find(r => r.getAttribute('aria-pressed') === 'true') || rows[0];
 
-  function stopVideo(slide) {
-    const media = $('.slide-media', slide);
-    const frame = media && $('iframe', media);
-    if (frame) { frame.remove(); media.classList.remove('playing'); }
-  }
-
-  function go(n) {
-    stopVideo(slides[index]);
-    index = (n + slides.length) % slides.length;
-    track.style.transform = `translateX(-${index * 100}%)`;
-    dots.forEach((d, i) => {
-      d.classList.toggle('active', i === index);
-      d.setAttribute('aria-current', String(i === index));
-    });
-  }
-
-  Actions['slide-prev'] = () => go(index - 1);
-  Actions['slide-next'] = () => go(index + 1);
-  Actions['slide-to']   = el => go(Number(el.dataset.index));
-  Actions.play = el => {
-    if (el.classList.contains('playing')) return;
+  function play() {
     const frame = document.createElement('iframe');
-    frame.src = `https://www.youtube.com/embed/${encodeURIComponent(el.dataset.videoId)}?autoplay=1&rel=0`;
-    frame.title = 'INSIDEX Showcase';
+    frame.src = `https://www.youtube.com/embed/${encodeURIComponent(current.dataset.videoId)}?autoplay=1&rel=0`;
+    frame.title = $('b', current).textContent;
     frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
     frame.allowFullscreen = true;
-    el.appendChild(frame);
-    el.classList.add('playing');
-  };
+    const old = $('iframe', player);   // never two clips sounding at once
+    if (old) old.replaceWith(frame); else player.appendChild(frame);
+    player.classList.add('playing');
+  }
 
-  // Swipe / drag — a drag must not also count as a click on the video
-  let startX = null;
-  let dragged = false;
-  viewport.addEventListener('pointerdown', e => { startX = e.clientX; dragged = false; });
-  viewport.addEventListener('pointerup', e => {
-    if (startX === null) return;
-    const dx = startX - e.clientX;
-    startX = null;
-    if (Math.abs(dx) > 50) { dragged = true; go(index + (dx > 0 ? 1 : -1)); }
-  });
-  viewport.addEventListener('pointercancel', () => { startX = null; });
-  viewport.addEventListener('click', e => {
-    if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; }
-  }, true);
+  Actions.play = play;
+  $('img', player).addEventListener('click', play);
+  Actions.clip = row => {
+    current = row;
+    rows.forEach(r => r.setAttribute('aria-pressed', String(r === row)));
+    $('img', player).src = row.dataset.poster;
+    play();
+    // stacked layout: the player sits above the rows and may be off screen
+    if (player.getBoundingClientRect().top < 80) player.scrollIntoView({ block: 'start' });
+  };
 })();
 
 /* ── FAQ accordion ── */
