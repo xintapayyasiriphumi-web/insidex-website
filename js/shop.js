@@ -602,7 +602,7 @@ function generatePromptPayPayload(phone, amount) {
   return payload + crc16(payload);
 }
 
-/* ยืนยันตัวตนตอนใช้โค้ด: cookie session (ถ้า browser ยอม) + token จากตอน login (Safari บล็อก cookie ข้ามเว็บ) */
+/* ยืนยันตัวตนตอนใช้โค้ด / ส่งสลิป / ดูประวัติ: cookie session (ถ้า browser ยอม) + token จากตอน login (Safari บล็อก cookie ข้ามเว็บ) */
 const authHeaders = () => ({
   'Content-Type': 'application/json',
   ...(currentUser?.token ? { 'X-User-Token': currentUser.token } : {}),
@@ -821,8 +821,9 @@ async function openHistory() {
   list.innerHTML = '<div class="hist-sk"><div class="skeleton sk-line w-60"></div><div class="skeleton sk-line w-30"></div></div>'.repeat(3);
 
   try {
-    // The backend answers from the login session cookie, never from a Discord ID in the URL
-    const res = await fetch(`${API}/shop/history`, { credentials: 'include' });
+    // The backend answers for the login session cookie or the signed token (Safari blocks the cookie),
+    // never from a Discord ID in the URL
+    const res = await fetch(`${API}/shop/history`, { credentials: 'include', headers: authHeaders() });
     if (res.status === 401) {
       list.innerHTML = `
         <p class="shop-empty">กรุณา Login ใหม่เพื่อดูประวัติการซื้อ</p>
