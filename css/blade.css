@@ -199,7 +199,11 @@ main .eyebrow { display: none; }
 .is-old .shelf-desc { grid-row: 3; margin: 0; }
 .is-old .shelf-item .shelf-foot { grid-row: 4; align-self: end; flex-flow: row nowrap; align-items: center; padding: 0; }
 .is-old .shelf-price { font-size: 22px; }
-.v25-links { margin-top: 48px; }
+.bl-more { display: flex; flex-wrap: wrap; gap: 8px 40px; margin-top: 32px; }
+.bl-more a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 17px; font-weight: 600; line-height: 1.5; color: var(--text); }
+.bl-more a:focus-visible { outline: 3px solid var(--ac-text); outline-offset: 4px; border-radius: 0; }
+.bl-more .i { flex: none; width: 18px; height: 18px; transition: transform .2s; }
+@media (hover: hover) { .bl-more a:hover .i { transform: translateX(4px); } }
 
 /* ── Jibi ── */
 .bl-help { --step: 62%; margin-top: 64px; padding: 0; }
@@ -430,6 +434,10 @@ main .eyebrow { display: none; }
 .bl-clip { padding-top: var(--section-y); }
 .bl-clip-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(28px, 4vw, 56px); align-items: center; }
 .bl-clip .hero-visual { max-width: none; }
+.bl-clip .hv-frame { border: 0; clip-path: polygon(0 0, 100% 0, 72.57% 100%, 0 100%); }   /* the player's cut, mirrored */
+.bl-clip .hv-frame.is-portrait { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 120px), calc(100% - 58.5px) 100%, 0 100%); }
+.bl-clip .hv-frame .soon-toggle { right: auto; left: 12px; width: 44px; height: 44px; }
+.bl-clip .hv-frame .soon-toggle:focus-visible { outline: 3px solid var(--ac-text); outline-offset: 2px; border-radius: 0; }
 .bl-clip .section-title { margin: 0 0 12px; }
 /* four numbers on the page itself; a thin 64° cut stands between them */
 .bl-nums { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 24px; margin-top: clamp(36px, 4vw, 56px); padding-top: 28px; border-top: 1px solid var(--rule); }
@@ -438,7 +446,6 @@ main .eyebrow { display: none; }
 .bl-num b { display: block; font: 800 italic clamp(38px, 4vw, 54px)/1.1 var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text); }
 .bl-num small { margin-left: 8px; font-size: .45em; }
 .bl-num span { display: block; margin-top: 6px; font-size: 16px; line-height: 1.5; color: var(--text-2); }
-.hv-new { display: none; }
 .bl-lead { max-width: 62ch; margin: 0 0 24px; font-size: 17px; line-height: 1.7; color: var(--text-2); }
 .bl-lead span { display: inline-block; }
 /* ── Shortcuts ── each row is one link; its blades stay dim until it is pointed at */
