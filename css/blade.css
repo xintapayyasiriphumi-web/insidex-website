@@ -3,7 +3,7 @@
    Every slant is the 64° stroke of the INX logo (26° off vertical).
    Black ground; violet only on buttons, the chosen item and the seams; other colours come from the
    product boxes. Backdrops stand still: only the box, and the light on the blades, move.
-   The modals (checkout, account, policy) keep their own look.
+   The checkout (#modalShop) is styled at the end of this file; account, history and policy keep their own look.
 ══════════════════════════════════════════════════ */
 :root {
   --skew: -26deg; --tan: .4877;
@@ -655,3 +655,257 @@ main .eyebrow { display: none; }
   .bl-num + .bl-num::before { display: none; }
   .bl-num b { font-size: 36px; }
 }
+
+/* ═ Checkout ═ skin only: the markup, ids and state classes belong to js/shop.js.
+   Violet = the chosen product, the current step and the pay button. Green = something really went through. */
+#modalShop { --r-sm: 0; --r: 0; --r-lg: 0; --r-xl: 0; background: rgba(5, 4, 9, .88); backdrop-filter: none; -webkit-backdrop-filter: none; }
+#modalShop .checkout { max-width: 1120px; background: var(--bg); border: 1px solid var(--rule); border-radius: 0; box-shadow: none; }
+#modalShop :is(button, a, input, .pcard, .slip-drop):focus-visible { outline: 3px solid var(--ac-text); outline-offset: 3px; border-radius: 0; box-shadow: none; }
+
+/* Head and steps */
+#modalShop .co-head { padding: 16px 24px; border-color: var(--rule); }
+#modalShop .co-kicker { display: none; }
+#modalShop .modal-title { font: 800 italic 28px/1.2 var(--font-display); color: var(--text); }
+#modalShop .modal-title .text-gradient { color: inherit; background: none; -webkit-text-fill-color: currentColor; }
+#modalShop .modal-sub { font-size: 15px; color: var(--text-2); }
+#modalShop .icon-btn { border: 1px solid var(--rule); border-radius: 0; background: none; }
+#modalShop .icon-btn:hover { background: var(--ink3); }
+#modalShop .steps { gap: 24px; }
+#modalShop .step-line { display: none; }
+#modalShop .step, #modalShop .step.done { display: flex; align-items: baseline; gap: 7px; padding: 6px 0 5px; font: 500 15px/1.4 var(--font-body); color: var(--text-2); border-bottom: 3px solid transparent; }
+#modalShop .step.active { font-weight: 700; color: var(--text); border-color: var(--ac); }
+#modalShop .step .step-dot { display: inline; width: auto; height: auto; font: 800 italic 18px/1 var(--font-display); color: inherit; background: none; border: 0; box-shadow: none; }
+
+/* Buttons: they sit on the right edge, so only the left side is cut */
+#modalShop .btn { border-radius: 0; font: 600 15px/1 var(--font-display); box-shadow: none; }
+#modalShop .btn-outline, #modalShop .btn-ghost { color: var(--text); background: none; border: 1px solid #6b6388; }
+#modalShop .btn-outline:hover, #modalShop .btn-ghost:hover { background: var(--ink3); border-color: var(--text-2); }
+#modalShop .btn-primary, #modalShop .btn-primary:hover { --h: 56px; --cut: calc(var(--h) * var(--tan)); position: relative; isolation: isolate; height: var(--h); min-height: 0; padding: 0 24px 0 calc(16px + var(--cut)); font: 800 italic 20px/1 var(--font-display); color: #fff; background: none; border: 0; transform: none; }
+#modalShop .btn-primary::before { content: ''; position: absolute; inset: 0; z-index: -1; transform: none; background: var(--ac); clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%); transition: background .15s; }
+#modalShop .btn-primary::after { display: none; }
+#modalShop .btn-primary:hover:not([disabled])::before { background: #7443ec; }
+#modalShop .btn-primary:active:not([disabled])::before { background: #5b2fd0; }
+#modalShop .btn-primary[disabled] { opacity: 1; color: var(--text-2); }
+#modalShop .btn-primary[disabled]::before { background: var(--ink3); }
+
+/* Step 1: tabs and cards */
+#modalShop .co-main { padding: 0 24px 28px; }
+#modalShop .shop-tabs { position: sticky; top: 0; z-index: 5; gap: 26px; margin: 0 0 20px; padding: 0; background: var(--bg); border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; scrollbar-width: none; }
+#modalShop .shop-tab { flex: none; height: 52px; padding: 3px 0 0; font: 600 16px/1 var(--font-body); color: var(--text-2); background: none; border-bottom: 3px solid transparent; border-radius: 0; box-shadow: none; }
+#modalShop .shop-tab:hover { color: var(--text); }
+#modalShop .shop-tab.active { color: var(--text); border-color: var(--ac); }
+#modalShop .shop-tab:focus-visible { outline-offset: -3px; }
+#modalShop .tab-count { font: inherit; font-weight: 400; opacity: .75; }
+#modalShop .pgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+#modalShop #productList > .pgrid:first-child { padding-top: 20px; }   /* loading: no tabs above yet */
+#modalShop .pgroup-label { margin: 14px 0 0; font: 800 italic 21px/1.25 var(--font-display); letter-spacing: 0; text-transform: none; color: var(--text); }
+#modalShop .pcard { background: var(--ink2); border: 0; border-radius: 0; box-shadow: none; overflow: visible; transition: background .15s; }
+#modalShop .pcard:hover { background: var(--ink3); }
+#modalShop .pcard.selected { background: var(--ink3); box-shadow: 0 0 0 3px var(--ac); }
+#modalShop .pcard .shelf-img { height: 176px; overflow: hidden; }
+#modalShop .pcard .shelf-img img.shelf-box { height: 156px; }
+#modalShop .pcard .shelf-badge { font-size: 14px; }
+#modalShop .pcard .bl-cut use { opacity: .26; transition: opacity .25s; }
+#modalShop .pcard:is(:hover, :focus-visible, .selected, .is-hot) .bl-cut use { opacity: 1; }
+#modalShop .pcard-check { top: 0; right: 0; width: 48px; height: 36px; padding-left: 14px; border-radius: 0; background: var(--ac); box-shadow: none; clip-path: polygon(17.6px 0, 100% 0, 100% 100%, 0 100%); transform: none; transition: opacity .15s; }
+#modalShop .pcard-check .i { width: 18px; height: 18px; }
+#modalShop .pcard-body { gap: 2px; padding: 12px 14px 14px; }
+#modalShop .pcard-name { font: 800 italic 19px/1.25 var(--font-display); letter-spacing: 0; }
+#modalShop :is(.pcard-name, .order-name, .key-label) { text-transform: uppercase; }
+#modalShop .pcard-desc { font-size: 15px; line-height: 1.5; color: var(--text-2); }
+#modalShop .pcard-foot { align-items: baseline; gap: 8px; padding-top: 10px; }
+#modalShop .shelf-price { font-size: 24px; }
+#modalShop .shelf-price .price-was { font-size: 15px; }
+#modalShop .shelf-note { line-height: 1.3; }
+#modalShop .pcard-stock { flex: none; font: 400 14px/1 var(--font-body); color: var(--text-2); }
+#modalShop .pcard.is-hot { flex-direction: row; background: var(--ink2); box-shadow: none; }
+#modalShop .pcard.is-hot.selected { background: var(--ink3); box-shadow: 0 0 0 3px var(--ac); }
+#modalShop .pcard.is-hot .shelf-img { flex: none; width: 46%; height: 184px; }
+#modalShop .pcard.is-hot .shelf-img img.shelf-box { height: 170px; }
+#modalShop .pcard.is-hot .bl-cut.is-wide { display: block; }
+#modalShop .pcard.is-hot .bl-cut.is-narrow { display: none; }
+#modalShop .pcard.is-hot .pcard-body { gap: 4px; padding: 16px 22px; }
+#modalShop .pcard.is-hot .pcard-name { font: 900 italic 27px/1.2 var(--font-display); }
+#modalShop .pcard.is-hot .pcard-foot { margin-top: 4px; }
+#modalShop .pcard.is-hot .shelf-price { font-size: 30px; }
+#modalShop .shop-empty { font-size: 16px; color: var(--text-2); }
+#modalShop .sk-card { border: 0; border-radius: 0; background: var(--ink2); }
+@media (hover: hover) {
+  #modalShop .pcard:not(.is-out):hover .bl-light path { animation: bl-slash .6s cubic-bezier(.45, 0, .3, 1) both; }
+}
+@media (hover: hover) and (prefers-reduced-motion: reduce) {
+  #modalShop .pcard:not(.is-out):hover .bl-light path { animation-duration: .6s !important; }
+}
+
+/* Order summary: hairline rows, the list scrolls so the total and the button never leave the view */
+#modalShop .co-aside { gap: 16px; padding: 18px 24px 24px; background: var(--ink2); border-color: var(--rule); }
+#modalShop .co-aside > * { flex: none; }
+#modalShop .co-aside-head { padding-bottom: 12px; border-color: var(--rule); }
+#modalShop .co-aside-title { font: 800 italic 21px/1.25 var(--font-display); letter-spacing: 0; text-transform: none; color: var(--text); }
+#modalShop .co-aside-count { font: 400 15px/1 var(--font-body); color: var(--text-2); }
+#modalShop .order-items { flex: 0 1 auto; gap: 0; min-height: 66px; margin-top: -16px; overflow-y: auto; }
+#modalShop .order-item, #modalShop .order-item:has(.order-remove) { gap: 12px; min-height: 66px; padding: 6px 0; background: none; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; }
+#modalShop .order-thumb { width: 46px; height: 52px; background: none; border-radius: 0; }
+#modalShop .order-thumb img { object-fit: contain; }
+#modalShop .order-item:has(.order-remove) { grid-template-columns: 46px minmax(0, 1fr) auto 32px; }
+#modalShop .order-name { font: 700 italic 17px/1.25 var(--font-display); white-space: normal; }
+#modalShop .order-price { font: 800 italic 18px/1 var(--font-display); }
+#modalShop .order-price s { font: 400 14px/1 var(--font-body); color: var(--text-2); }
+#modalShop .order-remove { width: 32px; height: 32px; color: var(--text-2); border-radius: 0; }
+#modalShop .order-remove:hover { color: var(--text); background: var(--ink3); }
+#modalShop .order-remove:focus-visible { outline-offset: -3px; }
+#modalShop .order-empty { gap: 2px; align-items: flex-start; padding: 20px 0; text-align: left; font-size: 16px; color: var(--text); border: 0; }
+#modalShop .order-empty .i { display: none; }
+#modalShop .order-empty small { font-size: 15px; color: var(--text-2); }
+#modalShop .order-totals { padding-top: 14px; border-color: var(--rule); }
+#modalShop .order-totals > div { font-size: 15px; }
+#modalShop .order-totals dd { font: 500 16px/1 var(--font-body); }
+#modalShop .order-totals dd.is-save { color: var(--text); }
+#modalShop .order-totals .is-total { padding-top: 12px; font-size: 17px; border-top: 1px solid var(--rule); }
+#modalShop .order-totals .is-total dd { font: 900 italic 36px/1 var(--font-display); letter-spacing: 0; color: var(--text); }
+#modalShop .co-login-note { margin: -4px 0 0; font-size: 14.5px; line-height: 1.6; text-align: left; color: var(--text-2); }
+#modalShop .co-trust { padding-top: 14px; border-color: var(--rule); }
+#modalShop .co-trust li { font-size: 14.5px; color: var(--text-2); }
+#modalShop .co-trust .i { color: var(--text-2); }
+#modalShop .shop-bar { padding: 12px 24px; background: var(--ink2); border-color: var(--rule); }
+#modalShop .shop-bar-count { font-size: 15px; color: var(--text-2); }
+#modalShop .shop-bar-total { font: 900 italic 28px/1.1 var(--font-display); letter-spacing: 0; color: var(--text); }
+#modalShop .shop-bar-total .cur { margin: 0; font: inherit; color: inherit; }
+
+/* Discount code */
+#modalShop .promo-title { font-size: 15px; color: var(--text-2); }
+#modalShop .promo-title .i { display: none; }
+#modalShop .promo-input { height: 44px; font-size: 16px; background: var(--bg); border: 1px solid #6b6388; border-radius: 0; }
+#modalShop .promo-row .btn { height: 44px; padding: 0 16px; }
+#modalShop .promo-applied { min-height: 44px; font-size: 15px; background: none; border-radius: 0; }
+#modalShop .promo-msg { font-size: 15px; }
+
+/* Step 2: the QR stays plain white with its full margin, so every bank app reads it */
+#modalShop .co-panel { padding: 24px 0 0; background: none; border: 0; }
+#modalShop .pay-head { padding-bottom: 20px; border-color: var(--rule); }
+#modalShop .pay-label { font: 400 16px/1.3 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--text-2); }
+#modalShop .pay-amount-row { margin: 2px 0 4px; }
+#modalShop .pay-amount { font: 900 italic 60px/1.05 var(--font-display); letter-spacing: 0; }
+#modalShop .pay-was { font: 400 20px/1 var(--font-body); color: var(--text-2); }
+#modalShop .pay-items { font-size: 16px; }
+#modalShop .pay-method { height: auto; padding: 0; font: 700 italic 18px/1.3 var(--font-display); letter-spacing: 0; text-transform: none; color: var(--text); border: 0; }
+#modalShop .pay-method .live-dot { display: none; }
+#modalShop .pay-qr { gap: 36px; padding-top: 24px; }
+#modalShop .qr { width: 224px; height: 224px; border-radius: 0; box-shadow: none; }
+#modalShop .qr-save { width: 224px; }
+@media (min-width: 561px) { #modalShop .qr-col { align-items: flex-start; } }
+#modalShop .qr-ready { font-size: 14.5px; }
+#modalShop .howto { gap: 20px; }
+#modalShop .howto li { grid-template-columns: 24px minmax(0, 1fr); }
+#modalShop .howto li::before { content: counter(howto); display: block; width: auto; height: auto; font: 900 italic 24px/1.15 var(--font-display); color: var(--text); background: none; border: 0; }
+#modalShop .howto b { font-size: 17px; }
+#modalShop .howto span { font-size: 15px; line-height: 1.6; color: var(--text-2); }
+#modalShop .pay-confirm { bottom: -28px; gap: 12px; margin-bottom: -28px; padding: 14px 24px 20px; background: var(--ink2); border-color: var(--rule); }
+#modalShop .slip-drop { min-height: 60px; font-size: 16px; color: var(--text); border: 1.5px dashed #6b6388; border-radius: 0; }
+#modalShop .slip-drop .i { color: var(--text); }
+#modalShop .slip-drop:hover { background: var(--ink3); border-color: var(--text-2); }
+#modalShop .slip-drop small { font: 400 14px/1.3 var(--font-body); color: var(--text-2); }
+#modalShop .slip-drop:has(.slip-preview:not([hidden])) { color: #6ee7b7; border-style: solid; border-color: rgba(52, 211, 153, .5); background: none; }
+#modalShop .slip-preview { border-radius: 0; }
+#modalShop .pay-confirm-row { align-items: center; }
+#modalShop .agree { padding: 6px 0; font-size: 15px; line-height: 1.6; background: none; border: 0; }
+#modalShop .agree input { width: 20px; height: 20px; accent-color: var(--ac); }
+#modalShop .agree-link { color: var(--text); }
+
+/* Step 3: keys */
+#modalShop #shopStep3 { max-width: 680px; padding-top: 36px; }
+#modalShop .success-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 14px; padding: 0 0 24px; text-align: left; }
+#modalShop .success-icon { width: auto; height: auto; margin: 0; background: none; border: 0; }
+#modalShop .success-icon .i { width: 44px; height: 44px; }
+#modalShop .success-title { font: 900 italic 40px/1.25 var(--font-display); letter-spacing: 0; color: var(--text); }
+#modalShop .success-sub { grid-column: 1 / -1; font-size: 16px; }
+#modalShop .key-item { margin: 0; padding: 16px 0; background: none; border: 0; border-top: 1px solid var(--rule); border-radius: 0; }
+#modalShop .key-label { font: 800 italic 19px/1.3 var(--font-display); letter-spacing: 0; color: var(--text); }
+#modalShop .key-row { min-height: 44px; }
+#modalShop .key-value { font-size: 16px; color: var(--text); }
+#modalShop .key-app { min-width: 108px; font: 500 15px/1.4 var(--font-body); letter-spacing: 0; color: var(--text-2); }
+#modalShop .key-row .btn { flex: none; height: 40px; padding: 0 14px; }
+#modalShop .notice { margin: 8px 0 20px; padding: 20px 22px; background: var(--ink2); border: 0; border-radius: 0; }
+#modalShop .notice > .i { display: none; }
+#modalShop .notice-title { font: 800 italic 21px/1.35 var(--font-display); }
+#modalShop .notice-desc { margin-bottom: 10px; font-size: 16px; }
+#modalShop .notice-link { font-size: 16px; color: var(--ac-text); }
+
+@media (min-width: 861px) and (max-height: 760px) { #modalShop .co-trust { display: none; } }
+@media (max-width: 1080px) and (min-width: 861px) { #modalShop .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } #modalShop .co-body { grid-template-columns: minmax(0, 1fr) 320px; } }
+@media (max-width: 860px) {
+  #modalShop .co-head { row-gap: 8px; padding-bottom: 0; }
+  #modalShop .co-head .steps { justify-content: flex-start; padding: 0; border: 0; }
+  /* .co-body is the scroller here, so the tabs stick to it */
+  #modalShop .checkout[data-step="2"] .co-aside { gap: 14px; padding-block: 0 16px; }
+  #modalShop .checkout[data-step="2"] :is(.co-aside-head, .order-totals, .order-thumb), #modalShop .pay-items { display: none; }
+  #modalShop .order-items { min-height: 0; margin: 0; overflow: visible; }
+  #modalShop .checkout[data-step="2"] .order-item { grid-template-columns: minmax(0, 1fr) auto; min-height: 38px; }
+  #modalShop .order-price { flex-direction: row; align-items: baseline; gap: 8px; }
+  #modalShop .co-panel { padding-top: 14px; }
+  #modalShop .pay-confirm { bottom: 0; }
+}
+@media (max-width: 560px) {
+  #modalShop .checkout { height: 96dvh; max-height: 96dvh; border-width: 1px 0 0; }
+  #modalShop .co-head { padding: 10px 16px 0; }
+  #modalShop .modal-title { font-size: 24px; }
+  #modalShop .modal-sub { display: none; }
+  #modalShop .step-label { display: inline; }
+  #modalShop .steps { gap: 20px; }
+  #modalShop .co-main { padding: 0 16px 16px; }
+  #modalShop .co-aside { padding-inline: 16px; }
+  #modalShop .shop-tabs { gap: 15px; margin: 0 -16px 16px; padding: 0 16px; }
+  #modalShop .shop-tab { height: 46px; font-size: 14.5px; }
+  #modalShop .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  #modalShop .pcard .shelf-img { height: 140px; }
+  #modalShop .pcard .shelf-img img.shelf-box { height: 124px; }
+  #modalShop .pcard-body { padding: 10px 12px 12px; }
+  #modalShop .pcard-name { font-size: 17px; }
+  #modalShop .pcard-desc { display: block; overflow: visible; font-size: 14px; }
+  #modalShop .shelf-price { flex-direction: column; font-size: 21px; }   /* always two lines, so every card in a row matches */
+  #modalShop .pcard.is-hot .shelf-img { width: 42%; height: auto; min-height: 150px; }
+  #modalShop .pcard.is-hot .shelf-img img.shelf-box { height: 138px; }
+  #modalShop .pcard.is-hot .pcard-body { padding: 12px 14px; }
+  #modalShop .pcard.is-hot .pcard-name { font-size: 21px; }
+  #modalShop .pcard.is-hot .shelf-price { font-size: 25px; }
+  #modalShop .shop-bar { padding: 10px 16px; }
+  #modalShop .shop-bar .btn-primary { --h: 50px; padding-right: 18px; font-size: 17px; }
+  #modalShop .pay-head { padding-bottom: 12px; }
+  #modalShop .pay-amount { font-size: 42px; }
+  #modalShop .pay-label { font-size: 15px; }
+  #modalShop .pay-qr { gap: 20px; padding-top: 14px; }
+  #modalShop .pay-confirm { gap: 6px; margin: auto -16px -16px; padding: 10px 16px 12px; }
+  #modalShop .pay-confirm-row { gap: 6px; }
+  #modalShop .slip-drop { min-height: 52px; padding-block: 5px; }
+  #modalShop .agree { padding: 2px 0; font-size: 14px; line-height: 1.5; }
+  #modalShop .pay-confirm .btn-primary { --h: 52px; }
+  #modalShop #shopStep3 { padding-top: 24px; }
+  #modalShop .success-title { font-size: 31px; }
+  #modalShop .success-icon .i { width: 34px; height: 34px; }
+  #modalShop .key-row { flex-wrap: wrap; gap: 2px 12px; }
+  #modalShop .key-app { flex: 1 0 100%; }
+  #modalShop .key-value { flex: 1; font-size: 15px; }
+}
+@media (max-width: 340px) { #modalShop .pcard-foot { flex-wrap: wrap; } #modalShop .steps { gap: 12px; } #modalShop .step { font-size: 14px; } }
+
+/* Short windows: the whole QR shows without scrolling */
+@media (max-width: 860px), (max-height: 760px) {
+  #modalShop .co-panel { padding-top: 12px; }
+  #modalShop .pay-head { padding-bottom: 10px; }
+  #modalShop .pay-amount { font-size: 42px; }
+  #modalShop .pay-amount-row { margin: 0; }
+  #modalShop .pay-qr { padding-top: 14px; }
+}
+@media (min-width: 861px) and (max-height: 760px) { #modalShop .co-head { padding-block: 9px; } #modalShop .pay-confirm { gap: 8px; padding-block: 10px 12px; } #modalShop .slip-drop { min-height: 52px; padding-block: 5px; } }
+@media (max-width: 860px) {
+  #modalShop .checkout[data-step="2"] .order-items { max-height: 78px; overflow-y: auto; }   /* two rows, the rest scroll */
+}
+/* Small phones have no room for a pinned bar next to the QR: slip and confirm follow it instead */
+@media (max-width: 860px) and (max-height: 760px) { #modalShop .pay-confirm { position: static; } #modalShop .howto span { display: none; } #modalShop .howto { gap: 6px; } }
+
+/* The Vietnamese pay label is the longest */
+:root[lang="vi"] #modalShop .btn-primary { font-size: 16.5px; }
+:root[lang="vi"] #modalShop .co-cta { padding: 0 10px 0 calc(8px + var(--cut)); }
+@media (max-width: 560px) { :root[lang="vi"] #modalShop .shop-bar .btn-primary { padding: 0 10px 0 calc(8px + var(--cut)); font-size: 14.5px; } }
+@media (max-width: 370px) { #modalShop .shop-bar .btn-primary { padding-right: 12px; font-size: 15px; } #modalShop .shop-bar .btn-primary .i { display: none; } }
+@media (max-width: 340px) { :root[lang="vi"] #modalShop .shop-bar .btn-primary { padding: 0 6px 0 calc(2px + var(--cut)); font-size: 12px; } }

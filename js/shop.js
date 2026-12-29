@@ -277,43 +277,28 @@ const fmt = n => Number(n).toLocaleString();
 const hasPromo = p => p.original_price > p.price;
 // no promo but a struck price = a pack's bought-separately price (compare_price on the API)
 const wasHtml = p => `<s class="price-was"><span class="sr-only">${p.promo ? 'ราคาปกติ' : 'ราคาซื้อแยก'} </span>฿${fmt(p.original_price)}</s>`;
-const promoChipHtml = p => `<span class="chip chip-promo">ลด ฿${fmt(p.original_price - p.price)}</span>`;
 
 // Pinned to the top of the product list as the best seller (Max Pack → v2.5)
 const FEATURED_ID = 8;
 
+// Same art, name, line and price as the shelf card, so the product looks the same on both sides of the click
 function renderProductCard(p, hot = false) {
   const { soon, out } = productState(p);
-  const gold = p.category === 'supportx';
   const selected = isSelected(p.id);
-  const classes = ['pcard', hot && 'is-hot', gold && 'is-gold', soon && 'is-soon', out && !soon && 'is-out', selected && 'selected']
+  const classes = ['pcard', hot && 'is-hot', soon && 'is-soon', out && !soon && 'is-out', selected && 'selected']
     .filter(Boolean).join(' ');
-  const badge = hot
-    ? '<span class="chip chip-hot pcard-badge"><svg class="i"><use href="#i-flame"/></svg>ยอดฮิต</span>'
-    : gold ? '<span class="chip chip-gold pcard-badge">Limited</span>' : '';
-  const media = p.image_url
-    ? `<img class="pcard-img" src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy" decoding="async">`
-    : `<div class="pcard-ph"><svg class="i"><use href="#${gold ? 'i-bulb' : 'i-gear'}"/></svg></div>`;
-  const stock = soon ? 'SOON' : out ? 'OUT' : `${Number(p.stock_count) || 0} left`;
+  const key = blurbKey(p);
+  const stock = soon || out ? '' : `<span class="pcard-stock">${esc(tr('shop.left', { n: Number(p.stock_count) || 0 }))}</span>`;
 
   return `
     <div class="${classes}" role="button" tabindex="${out && !soon ? -1 : 0}" aria-pressed="${selected}"
-         data-action="select-product" data-id="${Number(p.id)}">
-      ${badge}
+         data-action="select-product" data-id="${Number(p.id)}" data-blade="${toneOf(p.name)}">
       <span class="pcard-check"><svg class="i"><use href="#i-check"/></svg></span>
-      ${soon ? '<span class="pcard-soon">COMING SOON</span>' : ''}
-      ${media}
+      <span class="shelf-img">${shelfMedia(p)}${hot && !soon && !out ? SHELF_BADGES.hot : ''}</span>
       <div class="pcard-body">
-        <p class="pcard-name">${esc(p.name)}</p>
-        <p class="pcard-desc">${esc(p.description || '')}</p>
-        <div class="pcard-foot">
-          <div class="pcard-pricebox">
-            ${soon ? '<span class="pcard-price">เร็วๆ นี้</span>'   // no price until launch
-              : `${hasPromo(p) ? `<span class="pcard-promo">${wasHtml(p)}${promoChipHtml(p)}</span>` : ''}
-            <span class="pcard-price"><span class="cur">฿</span>${fmt(p.price)}</span>`}
-          </div>
-          <span class="pcard-stock${out ? ' empty' : ''}">${stock}</span>
-        </div>
+        <p class="pcard-name">${esc(shelfName(p))}</p>
+        <p class="pcard-desc">${esc(key ? tr(key) : p.description || '')}</p>
+        <div class="pcard-foot">${shelfPrice(p)}${stock}</div>
       </div>
     </div>`;
 }
@@ -340,7 +325,7 @@ function renderShopProducts() {
   const cats = activeTab.cats.filter(c => grouped[c]?.length);
   const withLabels = shopTab === 'all' && cats.length > 1;
   const pinnedHtml = showsFeatured(activeTab)
-    ? (withLabels ? '<p class="pgroup-label is-hot">ยอดฮิต</p>' : '') + renderProductCard(featured, true)
+    ? renderProductCard(featured, true)
     : '';
   const cardsHtml = pinnedHtml + cats.map(c => {
     const meta = CATEGORY_META[c];
@@ -351,6 +336,8 @@ function renderShopProducts() {
   $('#productList').innerHTML = `
     <div class="shop-tabs" role="tablist">${tabsHtml}</div>
     <div class="pgrid">${cardsHtml || '<p class="shop-empty">ไม่มีสินค้าในหมวดนี้</p>'}</div>`;
+  const tab = $('#productList .shop-tab.active');   // narrow phones: the row scrolls sideways
+  if (tab) tab.parentElement.scrollLeft = tab.offsetLeft - 16;
 }
 
 Actions['shop-tab'] = el => { shopTab = el.dataset.tab; renderShopProducts(); };
@@ -388,22 +375,18 @@ function renderSummary() {
   $('#orderCount').textContent = `${rows.length} รายการ`;
   $('#orderItems').innerHTML = rows.length
     ? rows.map(p => {
-        const gold = p.category === 'supportx';
-        const thumb = p.image_url
-          ? `<img src="${esc(p.image_url)}" alt="" loading="lazy" decoding="async">`
-          : `<svg class="i"><use href="#${gold ? 'i-bulb' : 'i-gear'}"/></svg>`;
-        const cat = CATEGORY_META[p.category]?.label || 'Standard';
+        const src = boxOf(p) || p.image_url;
+        const thumb = src
+          ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async">`
+          : '<svg class="i"><use href="#i-gear"/></svg>';
         return `
           <li class="order-item">
             <span class="order-thumb">${thumb}</span>
-            <span class="order-info">
-              <span class="order-name">${esc(p.name)}</span>
-              <span class="order-cat">${esc(cat)}</span>
-            </span>
+            <span class="order-name">${esc(shelfName(p))}</span>
             <span class="order-price">
               ${hasPromo(p) ? `<s>฿${fmt(p.original_price)}</s>` : ''}฿${fmt(p.price)}
             </span>
-            ${editable ? `<button class="order-remove" type="button" data-action="order-remove" data-id="${Number(p.id)}" aria-label="เอา ${esc(p.name)} ออก"><svg class="i"><use href="#i-x"/></svg></button>` : ''}
+            ${editable ? `<button class="order-remove" type="button" data-action="order-remove" data-id="${Number(p.id)}" aria-label="เอา ${esc(shelfName(p))} ออก"><svg class="i"><use href="#i-x"/></svg></button>` : ''}
           </li>`;
       }).join('')
     : '<li class="order-empty"><svg class="i"><use href="#i-cart"/></svg>ยังไม่ได้เลือกสินค้า<small>แตะการ์ดสินค้าเพื่อเพิ่มลงคำสั่งซื้อ</small></li>';
@@ -484,7 +467,7 @@ Actions['go-pay'] = () => {
 
 function startPayment(items) {
   selectedProducts = items;
-  $('#qrLabel').textContent = items.map(p => p.name).join(' + ');
+  $('#qrLabel').textContent = items.map(shelfName).join(' + ');
   resetSlip();
   setPromo(null);
   showShopStep(2);
@@ -820,7 +803,7 @@ function keyRowOne(key, app = '') {
 }
 
 function showKeys(data) {
-  const products = data.products || [];
+  const products = (data.products || []).map(name => shelfName({ name }));
   $('#keyProductName').textContent = products.join(' + ');
   $('#keysList').innerHTML = (data.keys || []).map((key, i) => `
     <div class="key-item">
