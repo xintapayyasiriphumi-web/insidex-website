@@ -11,8 +11,8 @@ const TRANSLATIONS = {
     'hero.title':'<span class="big">เพิ่ม FPS</span> <span class="big">ลดดีเลย์</span> <span class="sub">Setting สำหรับคอมเล่นเกม</span>',
     'hero.desc':'<span>มี ReShade,</span> <span>Mode</span> <span>และ Windows</span> <span>สำหรับเกมเมอร์ด้วย</span> <span>ทีมงานลงให้ถึงเครื่อง</span><span>ผ่าน Remote</span> <span>ไม่ต้องทำเอง</span> <span>ราคาเริ่มต้น ฿39</span>',
     'hero.buy':'ซื้อสินค้า','hero.view':'ดูสินค้า ↓',
-    'stat.customers':'ออเดอร์ที่ลงให้ลูกค้า','stat.categories':'หมวดสินค้า',
-    'stat.support':'Support ตลอดเวลา','stat.remote':'ลง Setup ผ่าน Remote',
+    'stat.customers':'ออเดอร์⁠ที่ลง⁠ให้⁠ลูกค้า','stat.categories':'หมวดสินค้า',
+    'stat.support':'Support ตลอด⁠เวลา','stat.remote':'ลง Setup ผ่าน Remote',
     'sec.productsTitle':'สินค้าของเรา',
     'sec.productsDesc':'เลือกสรรสินค้าคุณภาพสูงเพื่อยกระดับประสบการณ์การเล่นเกมของคุณ — ทุกอย่างลงให้โดยตรง',
     'sec.shelfTitle':'ชั้นวางสินค้า',
@@ -56,7 +56,7 @@ const TRANSLATIONS = {
     // Storefront (2026-12-15 redesign)
     'hero.announce':'ใหม่: ATHENAX วางขายแล้ว',
     'hero.trust1':'ลงให้ถึงเครื่องผ่าน Remote','hero.trust2':'Support ทาง Discord 24/7',
-    'hero.trust3':'<strong>4.9</strong> จากรีวิวลูกค้า','stat.rating':'คะแนนรีวิว',
+    'hero.trust3':'<strong>4.9</strong> จากรีวิวลูกค้า','stat.rating':'คะแนนรีวิว','stat.min':'นาที',
     'tile.settingSub':'เพิ่ม FPS · ลด Input Lag','tile.settingGo':'ดูสินค้า',
     'tile.osSub':'เบา เร็ว ไม่มี Bloatware','tile.osGo':'ดูรายละเอียด',
     'tile.tbxSub':'Optimize ครบ⁠ใน⁠โปรแกรม⁠เดียว','tile.tbxGo':'เริ่ม ฿199/เดือน',
@@ -158,7 +158,7 @@ const TRANSLATIONS = {
     // Storefront (2026-12-15 redesign)
     'hero.announce':'New: ATHENAX is out',
     'hero.trust1':'Installed on your PC over remote','hero.trust2':'24/7 support on Discord',
-    'hero.trust3':'<strong>4.9</strong> from customer reviews','stat.rating':'Review score',
+    'hero.trust3':'<strong>4.9</strong> from customer reviews','stat.rating':'Review score','stat.min':'min',
     'tile.settingSub':'More FPS · less input lag','tile.settingGo':'View products',
     'tile.osSub':'Light, fast, no bloatware','tile.osGo':'See details',
     'tile.tbxSub':'Every optimisation in one app','tile.tbxGo':'From ฿199/month',
@@ -260,7 +260,7 @@ const TRANSLATIONS = {
     // Storefront (2026-12-15 redesign)
     'hero.announce':'Mới: ATHENAX đã mở bán',
     'hero.trust1':'Cài đặt tận máy qua Remote','hero.trust2':'Hỗ trợ 24/7 qua Discord',
-    'hero.trust3':'<strong>4.9</strong> từ đánh giá khách hàng','stat.rating':'Điểm đánh giá',
+    'hero.trust3':'<strong>4.9</strong> từ đánh giá khách hàng','stat.rating':'Điểm đánh giá','stat.min':'phút',
     'tile.settingSub':'Tăng FPS · giảm Input Lag','tile.settingGo':'Xem sản phẩm',
     'tile.osSub':'Nhẹ, nhanh, không bloatware','tile.osGo':'Xem chi tiết',
     'tile.tbxSub':'Tối ưu trọn gói trong một ứng dụng','tile.tbxGo':'Từ ฿199/tháng',

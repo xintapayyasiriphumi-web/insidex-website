@@ -113,7 +113,7 @@
 
   // Christmas: snow resting on the top edge of a few landmarks only (not every card).
   // Hosts that clip their overflow (the cap sits above the edge) or are not positioned are left bare.
-  const CAP_SEL = '.hero-visual, .stats, .fab';   // buttons clip their overflow now (the light sweep), so no caps there
+  const CAP_SEL = '.hero-visual, .fab';   // buttons clip their overflow now (the light sweep), so no caps there
   let capCount = 0;
   let capObserver = null;
 

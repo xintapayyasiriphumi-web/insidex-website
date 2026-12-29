@@ -431,7 +431,13 @@ main .eyebrow { display: none; }
 .bl-clip-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(28px, 4vw, 56px); align-items: center; }
 .bl-clip .hero-visual { max-width: none; }
 .bl-clip .section-title { margin: 0 0 12px; }
-.bl-clip .stats { margin-top: clamp(36px, 4vw, 56px); border: 1px solid var(--rule); background: rgba(6, 5, 10, .7); }
+/* four numbers on the page itself; a thin 64° cut stands between them */
+.bl-nums { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 24px; margin-top: clamp(36px, 4vw, 56px); padding-top: 28px; border-top: 1px solid var(--rule); }
+.bl-num { position: relative; min-width: 0; }
+.bl-num + .bl-num::before { content: ""; position: absolute; left: -44px; top: 4px; bottom: 4px; width: 1px; background: #4a4266; transform: skewX(var(--skew)); }
+.bl-num b { display: block; font: 800 italic clamp(38px, 4vw, 54px)/1.1 var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text); }
+.bl-num small { margin-left: 8px; font-size: .45em; }
+.bl-num span { display: block; margin-top: 6px; font-size: 16px; line-height: 1.5; color: var(--text-2); }
 .hv-new { display: none; }
 .bl-lead { max-width: 62ch; margin: 0 0 24px; font-size: 17px; line-height: 1.7; color: var(--text-2); }
 .bl-lead span { display: inline-block; }
@@ -629,3 +635,10 @@ main .eyebrow { display: none; }
 }
 
 @media (max-width: 350px) { .bl-ways { --box: 82px; } .bl-way { grid-template-columns: 104px minmax(0, 1fr); gap: 12px; } }
+@media (max-width: 900px) {
+  .bl-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; padding-top: 0; }
+  .bl-num { padding: 18px 0; }
+  .bl-num:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .bl-num + .bl-num::before { display: none; }
+  .bl-num b { font-size: 36px; }
+}
