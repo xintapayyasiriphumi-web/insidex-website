@@ -289,6 +289,7 @@ Actions.faq = el => {
 
   const setToggle = playing => {
     toggle.hidden = false;
+    toggle.classList.toggle('is-big', !playing);   // paused: a large play button in the middle of the clip
     toggle.setAttribute('aria-label', playing ? 'หยุดคลิป' : 'เล่นคลิป');
     $('use', toggle).setAttribute('href', playing ? '#i-pause' : '#i-play');
   };
@@ -304,6 +305,7 @@ Actions.faq = el => {
     if (userPaused) video.pause();
     else video.play().catch(() => {});
   };
+  video.addEventListener('click', Actions['athenax-toggle']);
 
   const load = () => {
     if (video.src) return;

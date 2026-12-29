@@ -437,6 +437,12 @@ main .eyebrow { display: none; }
 .bl-clip .hv-frame { border: 0; clip-path: polygon(0 0, 100% 0, 72.57% 100%, 0 100%); }   /* the player's cut, mirrored */
 .bl-clip .hv-frame.is-portrait { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 120px), calc(100% - 58.5px) 100%, 0 100%); }
 .bl-clip .hv-frame .soon-toggle { right: auto; left: 12px; width: 44px; height: 44px; }
+.bl-clip .hv-frame .soon-video { cursor: pointer; }
+/* paused: the showcase's play button, violet because the clip is as dark as the button was */
+.bl-clip .hv-frame .soon-toggle.is-big { top: 50%; bottom: auto; left: 50%; width: 132px; height: 76px; color: #fff; background: var(--ac); border: 0; transform: translate(-50%, -50%); clip-path: polygon(37px 0, 100% 0, calc(100% - 37px) 100%, 0 100%); }
+.bl-clip .hv-frame .soon-toggle.is-big .i { width: 30px; height: 30px; }
+.bl-clip .hv-frame:hover .soon-toggle.is-big, .bl-clip .hv-frame .soon-toggle.is-big:focus-visible { background: #7443ec; }
+.bl-clip .hv-frame .soon-toggle.is-big:focus-visible .i { outline: 3px solid #fff; outline-offset: 6px; }   /* the cut would clip a ring around the button */
 .bl-clip .hv-frame .soon-toggle:focus-visible { outline: 3px solid var(--ac-text); outline-offset: 2px; border-radius: 0; }
 .bl-clip .section-title { margin: 0 0 12px; }
 /* four numbers on the page itself; a thin 64° cut stands between them */
