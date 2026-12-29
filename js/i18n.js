@@ -14,7 +14,7 @@ const TRANSLATIONS = {
     'stat.customers':'ออเดอร์⁠ที่ลง⁠ให้⁠ลูกค้า','stat.categories':'หมวดสินค้า',
     'stat.support':'Support ตลอด⁠เวลา','stat.remote':'ลง Setup ผ่าน Remote',
     'sec.productsTitle':'สินค้าของเรา',
-    'sec.productsDesc':'เลือกสรรสินค้าคุณภาพสูงเพื่อยกระดับประสบการณ์การเล่นเกมของคุณ — ทุกอย่างลงให้โดยตรง',
+    'sec.productsDesc':'เลือกสรรสินค้าคุณภาพสูงเพื่อยกระดับประสบการณ์การเล่นเกมของคุณ — ทุก⁠อย่าง⁠ลง⁠ให้⁠โดย⁠ตรง',
     'sec.shelfTitle':'ชั้นวางสินค้า',
     'sec.shelfDesc':'กดที่สินค้าเพื่อสั่งซื้อ — ชื่อและราคาตรงกับหน้าร้าน',
     'sec.aboutTitle':'ทำไมต้อง INSIDEX?',
