@@ -309,14 +309,14 @@ main .eyebrow { display: none; }
 
 /* ── Why INSIDEX ── one panel with the same single cut as the strip above; its outer edge stays straight */
 .bl-why { padding: 84px 0 48px; }
-.bl-why-in { --h: 560px; --cut: calc(var(--h) * var(--tan)); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+.bl-why-in { --h: 560px; --cut: calc(var(--h) * var(--tan)); display: grid; grid-template-columns: minmax(0, 1fr) min(50%, 540px); align-items: center; }
 .bl-why-copy { position: relative; z-index: 1; padding-right: 24px; }
 .bl-why .section-title { margin: 0 0 12px; }
 .bl-reasons { margin: 0; padding: 0; list-style: none; }
 .bl-reasons li { padding: 22px 0; }
 .bl-reasons li + li { border-top: 1px solid var(--rule); }
-.bl-reasons h3 { margin: 0 0 4px; font: 800 italic clamp(24px, 2.1vw, 32px)/1.3 var(--font-display); color: var(--text); }
-.bl-reasons p { max-width: 46ch; margin: 0; font-size: 17px; line-height: 1.65; color: var(--text-2); }
+.bl-reasons h3 { margin: 0 0 4px; font: 800 italic clamp(24px, 2.5vw, 40px)/1.3 var(--font-display); color: var(--text); }
+.bl-reasons p { max-width: 52ch; margin: 0; font-size: 18px; line-height: 1.65; color: var(--text-2); }
 .bl-why-art { position: relative; height: var(--h); overflow: hidden; background: #cfd3dc; clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%); }
 .bl-why-art img { position: absolute; top: 22px; right: 0; width: auto; height: 136%; max-width: none; }
 
@@ -370,7 +370,8 @@ main .eyebrow { display: none; }
   .bl-ask { padding-bottom: 24px; }
   .bl-clip-grid { grid-template-columns: 1fr; }
   .bl-clip .hero-visual { max-width: 720px; }
-  .bl-why-in { --h: 480px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+  .bl-why-in { --h: 480px; grid-template-columns: minmax(0, 1fr) min(55.5%, 440px); }
+  .bl-reasons p { font-size: 17px; }
   .bl-why-art img { height: 113%; }
   .bl-show { min-height: 540px; }
   .bl-show-price .price-was { display: block; margin: 2px 0 0; font-size: 17px; }
