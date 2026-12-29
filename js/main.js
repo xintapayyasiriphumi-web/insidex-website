@@ -249,6 +249,7 @@ Actions['menu-close']  = () => toggleMenu(false);
 Actions.faq = el => {
   const item = el.closest('.faq-item');
   const willOpen = !item.classList.contains('open');
+  const top = el.getBoundingClientRect().top;
   $$('.faq-item.open').forEach(i => {
     i.classList.remove('open');
     $('.faq-q', i).setAttribute('aria-expanded', 'false');
@@ -256,6 +257,16 @@ Actions.faq = el => {
   if (willOpen) {
     item.classList.add('open');
     el.setAttribute('aria-expanded', 'true');
+    /* An answer closing above would pull this question under the nav: hold it where it was clicked */
+    const end = performance.now() + 600;
+    let stop = false;
+    ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { stop = true; }, { once: true, passive: true }));
+    requestAnimationFrame(function hold(now) {
+      if (stop) return;
+      const d = el.getBoundingClientRect().top - top;
+      if (Math.abs(d) >= 1) scrollBy({ top: d, behavior: 'instant' });
+      if (now < end) requestAnimationFrame(hold);
+    });
   }
 };
 

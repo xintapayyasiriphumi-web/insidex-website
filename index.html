@@ -738,29 +738,23 @@
 </section>
 
 <!-- ══ SHOP CTA ══ -->
-<section class="section-tight">
-  <div class="container">
-    <div class="card card-hover cta-banner reveal" role="button" tabindex="0" data-action="buy">
-      <div class="cta-left">
-        <span class="icon-tile"><svg class="i"><use href="#i-cart"/></svg></span>
-        <div>
-          <p class="cta-title">INSIDEX Shop</p>
-          <p class="cta-desc">Login Discord แล้วซื้อสินค้าได้เลย — รับ Key ทันที</p>
-        </div>
-      </div>
-      <span class="btn btn-primary btn-lg">ซื้อสินค้า <svg class="i"><use href="#i-arrow"/></svg></span>
+<section class="bl-go">
+  <div class="container bl-go-in">
+    <div>
+      <h2 class="section-title" data-i18n-html="go.title"><span>ซื้อเองบนเว็บ</span> <span>รับ Key ทันที</span></h2>
+      <p data-i18n-html="go.desc"><span>Login Discord</span> <span>เลือกสินค้า</span> <span>แล้วชำระเงิน</span><span>ผ่าน PromptPay</span></p>
     </div>
+    <div class="bl-buyline"><div class="bl-cta"><button type="button" class="btn btn-primary btn-lg" data-action="buy" data-i18n="modal.buy">ซื้อสินค้า</button></div></div>
   </div>
 </section>
 
 <!-- ══ FAQ ══ -->
-<section class="section" id="faq">
+<section class="bl-seam bl-faq" id="faq">
   <div class="container faq-layout">
     <div class="faq-aside reveal">
-      <span class="eyebrow">FAQ</span>
       <h2 class="section-title" data-i18n-html="faq.title">คำถาม<br>ที่พบบ่อย</h2>
-      <p class="section-desc" data-i18n="faq.desc">มีข้อสงสัยเพิ่มเติม? ติดต่อทีมงานผ่าน Discord ได้เลย พร้อม Support 24/7</p>
-      <a href="https://discord.gg/7thT8xaRpw" target="_blank" rel="noopener" class="btn btn-outline">
+      <p class="section-desc" data-i18n-html="faq.desc"><span>มีข้อสงสัยเพิ่มเติม?</span> <span>ติดต่อทีมงาน</span><span>ผ่าน Discord ได้เลย</span> <span>พร้อม Support 24/7</span></p>
+      <a href="https://discord.gg/7thT8xaRpw" target="_blank" rel="noopener" class="bl-alt">
         <svg class="i"><use href="#i-discord"/></svg><span data-i18n="faq.cta">ถามเพิ่มเติมใน Discord</span>
       </a>
     </div>
@@ -769,42 +763,42 @@
       <div class="faq-item open">
         <button class="faq-q" data-action="faq" aria-expanded="true"><span data-i18n="faq.q1">ทีมงานลง Setup ให้ยังไง?</span><span class="faq-icon"><svg class="i"><use href="#i-plus"/></svg></span></button>
         <div class="faq-a"><div>
-          <p data-i18n="faq.a1">หลังจากสั่งซื้อแล้ว ทีมงานจะนัด Remote เข้าเครื่องผ่าน Ultraviewer แล้วลง Setup ให้โดยตรง คุณไม่ต้องทำอะไรเองเลย แค่เปิดเครื่องทิ้งไว้ก็พอ ใช้เวลาประมาณ 3-5 นาที</p>
+          <p data-i18n-html="faq.a1"><span>หลังจากสั่งซื้อแล้ว</span> <span>ทีมงานจะนัด Remote</span> <span>เข้าเครื่อง</span><span>ผ่าน Ultraviewer</span> <span>แล้วลง Setup ให้โดยตรง</span> <span>คุณไม่ต้องทำอะไรเองเลย</span> <span>แค่เปิดเครื่องทิ้งไว้ก็พอ</span> <span>ใช้เวลาประมาณ 3-5 นาที</span></p>
         </div></div>
       </div>
 
       <div class="faq-item">
         <button class="faq-q" data-action="faq" aria-expanded="false"><span data-i18n="faq.q2">ซื้อแล้วใช้ได้นานแค่ไหน?</span><span class="faq-icon"><svg class="i"><use href="#i-plus"/></svg></span></button>
         <div class="faq-a"><div>
-          <p data-i18n="faq.a2">สินค้าส่วนใหญ่เป็น Lifetime — ซื้อครั้งเดียวใช้ได้ตลอด ถ้าไม่ได้ไปลง Setting ของร้านอื่นแล้วค่าเกิดการทับกัน</p>
+          <p data-i18n-html="faq.a2"><span>สินค้าส่วนใหญ่</span><span>เป็น Lifetime —</span> <span>ซื้อครั้งเดียว</span><span>ใช้ได้ตลอด</span> <span>ถ้าไม่ได้ไปลง Setting</span> <span>ของร้านอื่น</span><span>แล้วค่าเกิดการทับกัน</span></p>
         </div></div>
       </div>
 
       <div class="faq-item">
         <button class="faq-q" data-action="faq" aria-expanded="false"><span data-i18n="faq.q3">ปลอดภัยไหม? โดน Ban ได้ไหม?</span><span class="faq-icon"><svg class="i"><use href="#i-plus"/></svg></span></button>
         <div class="faq-a"><div>
-          <p data-i18n="faq.a3">Setting และ ReShade ปรับค่าในระดับ Windows System และ Graphics — ไม่ใช่ Cheat หรือ Hack ใดๆ ปลอดภัย 100% สำหรับ Windows OS เป็น Official ISO ที่ตัด Service ไม่จำเป็นออก</p>
+          <p data-i18n-html="faq.a3"><span>Setting และ ReShade</span> <span>ปรับค่าในระดับ</span> <span>Windows System</span> <span>และ Graphics —</span> <span>ไม่ใช่ Cheat</span> <span>หรือ Hack ใดๆ</span> <span>ปลอดภัย 100%</span> <span>สำหรับ Windows OS</span> <span>เป็น Official ISO</span> <span>ที่ตัด Service</span> <span>ไม่จำเป็นออก</span></p>
         </div></div>
       </div>
 
       <div class="faq-item">
         <button class="faq-q" data-action="faq" aria-expanded="false"><span data-i18n="faq.q4">รองรับเกมอะไรบ้าง?</span><span class="faq-icon"><svg class="i"><use href="#i-plus"/></svg></span></button>
         <div class="faq-a"><div>
-          <p data-i18n="faq.a4">Setting และ Windows OS รองรับทุกเกมเพราะ Optimize ที่ระดับ System ReShade รองรับเกมส่วนใหญ่ที่เป็น DirectX สอบถาม Support ก่อนซื้อได้เสมอหากไม่แน่ใจ</p>
+          <p data-i18n-html="faq.a4"><span>Setting และ</span> <span>Windows OS</span> <span>รองรับทุกเกม</span><span>เพราะ Optimize</span> <span>ที่ระดับ System</span> <span>ReShade รองรับเกมส่วนใหญ่</span><span>ที่เป็น DirectX</span> <span>สอบถาม Support</span> <span>ก่อนซื้อได้เสมอ</span><span>หากไม่แน่ใจ</span></p>
         </div></div>
       </div>
 
       <div class="faq-item">
-        <button class="faq-q" data-action="faq" aria-expanded="false"><span data-i18n="faq.q5">ชำระเงินผ่านช่องทางไหนได้บ้าง?</span><span class="faq-icon"><svg class="i"><use href="#i-plus"/></svg></span></button>
+        <button class="faq-q" data-action="faq" aria-expanded="false"><span data-i18n="faq.q5">ชำระเงินผ่านช่องทางไหนได้⁠บ้าง?</span><span class="faq-icon"><svg class="i"><use href="#i-plus"/></svg></span></button>
         <div class="faq-a"><div>
-          <p data-i18n="faq.a5">ชำระผ่านร้านค้า insidex.online หรือติดต่อผ่าน Discord โดยตรง รองรับ ทุกธนาคารในไทย, PromptPay, TrueMoney Wallet และช่องทางอื่นๆ</p>
+          <p data-i18n-html="faq.a5"><span>ชำระผ่านร้านค้า</span> <span>insidex.online</span> <span>หรือติดต่อผ่าน Discord โดยตรง</span> <span>รองรับ ทุกธนาคารในไทย,</span> <span>PromptPay,</span> <span>TrueMoney Wallet</span> <span>และช่องทางอื่นๆ</span></p>
         </div></div>
       </div>
 
       <div class="faq-item">
-        <button class="faq-q" data-action="faq" aria-expanded="false"><span data-i18n="faq.q6">ถ้ามีปัญหาหลังลง Setup จะทำยังไง?</span><span class="faq-icon"><svg class="i"><use href="#i-plus"/></svg></span></button>
+        <button class="faq-q" data-action="faq" aria-expanded="false"><span data-i18n="faq.q6">ถ้ามีปัญหาหลังลง Setup จะ⁠ทำ⁠ยังไง?</span><span class="faq-icon"><svg class="i"><use href="#i-plus"/></svg></span></button>
         <div class="faq-a"><div>
-          <p data-i18n="faq.a6">ทีมงานพร้อม Support ใน Discord ตลอด 24/7 ถ้ามีปัญหาหลัง Setup สามารถแจ้งได้เลย ทีมงานจะ Remote เข้ามาแก้ไขให้โดยไม่มีค่าใช้จ่ายเพิ่มเติม</p>
+          <p data-i18n-html="faq.a6"><span>ทีมงานพร้อม Support</span> <span>ใน Discord</span> <span>ตลอด 24/7</span> <span>ถ้ามีปัญหาหลัง Setup</span> <span>สามารถแจ้งได้เลย</span> <span>ทีมงานจะ Remote</span> <span>เข้ามาแก้ไขให้</span><span>โดยไม่มีค่าใช้จ่ายเพิ่มเติม</span></p>
         </div></div>
       </div>
     </div>

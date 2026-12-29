@@ -375,6 +375,34 @@ main .eyebrow { display: none; }
 .bl-quotes img { width: auto; height: 96px; }
 .bl-quotes blockquote { font: 600 22px/1.5 var(--font-body); }
 
+/* ── Shop line and FAQ ── */
+.bl-go { padding: 72px 0 0; }
+.bl-go-in { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; }
+.bl-go .section-title { margin: 0; font-size: clamp(28px, 3.1vw, 44px); line-height: 1.3; }
+.bl-go p { margin: 6px 0 0; font-size: 18px; line-height: 1.6; color: var(--text-2); }
+.bl-go .bl-buyline { flex: none; margin: 0; }
+.bl-go :is(h2, p) span, .bl-faq p span { display: inline-block; }   /* Thai breaks between phrases only */
+
+.bl-faq { --step: 38%; scroll-margin-top: 32px; }
+.bl-faq .faq-aside .section-title { margin: 0 0 16px; }
+.bl-faq .section-desc { margin: 0 0 24px; font-size: 17px; line-height: 1.7; }
+.bl-alt { --h: 54px; --cut: calc(var(--h) * var(--tan)); position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 10px; height: var(--h); padding: 0 calc(20px + var(--cut)) 0 22px; font: 600 17px/1 var(--font-body); color: var(--text); }
+.bl-alt::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--rule); clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%); transition: background-color .15s; }
+.bl-alt:hover::before { background: #3d3558; }
+.bl-alt:focus-visible { outline: 3px solid var(--ac-text); outline-offset: 4px; border-radius: 0; }
+.bl-alt .i { width: 20px; height: 20px; }
+.bl-faq .faq-list { border-top: 1px solid var(--rule); }
+.bl-faq .faq-item { position: relative; border-bottom: 1px solid var(--rule); }
+.bl-faq .faq-item.open::after { content: ""; position: absolute; left: 0; top: -2px; width: 100%; height: 3px; background: var(--ac); }
+.bl-faq .faq-q { min-height: 72px; padding: 14px 0; font: 600 20px/1.5 var(--font-body); color: var(--text); }
+.bl-faq .faq-q::before { display: none; }
+.bl-faq .faq-item:not(.open) .faq-q:hover { background: var(--ink3); }
+.bl-faq .faq-q:focus-visible { outline: 3px solid var(--ac-text); outline-offset: -3px; border-radius: 0; }
+.bl-faq .faq-icon, .bl-faq .faq-item.open .faq-icon { width: 32px; height: 32px; border: 0; background: none; color: var(--text-2); }
+.bl-faq .faq-icon .i { width: 20px; height: 20px; }
+.bl-faq .faq-a p { max-width: 62ch; padding: 0; font-size: 17px; line-height: 1.75; color: var(--text-2); }
+.bl-faq .faq-item.open .faq-a > div > p:last-child { padding-bottom: 26px; }
+
 /* ── Clip, numbers, shortcuts ── */
 .bl-clip { padding-top: var(--section-y); }
 .bl-clip-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(28px, 4vw, 56px); align-items: center; }
@@ -531,4 +559,13 @@ main .eyebrow { display: none; }
   .bl-ask { display: contents; }
   .bl-ask .section-title { padding-top: 12px; font-size: 30px; }
   .bl-choices { order: 2; position: relative; margin: 0 0 20px; background: var(--ink2); }
+}
+
+@media (max-width: 760px) {
+  .bl-go { padding-top: 56px; }
+  .bl-go-in { flex-direction: column; align-items: flex-start; }
+  :root[data-theme] .bl-go .bl-cta .btn-primary.btn-lg:not(.modal *) { padding: 0 calc(24px + var(--cut)) 0 28px; }
+  :root[data-theme] .bl-go .bl-cta .btn-primary.btn-lg:not(.modal *)::before { clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%); }
+  .bl-faq .faq-q { min-height: 64px; font-size: 18px; }
+  .bl-faq .faq-a p { font-size: 16px; }
 }
