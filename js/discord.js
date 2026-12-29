@@ -5,34 +5,23 @@
 (() => {
   const GUILD_ID = '1400021255528382526';
   const list = $('#discMembersList');
+  const countEl = $('#discOnlineCount');
   const onlineEl = $('#discWidgetOnline');
-  const box = $('#discWidget');
   if (!list) return;
 
   const statusClass = s => (s === 'idle' || s === 'dnd') ? s : 'online';
 
-  const ROWS = 6;
-  const OURS = /fivem|gta|grand theft|valorant|counter-strike/i;
-
-  // A few people, not the whole list: names with real letters, those in a game first
-  // (the games the shop tunes for ahead of the rest)
-  function pick(all) {
-    const named = all.filter(m => /[\p{L}\p{N}]{2}/u.test(m.username || ''));
-    const pool = named.length ? named : all;
-    const rank = m => (OURS.test(m.game?.name || '') ? 0 : m.game?.name ? 1 : 2);
-    return [...pool].sort((a, b) => rank(a) - rank(b)).slice(0, ROWS);
-  }
-
   function memberHtml(m) {
     const initials = esc((m.username || '??').slice(0, 2).toUpperCase());
     const avatar = m.avatar_url ? `<img src="${esc(m.avatar_url)}" alt="" loading="lazy">` : '';
+    const game = m.game?.name ? `<span class="dw-game">${esc(m.game.name)}</span>` : '';
     return `
-      <li>
+      <li class="dw-member">
         <span class="dw-avatar">
           <span class="dw-initials">${initials}</span>${avatar}
           <span class="dw-status ${statusClass(m.status)}"></span>
         </span>
-        <b>${esc(m.username)}</b>${m.game?.name ? `<span class="bl-online-game">${esc(m.game.name)}</span>` : ''}
+        <span class="dw-meta"><span class="dw-mname">${esc(m.username)}</span>${game}</span>
       </li>`;
   }
 
@@ -51,10 +40,19 @@
   let online = 0;
   let hasMembers = false;
 
-  // No answer or nobody listed: the list goes away and the copy and button stand alone
   function renderText() {
-    box.hidden = state === 'error' || (state === 'ok' && !hasMembers);
-    onlineEl.textContent = state === 'ok' ? tr('dw.online', { n: online.toLocaleString() }) : tr('dw.loading');
+    if (state === 'ok') {
+      countEl.textContent = online.toLocaleString();
+      onlineEl.textContent = tr('dw.online', { n: online.toLocaleString() });
+      if (!hasMembers) list.innerHTML = `<div class="dw-state">${esc(tr('dw.none'))}</div>`;
+    } else if (state === 'error') {
+      countEl.textContent = '—';
+      onlineEl.textContent = 'INSIDEX Community';
+      list.innerHTML = `<div class="dw-state">${esc(tr('dw.unavailable'))}<small>discord.com/api unavailable</small></div>`;
+    } else {
+      onlineEl.textContent = tr('dw.loading');
+      list.innerHTML = `<div class="dw-state"><span class="spinner"></span>${esc(tr('dw.connecting'))}</div>`;
+    }
   }
 
   async function load() {
@@ -69,9 +67,9 @@
       online = data.presence_count || members.length || 0;
       hasMembers = members.length > 0;
       state = 'ok';
-      if (hasMembers) list.innerHTML = pick(members).map(memberHtml).join('');
+      if (hasMembers) list.innerHTML = `<ul>${members.map(memberHtml).join('')}</ul>`;
     } catch {
-      if (state !== 'ok') state = 'error';   // a missed poll keeps the last list
+      state = 'error';
     }
     renderText();
   }
