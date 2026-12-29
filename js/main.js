@@ -294,6 +294,7 @@ Actions.faq = el => {
     $('use', toggle).setAttribute('href', playing ? '#i-pause' : '#i-play');
   };
   const sync = () => {
+    if (onScreen) load();   // a fast jump here can beat the observer that loads the clip
     if (onScreen && !userPaused) video.play().catch(() => setToggle(false));
     else video.pause();
   };
