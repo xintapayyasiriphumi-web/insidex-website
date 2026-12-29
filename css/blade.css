@@ -320,6 +320,17 @@ main .eyebrow { display: none; }
 .bl-why-art { position: relative; height: var(--h); overflow: hidden; background: #cfd3dc; clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%); }
 .bl-why-art img { position: absolute; top: 22px; right: 0; width: auto; height: 136%; max-width: none; }
 
+/* ── Toolbox ── same stage as GOATX and MAX PACK; two longer plans as rows */
+.bl-tbx { margin-top: 24px; scroll-margin-top: 72px; }
+.bl-tbx .bl-show-title { font-size: clamp(34px, 4.2vw, 66px); }
+.bl-tbx .bl-show-title span { display: block; }
+.bl-tbx .bl-show-desc { margin-top: 12px; font-size: 17px; }
+.bl-tbx .bl-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; max-width: none; margin-top: 12px; }
+.bl-tbx .bl-points li { font-size: 17px; }
+.bl-tbx .bl-buyline { max-width: none; margin: 20px 0; }
+.bl-tbx .bl-show-price small { font: 500 18px/1 var(--font-body); color: var(--text-2); }
+.bl-tbx .bl-row { grid-template-columns: minmax(0, 1fr) auto; min-height: 68px; padding-right: 0; }
+
 /* ── Clip, numbers, shortcuts ── */
 .bl-clip { padding-top: var(--section-y); }
 .bl-clip-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(28px, 4vw, 56px); align-items: center; }
@@ -443,6 +454,8 @@ main .eyebrow { display: none; }
   .bl-why-copy { padding: 0; }
   .bl-reasons li { padding: 18px 0; }
   .bl-reasons p { font-size: 16px; }
+  .bl-tbx .bl-points { grid-template-columns: minmax(0, 1fr); }
+  .bl-tbx .bl-show-title { font-size: clamp(30px, 10vw, 46px); }
   .bl-show { --box: min(290px, 74vw); display: block; min-height: 0; margin-top: 56px; }
   .bl-show-art, .is-flip .bl-show-art { position: relative; inset: auto; height: 320px; padding: 0; overflow: hidden; }
   .bl-show-copy { width: auto; padding-block: 20px 0; }
