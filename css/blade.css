@@ -403,6 +403,13 @@ main .eyebrow { display: none; }
 .bl-faq .faq-a p { max-width: 62ch; padding: 0; font-size: 17px; line-height: 1.75; color: var(--text-2); }
 .bl-faq .faq-item.open .faq-a > div > p:last-child { padding-bottom: 26px; }
 
+/* ── Discord card ── its join button is Discord's own: blurple, rounded */
+:root[data-theme] .dw-foot .btn-primary:not(.modal *),
+:root[data-theme] .dw-foot .btn-primary:not(.modal *):hover:not([disabled]) { border-radius: 10px; }
+:root[data-theme] .dw-foot .btn-primary:not(.modal *)::before { inset: 0; transform: none; border-radius: 10px; background: #5865f2; }
+:root[data-theme] .dw-foot .btn-primary:not(.modal *):hover:not([disabled])::before { background: #4752c4; }
+:root[data-theme] .dw-foot .btn-primary:not(.modal *):active::before { background: #3c45a5; }
+
 /* ── Footer ── */
 .footer-tag span { display: inline-block; }
 
@@ -427,9 +434,35 @@ main .eyebrow { display: none; }
 .bl-clip .stats { margin-top: clamp(36px, 4vw, 56px); border: 1px solid var(--rule); background: rgba(6, 5, 10, .7); }
 .hv-new { display: none; }
 .bl-lead { max-width: 62ch; margin: 0 0 24px; font-size: 17px; line-height: 1.7; color: var(--text-2); }
-.tile { min-height: 190px; }
-.tile-icon { border: 0; background: none; justify-content: start; width: auto; height: 34px; margin-bottom: 8px; }
-.tile-icon .i { width: 28px; height: 28px; }
+.bl-lead span { display: inline-block; }
+/* ── Shortcuts ── each row is one link; its blades stay dim until it is pointed at */
+.bl-ways { --box: 150px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+.bl-way { display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: center; gap: 24px; min-width: 0; padding: 18px 0; color: var(--text); border-top: 1px solid var(--rule); }
+.bl-way:nth-last-child(-n+2) { border-bottom: 1px solid var(--rule); }
+.bl-way:focus-visible { outline: 3px solid var(--ac-text); outline-offset: -3px; border-radius: 0; }
+.bl-way-art { display: grid; place-items: center; }
+.bl-way-art > * { grid-area: 1 / 1; }
+.bl-way-art use { opacity: .26; transition: opacity .2s; }
+.bl-way-art img { position: relative; width: auto; height: var(--box); filter: drop-shadow(9px 8px 0 rgba(0, 0, 0, .38)); }
+.bl-way-art :is(img, .bl-way-mark) { transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.bl-way-mark { position: relative; width: calc(var(--box) * .66); height: calc(var(--box) * .66); color: #fff; }
+.bl-way-mark use { opacity: 1; }
+.bl-way-text { display: grid; gap: 4px; min-width: 0; }
+.bl-way-text b { font: 800 italic 28px/1.2 var(--font-display); }
+.bl-way-text > span { font-size: 17px; line-height: 1.55; color: var(--text-2); }
+.bl-way-text > .bl-way-go { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-weight: 600; color: var(--text); }
+.bl-way-go .i { flex: none; width: 17px; height: 17px; transition: transform .2s; }
+.bl-way:focus-visible .bl-way-art use { opacity: 1; }
+@media (hover: hover) {
+  .bl-way:hover .bl-way-art use { opacity: 1; }
+  .bl-way:hover .bl-way-art :is(img, .bl-way-mark) { transform: translateY(-6px); }
+  .bl-way:hover .bl-way-go .i { transform: translateX(4px); }
+  .bl-way:hover .bl-light path { animation: bl-slash .6s cubic-bezier(.45, 0, .3, 1) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bl-way:hover .bl-light path { animation-duration: .6s !important; }
+  .bl-way-art :is(img, .bl-way-mark) { transition-duration: .3s !important; }
+}
 
 /* the full link row needs the room here; the shelf has its own search */
 @media (min-width: 1341px) and (max-width: 1480px) { .nav-search { display: none; } .nav-actions { margin-left: auto; } }
@@ -585,3 +618,14 @@ main .eyebrow { display: none; }
   .bl-faq .faq-q { min-height: 64px; font-size: 18px; }
   .bl-faq .faq-a p { font-size: 16px; }
 }
+
+@media (max-width: 1080px) { .bl-ways { --box: 116px; column-gap: 32px; } .bl-way { grid-template-columns: 150px minmax(0, 1fr); gap: 16px; } .bl-way-text b { font-size: 24px; } }
+@media (max-width: 760px) {
+  .bl-ways { --box: 98px; grid-template-columns: minmax(0, 1fr); }
+  .bl-way { grid-template-columns: 124px minmax(0, 1fr); padding: 14px 0; }
+  .bl-way:nth-last-child(2) { border-bottom: 0; }
+  .bl-way-text > span { font-size: 16px; }
+  .bl-way-text > .bl-way-go { margin-top: 2px; }
+}
+
+@media (max-width: 350px) { .bl-ways { --box: 82px; } .bl-way { grid-template-columns: 104px minmax(0, 1fr); gap: 12px; } }
