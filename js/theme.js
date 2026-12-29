@@ -88,13 +88,6 @@
         <path class="xm-star" fill="#ffd166" d="M24-6l2.2 4.5 5 .7-3.6 3.5.9 4.9L24 5.3l-4.5 2.3.9-4.9-3.6-3.5 5-.7z"/>`, '0 -8 48 80')}
     </div>`;
 
-  // Discord card banner: a snow ridge along the bottom edge, the logo sits on it
-  const XM_BANNER_RIDGE = `
-    <svg class="xm-bridge" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path fill="#0f1a1a" d="M0 16C70 8 130 10 200 15S330 20 400 10V26H0z"/>
-      <path class="xm-crest" d="M0 16C70 8 130 10 200 15S330 20 400 10"/>
-    </svg>`;
-
   // Hero banner: a satin sash across the top-right corner with a bow on it (inside the frame)
   const XM_BOW = `
     <span class="xm-sash" aria-hidden="true"></span>
@@ -164,10 +157,8 @@
   // ── String lights hanging under the nav ──
   // One wire scalloped between hooks, a bulb at the bottom of each scallop. Rebuilt when the
   // width changes so the spacing stays even; two big baubles hang off the ends on wide screens.
-  // Two strings: the nav (full width, with the baubles) and the Discord card banner (short).
   const LIGHT_HOSTS = [
     { sel: '#nav', hang: true },
-    { sel: '#discWidget .dw-banner', hang: false },
   ];
   let lightsRO = null;
 
@@ -297,14 +288,12 @@
 
   // ── Footer scene + hero bow ──
   function setPieces(on) {
-    document.querySelectorAll('.xm-scene, .xm-sash, .xm-bow, .xm-bridge').forEach(el => { if (!on) el.remove(); });
+    document.querySelectorAll('.xm-scene, .xm-sash, .xm-bow').forEach(el => { if (!on) el.remove(); });
     if (!on) return;
     const footer = $('.footer');
     if (footer && !footer.querySelector(':scope > .xm-scene')) footer.insertAdjacentHTML('afterbegin', XM_SCENE);
     const frame = $('.hero .hv-frame');
     if (frame && !frame.querySelector('.xm-bow')) frame.insertAdjacentHTML('beforeend', XM_BOW);
-    const banner = $('#discWidget .dw-banner');
-    if (banner && !banner.querySelector('.xm-bridge')) banner.insertAdjacentHTML('beforeend', XM_BANNER_RIDGE);
   }
 
   function applyTheme(theme) {

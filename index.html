@@ -806,50 +806,17 @@
 </section>
 
 <!-- ══ DISCORD ══ -->
-<section class="section" id="discord">
-  <div class="container">
-    <div class="discord-card reveal">
-      <div class="discord-copy">
-        <span class="discord-icon"><svg class="i"><use href="#i-discord"/></svg></span>
-        <span class="eyebrow">Discord Community</span>
-        <h2 class="section-title" data-i18n-html="disc.title">เข้าร่วม<br><span class="text-gradient">INSIDEX</span> Community</h2>
-        <p class="section-desc" data-i18n-html="disc.desc">พูดคุย รับข่าวสาร และ Support 24/7 — มีสมาชิกกว่า <strong data-disc-members>6,902</strong> คน</p>
-
-        <div class="dstats">
-          <div class="dstat"><p class="dstat-num" data-disc-members>6,902</p><p class="dstat-label" data-i18n="disc.members">สมาชิก</p></div>
-          <div class="dstat"><p class="dstat-num live" id="discOnlineCount">—</p><p class="dstat-label" data-i18n="disc.onlineNow">ออนไลน์ตอนนี้</p></div>
-          <div class="dstat"><p class="dstat-num">24/7</p><p class="dstat-label">Support</p></div>
-        </div>
-
-        <ul class="perks">
-          <li><span class="live-dot"></span><span data-i18n="disc.bullet1">Support ตลอด 24/7</span></li>
-          <li><span class="live-dot"></span><span data-i18n="disc.bullet2">รับข่าวสารและ Update ก่อนใคร</span></li>
-          <li><span class="live-dot"></span><span data-i18n="disc.bullet3">ส่ง Key และรับ Setup ผ่าน Discord</span></li>
-        </ul>
-
-      </div>
-
-      <div class="dw" id="discWidget">
-        <div class="dw-banner" aria-hidden="true">
-          <span class="chip chip-dark dw-banner-tag"><svg class="i"><use href="#i-discord"/></svg>Discord</span>
-        </div>
-        <div class="dw-head">
-          <span class="dw-logo"><img src="assets/img/logo.webp" alt="" width="42" height="42"></span>
-          <div class="dw-title">
-            <p class="dw-name">INSIDEX</p>
-            <p class="dw-online"><span class="live-dot"></span><span id="discWidgetOnline">กำลังโหลด...</span></p>
-          </div>
-        </div>
-        <p class="dw-label" data-i18n="dw.label">Online members</p>
-        <div class="dw-list" id="discMembersList">
-          <div class="dw-state"><span class="spinner"></span>Connecting...</div>
-        </div>
-        <div class="dw-foot">
-          <a href="https://discord.gg/7thT8xaRpw" target="_blank" rel="noopener" class="btn btn-primary btn-block">
-            <svg class="i"><use href="#i-discord"/></svg> Join Discord
-          </a>
-        </div>
-      </div>
+<section class="bl-disc" id="discord">
+  <div class="container bl-disc-in">
+    <div class="bl-disc-copy">
+      <h2 class="section-title" data-i18n-html="disc.title">เข้าร่วม<br>INSIDEX Community</h2>
+      <p data-i18n-html="disc.desc"><span>รับ Key</span> <span>นัดลง Setup</span> <span>และแจ้งปัญหาได้ที่นี่</span> <span>ทีมงาน Support ตลอด 24/7</span></p>
+      <p class="bl-score"><b data-disc-members>6,902</b> <span data-i18n="disc.members">สมาชิก</span></p>
+      <div class="bl-cta"><a href="https://discord.gg/7thT8xaRpw" target="_blank" rel="noopener" class="btn btn-primary btn-lg" data-i18n="tile.discGo">เข้า Discord</a></div>
+    </div>
+    <div class="bl-online" id="discWidget">
+      <p class="bl-online-count"><i></i><span id="discWidgetOnline">กำลังโหลด...</span></p>
+      <ul id="discMembersList"></ul>
     </div>
   </div>
 </section>
@@ -857,12 +824,12 @@
 </main>
 
 <!-- ══ FOOTER ══ -->
-<footer class="footer">
+<footer class="footer bl-foot">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="#top" class="brand"><img src="assets/img/logo.webp" alt="" width="30" height="30"><span>INSIDEX</span></a>
-        <p class="footer-tag">Setting, ReShade, Mode และ Windows OS สำหรับเกมเมอร์ ทีมงานลงให้ผ่าน Remote</p>
+        <p class="footer-tag" data-i18n-html="foot.tag"><span>Setting,</span> <span>ReShade,</span> <span>Mode</span> <span>และ Windows OS</span> <span>สำหรับเกมเมอร์</span> <span>ทีมงานลงให้</span><span>ผ่าน Remote</span></p>
         <nav class="socials" aria-label="Social">
           <a class="social" href="https://www.tiktok.com/@shxrkcxy" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg class="i"><use href="#i-tiktok"/></svg></a>
           <a class="social" href="https://www.facebook.com/insidex.online" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg class="i"><use href="#i-facebook"/></svg></a>
@@ -874,15 +841,15 @@
 
       <nav class="footer-col" aria-label="สินค้า">
         <p class="footer-head" data-i18n="nav.products">สินค้า</p>
-        <a href="#shelf">ชั้นวางสินค้า</a>
+        <a href="#shelf" data-i18n="foot.shelf">ชั้นวางสินค้า</a>
         <a href="#products" data-i18n="nav.shelf">หมวดหมู่</a>
         <a href="https://downloadx.insidex.online/cloud/#toolbox" target="_blank" rel="noopener">Toolbox Premium</a>
-        <a href="#" data-action="buy">INSIDEX Shop</a>
+        <a href="#" data-action="buy" data-i18n="modal.buy">ซื้อสินค้า</a>
       </nav>
 
       <nav class="footer-col" aria-label="เกี่ยวกับ">
         <p class="footer-head" data-i18n="nav.about">เกี่ยวกับ</p>
-        <a href="#about">ทำไมต้อง INSIDEX</a>
+        <a href="#about" data-i18n="foot.why">ทำไมต้อง INSIDEX</a>
         <a href="#showcase">Showcase</a>
         <a href="#reviews" data-i18n="nav.reviews">รีวิว</a>
         <a href="#faq">FAQ</a>
@@ -898,7 +865,7 @@
 
     <div class="footer-bottom">
       <p class="footer-copy">© 2026 INSIDEX</p>
-      <button class="footer-link" data-action="open-modal" data-target="modalPolicy"><svg class="i"><use href="#i-shield"/></svg>นโยบายและข้อตกลง</button>
+      <button class="footer-link" data-action="open-modal" data-target="modalPolicy" data-i18n="foot.policy">นโยบายและข้อตกลง</button>
     </div>
   </div>
 </footer>
