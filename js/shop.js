@@ -843,7 +843,7 @@ async function openHistory() {
       return `
         <div class="hist-item">
           <div class="hist-top">
-            <p class="hist-name">${esc(p.product_name)}</p>
+            <p class="hist-name">${esc(shelfName({ name: p.product_name }))}</p>
             <span class="hist-date">${date} · ${time}</span>
           </div>
           ${keyRow(p.key)}
