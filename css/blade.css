@@ -96,7 +96,7 @@ main .eyebrow { display: none; }
 @keyframes bl-fade { from { opacity: 0; } }
 
 /* base.css flattens every animation under reduced motion, which Windows reports for many customers
-   because the optimisation itself switches its animations off (same call as the reviews row).
+   because the optimisation itself switches its animations off.
    This one is 41px, under half a second, and only answers a tap. !important outranks that rule. */
 @media (prefers-reduced-motion: reduce) {
   .bl-scene.is-in .bl-box { animation-duration: .42s !important; }
@@ -353,6 +353,24 @@ main .eyebrow { display: none; }
 .bl-player:hover .bl-play, .bl-play:focus-visible { background: var(--ac); }
 .bl-player.playing .bl-play { display: none; }
 
+/* ── Reviews ── a wall of quotes on hairlines: the words are loudest, the small boxes bring the colour */
+.bl-voices { --step: 54%; scroll-margin-top: 32px; }
+.bl-voices-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 40px; margin-bottom: 32px; }
+.bl-voices .section-title { margin: 0; }
+.bl-score { display: flex; align-items: baseline; gap: 14px; margin: 0; color: var(--text-2); }
+.bl-score b { font: 900 italic clamp(52px, 5vw, 76px)/1 var(--font-display); color: var(--text); }
+.bl-quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 48px; margin: 0; padding: 0; list-style: none; }
+.bl-quotes li { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; min-width: 0; padding: 24px 0 28px; border-top: 1px solid var(--rule); }
+.bl-quotes li:first-child { grid-column: span 2; }
+.bl-quotes blockquote { margin: 0; font: 700 italic 23px/1.5 var(--font-display); color: var(--text); }
+.bl-quotes li:first-child blockquote { font-size: clamp(28px, 3.1vw, 50px); font-weight: 800; line-height: 1.35; }
+.bl-quotes blockquote span { display: inline-block; }   /* a line may only break between phrases */
+.bl-voice-by { display: flex; align-items: center; gap: 14px; min-width: 0; margin: 0; }
+.bl-voice-by img { flex: none; width: auto; height: 60px; }
+.bl-voice-by > span { min-width: 0; }
+.bl-voice-by b { display: block; font-weight: 600; line-height: 1.4; color: var(--text); overflow-wrap: anywhere; }
+.bl-voice-by span span { display: block; font-size: 15px; line-height: 1.45; color: var(--text-2); }
+
 /* ── Clip, numbers, shortcuts ── */
 .bl-clip { padding-top: var(--section-y); }
 .bl-clip-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(28px, 4vw, 56px); align-items: center; }
@@ -403,6 +421,8 @@ main .eyebrow { display: none; }
   .bl-ask { padding-bottom: 24px; }
   .bl-clip-grid { grid-template-columns: 1fr; }
   .bl-clip .hero-visual { max-width: 720px; }
+  .bl-quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+  .bl-quotes li:last-child { display: none; }   /* keeps the last row full */
   .bl-reel-in { grid-template-columns: minmax(0, 1fr); }
   .bl-player { order: -1; }
   .bl-why-in { --h: 480px; grid-template-columns: minmax(0, 1fr) min(55.5%, 440px); }
@@ -472,6 +492,10 @@ main .eyebrow { display: none; }
   /* the Discord button would sit on the last hero tab: it comes in once the page is scrolled */
   .fab { transition: opacity .2s, visibility .2s; }
   body:has(.nav:not(.scrolled)) .fab { opacity: 0; visibility: hidden; }
+  .bl-quotes { grid-template-columns: minmax(0, 1fr); }
+  .bl-quotes li:first-child { grid-column: auto; }
+  .bl-quotes li { gap: 14px; padding: 18px 0 20px; }
+  .bl-quotes blockquote { font-size: 21px; }
   .bl-reel { padding: 56px 0 48px; }
   .bl-play { width: 100px; height: 58px; clip-path: polygon(28px 0, 100% 0, calc(100% - 28px) 100%, 0 100%); }
   .bl-reel .bl-row { grid-template-columns: 92px minmax(0, 1fr) auto; gap: 10px; }
