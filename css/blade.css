@@ -3,7 +3,7 @@
    Every slant is the 64° stroke of the INX logo (26° off vertical).
    Black ground; violet only on buttons, the chosen item and the seams; other colours come from the
    product boxes. Backdrops stand still: only the box, and the light on the blades, move.
-   The checkout (#modalShop) is styled at the end of this file; account, history and policy keep their own look.
+   The checkout (#modalShop) is styled at the end of this file; history and policy share its frame, and the account window keeps its own look.
 ══════════════════════════════════════════════════ */
 :root {
   --skew: -26deg; --tan: .4877;
@@ -656,20 +656,20 @@ main .eyebrow { display: none; }
   .bl-num b { font-size: 36px; }
 }
 
-/* ═ Checkout ═ skin only: the markup, ids and state classes belong to js/shop.js.
+/* ═ Checkout ═ (rules on :is(...) are shared with the history and policy windows) skin only: the markup, ids and state classes belong to js/shop.js.
    Violet = the chosen product, the current step and the pay button. Green = something really went through. */
-#modalShop { --r-sm: 0; --r: 0; --r-lg: 0; --r-xl: 0; background: rgba(5, 4, 9, .88); backdrop-filter: none; -webkit-backdrop-filter: none; }
+:is(#modalShop, #modalHistory, #modalPolicy) { --r-sm: 0; --r: 0; --r-lg: 0; --r-xl: 0; background: rgba(5, 4, 9, .88); backdrop-filter: none; -webkit-backdrop-filter: none; }
 #modalShop .checkout { max-width: 1120px; background: var(--bg); border: 1px solid var(--rule); border-radius: 0; box-shadow: none; }
-#modalShop :is(button, a, input, .pcard, .slip-drop):focus-visible { outline: 3px solid var(--ac-text); outline-offset: 3px; border-radius: 0; box-shadow: none; }
+:is(#modalShop, #modalHistory, #modalPolicy) :is(button, a, input, .pcard, .slip-drop):focus-visible { outline: 3px solid var(--ac-text); outline-offset: 3px; border-radius: 0; box-shadow: none; }
 
 /* Head and steps */
 #modalShop .co-head { padding: 16px 24px; border-color: var(--rule); }
 #modalShop .co-kicker { display: none; }
-#modalShop .modal-title { font: 800 italic 28px/1.2 var(--font-display); color: var(--text); }
-#modalShop .modal-title .text-gradient { color: inherit; background: none; -webkit-text-fill-color: currentColor; }
-#modalShop .modal-sub { font-size: 15px; color: var(--text-2); }
-#modalShop .icon-btn { border: 1px solid var(--rule); border-radius: 0; background: none; }
-#modalShop .icon-btn:hover { background: var(--ink3); }
+:is(#modalShop, #modalHistory, #modalPolicy) .modal-title { font: 800 italic 28px/1.2 var(--font-display); color: var(--text); }
+:is(#modalShop, #modalHistory, #modalPolicy) .modal-title .text-gradient { color: inherit; background: none; -webkit-text-fill-color: currentColor; }
+:is(#modalShop, #modalHistory, #modalPolicy) .modal-sub { font-size: 15px; color: var(--text-2); }
+:is(#modalShop, #modalHistory, #modalPolicy) .icon-btn { border: 1px solid var(--rule); border-radius: 0; background: none; }
+:is(#modalShop, #modalHistory, #modalPolicy) .icon-btn:hover { background: var(--ink3); }
 #modalShop .steps { gap: 24px; }
 #modalShop .step-line { display: none; }
 #modalShop .step, #modalShop .step.done { display: flex; align-items: baseline; gap: 7px; padding: 6px 0 5px; font: 500 15px/1.4 var(--font-body); color: var(--text-2); border-bottom: 3px solid transparent; }
@@ -677,16 +677,16 @@ main .eyebrow { display: none; }
 #modalShop .step .step-dot { display: inline; width: auto; height: auto; font: 800 italic 18px/1 var(--font-display); color: inherit; background: none; border: 0; box-shadow: none; }
 
 /* Buttons: they sit on the right edge, so only the left side is cut */
-#modalShop .btn { border-radius: 0; font: 600 15px/1 var(--font-display); box-shadow: none; }
-#modalShop .btn-outline, #modalShop .btn-ghost { color: var(--text); background: none; border: 1px solid #6b6388; }
-#modalShop .btn-outline:hover, #modalShop .btn-ghost:hover { background: var(--ink3); border-color: var(--text-2); }
-#modalShop .btn-primary, #modalShop .btn-primary:hover { --h: 56px; --cut: calc(var(--h) * var(--tan)); position: relative; isolation: isolate; height: var(--h); min-height: 0; padding: 0 24px 0 calc(16px + var(--cut)); font: 800 italic 20px/1 var(--font-display); color: #fff; background: none; border: 0; transform: none; }
-#modalShop .btn-primary::before { content: ''; position: absolute; inset: 0; z-index: -1; transform: none; background: var(--ac); clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%); transition: background .15s; }
-#modalShop .btn-primary::after { display: none; }
-#modalShop .btn-primary:hover:not([disabled])::before { background: #7443ec; }
-#modalShop .btn-primary:active:not([disabled])::before { background: #5b2fd0; }
-#modalShop .btn-primary[disabled] { opacity: 1; color: var(--text-2); }
-#modalShop .btn-primary[disabled]::before { background: var(--ink3); }
+:is(#modalShop, #modalHistory, #modalPolicy) .btn { border-radius: 0; font: 600 15px/1 var(--font-display); box-shadow: none; }
+:is(#modalShop, #modalHistory, #modalPolicy) .btn-outline, :is(#modalShop, #modalHistory, #modalPolicy) .btn-ghost { color: var(--text); background: none; border: 1px solid #6b6388; }
+:is(#modalShop, #modalHistory, #modalPolicy) .btn-outline:hover, :is(#modalShop, #modalHistory, #modalPolicy) .btn-ghost:hover { background: var(--ink3); border-color: var(--text-2); }
+:is(#modalShop, #modalHistory, #modalPolicy) .btn-primary, :is(#modalShop, #modalHistory, #modalPolicy) .btn-primary:hover { --h: 56px; --cut: calc(var(--h) * var(--tan)); position: relative; isolation: isolate; height: var(--h); min-height: 0; padding: 0 24px 0 calc(16px + var(--cut)); font: 800 italic 20px/1 var(--font-display); color: #fff; background: none; border: 0; transform: none; }
+:is(#modalShop, #modalHistory, #modalPolicy) .btn-primary::before { content: ''; position: absolute; inset: 0; z-index: -1; transform: none; background: var(--ac); clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%); transition: background .15s; }
+:is(#modalShop, #modalHistory, #modalPolicy) .btn-primary::after { display: none; }
+:is(#modalShop, #modalHistory, #modalPolicy) .btn-primary:hover:not([disabled])::before { background: #7443ec; }
+:is(#modalShop, #modalHistory, #modalPolicy) .btn-primary:active:not([disabled])::before { background: #5b2fd0; }
+:is(#modalShop, #modalHistory, #modalPolicy) .btn-primary[disabled] { opacity: 1; color: var(--text-2); }
+:is(#modalShop, #modalHistory, #modalPolicy) .btn-primary[disabled]::before { background: var(--ink3); }
 
 /* Step 1: tabs and cards */
 #modalShop .co-main { padding: 0 24px 28px; }
@@ -728,7 +728,7 @@ main .eyebrow { display: none; }
 #modalShop .pcard.is-hot .pcard-name { font: 900 italic 27px/1.2 var(--font-display); }
 #modalShop .pcard.is-hot .pcard-foot { margin-top: 4px; }
 #modalShop .pcard.is-hot .shelf-price { font-size: 30px; }
-#modalShop .shop-empty { font-size: 16px; color: var(--text-2); }
+:is(#modalShop, #modalHistory, #modalPolicy) .shop-empty { font-size: 16px; color: var(--text-2); }
 #modalShop .sk-card { border: 0; border-radius: 0; background: var(--ink2); }
 @media (hover: hover) {
   #modalShop .pcard:not(.is-out):hover .bl-light path { animation: bl-slash .6s cubic-bezier(.45, 0, .3, 1) both; }
@@ -821,10 +821,10 @@ main .eyebrow { display: none; }
 #modalShop .success-sub { grid-column: 1 / -1; font-size: 16px; }
 #modalShop .key-item { margin: 0; padding: 16px 0; background: none; border: 0; border-top: 1px solid var(--rule); border-radius: 0; }
 #modalShop .key-label { font: 800 italic 19px/1.3 var(--font-display); letter-spacing: 0; color: var(--text); }
-#modalShop .key-row { min-height: 44px; }
-#modalShop .key-value { font-size: 16px; color: var(--text); }
-#modalShop .key-app { min-width: 108px; font: 500 15px/1.4 var(--font-body); letter-spacing: 0; color: var(--text-2); }
-#modalShop .key-row .btn { flex: none; height: 40px; padding: 0 14px; }
+:is(#modalShop, #modalHistory, #modalPolicy) .key-row { min-height: 44px; }
+:is(#modalShop, #modalHistory, #modalPolicy) .key-value { font-size: 16px; color: var(--text); word-break: normal; overflow-wrap: anywhere; }
+:is(#modalShop, #modalHistory, #modalPolicy) .key-app { min-width: 108px; font: 500 15px/1.4 var(--font-body); letter-spacing: 0; color: var(--text-2); }
+:is(#modalShop, #modalHistory, #modalPolicy) .key-row .btn { flex: none; height: 40px; padding: 0 14px; }
 #modalShop .notice { margin: 8px 0 20px; padding: 20px 22px; background: var(--ink2); border: 0; border-radius: 0; }
 #modalShop .notice > .i { display: none; }
 #modalShop .notice-title { font: 800 italic 21px/1.35 var(--font-display); }
@@ -848,8 +848,8 @@ main .eyebrow { display: none; }
 @media (max-width: 560px) {
   #modalShop .checkout { height: 96dvh; max-height: 96dvh; border-width: 1px 0 0; }
   #modalShop .co-head { padding: 10px 16px 0; }
-  #modalShop .modal-title { font-size: 24px; }
-  #modalShop .modal-sub { display: none; }
+  :is(#modalShop, #modalHistory, #modalPolicy) .modal-title { font-size: 24px; }
+  :is(#modalShop, #modalHistory, #modalPolicy) .modal-sub { display: none; }
   #modalShop .step-label { display: inline; }
   #modalShop .steps { gap: 20px; }
   #modalShop .co-main { padding: 0 16px 16px; }
@@ -882,9 +882,9 @@ main .eyebrow { display: none; }
   #modalShop #shopStep3 { padding-top: 24px; }
   #modalShop .success-title { font-size: 31px; }
   #modalShop .success-icon .i { width: 34px; height: 34px; }
-  #modalShop .key-row { flex-wrap: wrap; gap: 2px 12px; }
-  #modalShop .key-app { flex: 1 0 100%; }
-  #modalShop .key-value { flex: 1; font-size: 15px; }
+  :is(#modalShop, #modalHistory, #modalPolicy) .key-row { flex-wrap: wrap; gap: 2px 12px; }
+  :is(#modalShop, #modalHistory, #modalPolicy) .key-app { flex: 1 0 100%; }
+  :is(#modalShop, #modalHistory, #modalPolicy) .key-value { flex: 1; font-size: 15px; }
 }
 @media (max-width: 340px) { #modalShop .pcard-foot { flex-wrap: wrap; } #modalShop .steps { gap: 12px; } #modalShop .step { font-size: 14px; } }
 
@@ -909,3 +909,46 @@ main .eyebrow { display: none; }
 @media (max-width: 560px) { :root[lang="vi"] #modalShop .shop-bar .btn-primary { padding: 0 10px 0 calc(8px + var(--cut)); font-size: 14.5px; } }
 @media (max-width: 370px) { #modalShop .shop-bar .btn-primary { padding-right: 12px; font-size: 15px; } #modalShop .shop-bar .btn-primary .i { display: none; } }
 @media (max-width: 340px) { :root[lang="vi"] #modalShop .shop-bar .btn-primary { padding: 0 6px 0 calc(2px + var(--cut)); font-size: 12px; } }
+
+/* ═ Purchase history and policy ═ the frame, buttons and key rows come from the shared rules above */
+:is(#modalHistory, #modalPolicy) .modal-dialog { max-width: 680px; background: var(--bg); border: 1px solid var(--rule); border-radius: 0; box-shadow: none; }
+:is(#modalHistory, #modalPolicy) .modal-head { padding: 16px 24px; border-color: var(--rule); }
+:is(#modalHistory, #modalPolicy) .modal-body { padding: 0 24px 24px; }
+
+#modalHistory .hist-item { margin: 0; padding: 16px 0; background: none; border: 0; border-radius: 0; }
+#modalHistory .hist-item + .hist-item { border-top: 1px solid var(--rule); }
+#modalHistory .hist-top { align-items: baseline; gap: 16px; }
+#modalHistory .hist-name { font: 800 italic 19px/1.3 var(--font-display); text-transform: uppercase; }
+#modalHistory .hist-date { font: 400 14.5px/1.3 var(--font-body); color: var(--text-2); }
+#modalHistory .shop-empty { padding: 28px 0 0; text-align: left; }
+#modalHistory .shop-empty + .shop-empty { padding-top: 0; }
+#modalHistory .shop-empty .btn { height: 44px; padding: 0 18px; }
+#modalHistory .hist-sk { margin: 0; padding: 20px 0; border: 0; border-radius: 0; }
+
+#modalPolicy .modal-dialog { max-width: 960px; }
+#modalPolicy .policy-highlight { margin: 0; padding: 22px 0; font: 600 18px/1.6 var(--font-body); color: var(--text); background: none; border: 0; }
+#modalPolicy .policy-section { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 0 32px; margin: 0; padding: 22px 0; border-top: 1px solid var(--rule); }
+#modalPolicy .policy-section h3 { display: block; margin: 0; font: 800 italic 20px/1.4 var(--font-display); letter-spacing: 0; text-transform: none; color: var(--text); }
+#modalPolicy .policy-section h3::after { display: none; }
+#modalPolicy .policy-section ul { gap: 8px; padding-left: 18px; }
+#modalPolicy .policy-section :is(p, li) { font-size: 16px; line-height: 1.65; }
+#modalPolicy .policy-section li::marker { color: var(--text-2); }
+#modalPolicy .modal-foot { flex-wrap: nowrap; padding: 14px 24px; background: var(--ink2); border-color: var(--rule); }
+#modalPolicy .policy-foot span { font: 400 14.5px/1.4 var(--font-body); letter-spacing: 0; color: var(--text-2); }
+#modalPolicy .btn-primary { --h: 48px; flex: none; font-size: 18px; }
+@media (max-width: 760px) { #modalPolicy .policy-section { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+@media (max-width: 560px) {
+  /* as tall as the checkout, which stays open behind the policy */
+  :is(#modalHistory, #modalPolicy) .modal-dialog { max-width: 100%; max-height: 96dvh; border-width: 1px 0 0; }
+  #modalPolicy .modal-dialog { height: 96dvh; }
+  :is(#modalHistory, #modalPolicy) .modal-head { padding: 10px 16px; }
+  :is(#modalHistory, #modalPolicy) .modal-body { padding: 0 16px 20px; }
+  #modalPolicy .modal-sub { display: block; font-size: 14px; }
+  #modalPolicy .policy-highlight { padding: 16px 0; font-size: 17px; }
+  #modalPolicy .policy-section { padding: 18px 0; }
+  #modalPolicy .modal-foot { padding: 10px 16px; }
+  #modalPolicy .modal-foot > span { display: none; }
+  #modalPolicy .modal-foot .btn { width: 100%; }
+}
+@media (max-width: 400px) { #modalHistory .hist-top { flex-wrap: wrap; gap: 0 12px; } #modalPolicy .modal-title { font-size: 21px; } }
+@media (max-width: 340px) { #modalPolicy .modal-title { font-size: 18px; } }
