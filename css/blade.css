@@ -273,13 +273,11 @@ main .eyebrow { display: none; }
 .bl-cat { display: flex; flex-direction: column; min-width: 0; color: var(--text); }
 .bl-cat:focus-visible { outline: 3px solid var(--ac-text); outline-offset: 6px; }
 .bl-cat-img { --l: var(--cut); --r: var(--cut); position: relative; display: grid; place-items: center; height: var(--h); margin: 0 calc(-6px - var(--cut) / 2); overflow: hidden; background: var(--b2); clip-path: polygon(var(--l) 0, 100% 0, calc(100% - var(--r)) 100%, 0 100%); }
+.bl-cat-img picture { display: contents; }
 .bl-cat-img img { width: 100%; height: 100%; object-fit: cover; }
-.bl-cat-img img.is-box { position: relative; left: var(--x, 0px); width: auto; height: calc(var(--h) * .8); object-fit: contain; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
-.bl-cat[data-blade="plus"] .bl-cat-img { background: #0f4255; }
-.bl-cat[data-blade="athenax"] .bl-cat-img { background: #2b1560; }   /* darker than the buttons, so they stay the only bright violet */
-/* the end boxes sit in the middle of what the cut leaves of their panel */
-.bl-cat:first-child .bl-cat-img { --l: 0px; --x: calc(var(--cut) * -.31); margin-left: 0; }
-.bl-cat:last-child .bl-cat-img { --r: 0px; --x: calc(var(--cut) * .31); margin-right: 0; }
+.bl-cat:is(:first-child, :last-child) .bl-cat-img img { object-position: 50% 0; }   /* box fronts keep their title */
+.bl-cat:first-child .bl-cat-img { --l: 0px; margin-left: 0; }
+.bl-cat:last-child .bl-cat-img { --r: 0px; margin-right: 0; }
 .bl-cat-img::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 34%; background: #fff; opacity: 0; transform: translateX(-160%) skewX(var(--skew)); }
 .bl-cat-text { display: block; }
 .bl-cat .shelf-label { margin: 16px 0 0; font-size: 24px; }
@@ -290,7 +288,6 @@ main .eyebrow { display: none; }
 @keyframes bl-sweep { from { opacity: .3; transform: translateX(-160%) skewX(var(--skew)); } to { opacity: .3; transform: translateX(420%) skewX(var(--skew)); } }
 @media (hover: hover) {
   .bl-cat:hover .bl-cat-img::after { animation: bl-sweep .7s cubic-bezier(.45, 0, .3, 1); }
-  .bl-cat:hover img.is-box { transform: translateY(-6px); }
 }
 @media (prefers-reduced-motion: reduce) { .bl-cat:hover .bl-cat-img::after { animation-duration: .7s !important; } }
 @media (max-width: 1340px) { .bl-cat .shelf-foot { flex-direction: column; align-items: stretch; } .bl-cat .shelf-foot .btn-primary.btn-sm:not(.modal *) { margin: 0; } }
@@ -304,8 +301,7 @@ main .eyebrow { display: none; }
 @media (max-width: 760px) {
   .bl-cats { --h: min(124px, 31vw); grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .bl-cat { display: grid; grid-template-columns: 42% minmax(0, 1fr); gap: 12px; }
-  .bl-cat:nth-child(n) .bl-cat-img { --l: 0px; --r: var(--cut); --x: 0px; margin: 0; }
-  .bl-cat-img img.is-box { justify-self: start; margin-left: 8px; }
+  .bl-cat:nth-child(n) .bl-cat-img { --l: 0px; --r: var(--cut); margin: 0; }
   .bl-cat .shelf-label { margin: 0; font-size: 21px; }
   .bl-cat .shelf-desc { margin-bottom: 0; }
   .bl-cat .shelf-foot { grid-column: 1 / -1; }
