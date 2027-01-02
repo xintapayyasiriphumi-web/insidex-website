@@ -668,5 +668,5 @@ window.IX_LANG = {
   "มือถือ": "Phone",
   "รูปก่อนหน้า": "Previous picture",
   "รูปถัดไป": "Next picture",
-  "รูปตัวอย่าง ไฟล์จริงคมชัด 4K": "Preview only. The real file is sharp 4K",
+  "นี่เป็นแค่รูปตัวอย่าง ลดความชัดไว้กันคนขโมยรูป ไฟล์จริงหลังซื้อคมชัด 4K": "Preview only, kept less sharp to prevent image theft. The file you buy is sharp 4K",
 };

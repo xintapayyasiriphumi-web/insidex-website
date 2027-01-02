@@ -668,5 +668,5 @@ window.IX_LANG = {
   "มือถือ": "Điện thoại",
   "รูปก่อนหน้า": "Ảnh trước",
   "รูปถัดไป": "Ảnh tiếp theo",
-  "รูปตัวอย่าง ไฟล์จริงคมชัด 4K": "Ảnh xem trước. File thật nét 4K",
+  "นี่เป็นแค่รูปตัวอย่าง ลดความชัดไว้กันคนขโมยรูป ไฟล์จริงหลังซื้อคมชัด 4K": "Ảnh xem trước, giảm độ nét để chống lấy cắp. File thật sau khi mua nét 4K",
 };
