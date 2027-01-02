@@ -141,7 +141,7 @@ const acts = { retry: () => buy(M.dataset.ids.split(',').map(Number)), pay, back
 const save = async (a, e) => { const ios = /iP(ad|hone|od)/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1; if (!ios || !navigator.canShare) return toast('บันทึก QR แล้ว'); const s = atob(a.href.split(',')[1]), f = new File([Uint8Array.from(s, c => c.charCodeAt(0))], a.download, { type: 'image/png' }); if (!navigator.canShare({ files: [f] })) return; e.preventDefault(); try { await navigator.share({ files: [f] }); } catch {} };
 document.addEventListener('click', async e => {
   const a = e.target.closest('a[href^="?buy="]'), b = e.target.closest('[data-co]'), l = e.target.closest('[data-login]'), c = e.target.closest('[data-copy]');
-  if (a && !e.ctrlKey && !e.metaKey) { e.preventDefault(); if ($('search').classList.contains('show')) IX.close(); buy(+new URLSearchParams(a.search).get('buy')); }
+  if (a && !e.ctrlKey && !e.metaKey) { e.preventDefault(); if ($('search').classList.contains('show') || $('wall').classList.contains('show')) IX.close(); buy(+new URLSearchParams(a.search).get('buy')); }
   else if (l) user && !l.closest('.co') ? account() : login();
   else if (c) { let ok = true; try { await navigator.clipboard.writeText(c.dataset.copy); } catch { ok = false; getSelection().selectAllChildren(c.parentElement.querySelector('code')); } c.innerHTML = ok ? ic('check-lg') + 'คัดลอกแล้ว' : 'กด Ctrl+C'; }
   else if (b) b.dataset.co === 'save' ? save(b, e) : acts[b.dataset.co](b);
