@@ -53,6 +53,8 @@ const SHOP = {
     net: ['#1fa04c', '#0d5727'],
     chrome: ['#9a9fa8', '#555962'],
     copper: ['#c8622c', '#6f3112'],
+    pink: ['#ff2fa8', '#7a0a4c'],
+    cyan: ['#19c9c0', '#06525a'],
   },
   // คำถาม, คำตอบ, รูปกล่องที่โชว์คู่กัน, สีไฟ
   faq: [
@@ -84,6 +86,14 @@ const SHOP = {
     { id: 1, t: 'GOATX V2.0', d: 'GOATX รุ่น V2.0', c: 'รุ่นก่อน', p: 429, img: 'goatx-v2-0', tone: 'goat' },
     { id: 4, t: 'SHX V.2', d: 'ตัวเริ่มต้นของสาย SHX', c: 'รุ่นก่อน', p: 309, img: 'shx-v-2', tone: 'shx' },
   ],
+
+  // สินค้าที่โชว์เฉพาะตอนเปิดขายในระบบร้านแล้ว จับคู่ด้วยชื่อ เลขสินค้ากับราคามาจากระบบร้าน
+  // self = ลูกค้าโหลดโปรแกรมแล้วใส่คีย์เอง ไม่ต้อง Remote
+  later: {
+    'PRISMX V1': { d: 'กรอบตกแต่งจอ Roblox 10 แบบ', c: 'PRISMX', img: 'prismx-v1', tone: 'pink', self: 1 },
+    'PRISMX V2': { d: 'กรอบตกแต่งจอ Roblox 35 แบบ รวม V1 แล้ว', c: 'PRISMX', img: 'prismx-v2', tone: 'cyan', self: 1 },
+  },
+  prismxDl: 'https://github.com/xintapayyasiriphumi-web/insidex-website/releases/download/prismx-v1.0/PRISMX-1.0.zip',   // ลิงก์โหลด PRISMX ว่าง = ให้ลูกค้าขอไฟล์ใน Discord
 
   // รีวิวจริงจาก insidex.online
   reviews: [
