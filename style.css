@@ -441,3 +441,9 @@ html.tr body{visibility:hidden}.lang{font:600 15px/1 var(--art)}.menu.langs{left
 /* หน้า PRISMX */
 .need{margin-top:14px;font-size:15.5px!important;color:#ffffffc7}.frs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.frs figure{margin:0;border:1px solid var(--bd);border-radius:16px;overflow:hidden;background:var(--card)}.frs img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.frs figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px}.frs b{font:600 17px/1.4 var(--art)}.frs span{font-size:15px;color:var(--mut)}.frs+.sum{margin:14px 0 0}
 @media(max-width:767px){.frs{grid-template-columns:1fr 1fr;gap:10px}.frs figcaption{padding:9px 11px}.frs b{font-size:15.5px}}@media(max-width:350px){.frs{grid-template-columns:1fr}}
+
+/* วอลเปเปอร์: รูปตัวอย่างเต็มการ์ด คอมซ้าย มือถือขวา */
+.wall .pic{height:auto;aspect-ratio:1276/540;background:#0d0b14}.wall .pic::before,.wall .pic::after{display:none}.wall .pic img{inset:0;width:100%;height:100%;object-fit:cover;filter:none}.wall:hover .pic img{transform:scale(1.03)}
+.cat[hidden]{display:none}@media(min-width:992px){.cats:has(.cat:nth-child(5):not([hidden])){grid-template-columns:repeat(5,1fr)}}@media(max-width:991px){.cats .cat:nth-child(5){grid-column:span 2}}
+#products h2{white-space:nowrap}@media(min-width:768px) and (max-width:991px){.grid .wall.wide{grid-column:auto}.wall .pic{aspect-ratio:auto;height:206px}.wall .pic img{object-position:30% 50%}.grid:not(:has(.p:not(.wall))){grid-template-columns:1fr 1fr}.grid:not(:has(.p:not(.wall))) .pic{height:auto;aspect-ratio:1276/540}}
+.co-th img[src*='/wall/'],.pic img[src*='/wall/']{object-fit:cover}.co-key a.key{flex:1}

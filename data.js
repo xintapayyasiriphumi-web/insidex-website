@@ -40,6 +40,7 @@ const SHOP = {
     { k: 'reshade', t: 'ReShade', p: '฿39', h: DC, photo: 'img/reshade.webp' },
     { k: 'road', t: 'Mode ถนน', p: '฿69–99', h: DC, photo: 'img/mode-road.webp', pin: 'ม็อดถนน' },
     { k: 'windows', t: 'Windows', p: '฿129–399', h: '#/playbook', boxes: ['img/box/insidexplaybook.webp'] },
+    { k: 'wallpaper', t: 'Wallpaper', p: '฿50', f: 'Wallpaper', photo: 'img/wall/cat.webp', live: 1 },   // live = โชว์เมื่อมีสินค้าหมวดนี้เปิดขายแล้ว
   ],
 
   // สีใบมีดหลังกล่องสินค้า [สว่าง, เข้ม] ชุดเดียวกับ insidex.online
@@ -90,9 +91,20 @@ const SHOP = {
 
   // สินค้าที่โชว์เฉพาะตอนเปิดขายในระบบร้านแล้ว จับคู่ด้วยชื่อ เลขสินค้ากับราคามาจากระบบร้าน
   // self = ลูกค้าโหลดโปรแกรมแล้วใส่คีย์เอง ไม่ต้อง Remote
+  // file = ขายเป็นไฟล์ คีย์ที่ได้คือลิงก์โหลด รูปตัวอย่างใน img/wall/ ต้องติดลายน้ำเสมอ
   later: {
     'PRISMX V1': { d: 'กรอบตกแต่งจอ Roblox 10 แบบ', c: 'PRISMX', img: 'prismx-v1', tone: 'pink', self: 1 },
     'PRISMX V2': { d: 'กรอบตกแต่งจอ Roblox 35 แบบ รวม V1 แล้ว', c: 'PRISMX', img: 'prismx-v2', tone: 'cyan', self: 1 },
+    'Wallpaper No Calm': { t: 'NO CALM', d: 'คลื่นยักษ์กับพระอาทิตย์นีออน · 4K คอมและมือถือ', c: 'Wallpaper', img: '../wall/no-calm', tone: 'pink', file: 1, wide: 1 },
+    'Wallpaper Fallen': { t: 'FALLEN', d: 'เทวดาตกสวรรค์ ตาแดงเรืองแสง · 4K คอมและมือถือ', c: 'Wallpaper', img: '../wall/fallen', tone: 'goat', file: 1, wide: 1 },
+    'Wallpaper Abyss': { t: 'ABYSS', d: 'กะโหลกสายฟ้าสีน้ำเงิน · 4K คอมและมือถือ', c: 'Wallpaper', img: '../wall/abyss', tone: 'plus', file: 1, wide: 1 },
+    'Wallpaper Crescent': { t: 'CRESCENT', d: 'ซามูไรหน้าพระอาทิตย์แดง · 4K คอมและมือถือ', c: 'Wallpaper', img: '../wall/crescent', tone: 'goat', file: 1, wide: 1 },
+    'Wallpaper Bone King': { t: 'BONE KING', d: 'โครงกระดูกกับดอกลิลลี่ · 4K คอมและมือถือ', c: 'Wallpaper', img: '../wall/bone-king', tone: 'chrome', file: 1, wide: 1 },
+    'Wallpaper Ryu': { t: 'RYU', d: 'มังกรดำบนพื้นแดง · 4K คอมและมือถือ', c: 'Wallpaper', img: '../wall/ryu', tone: 'goat', file: 1, wide: 1 },
+    "Wallpaper Don't Look": { t: "DON'T LOOK", d: 'เมดูซ่าแนวนีออน · 4K คอมและมือถือ', c: 'Wallpaper', img: '../wall/dont-look', tone: 'athenax', file: 1, wide: 1 },
+    'Wallpaper Starless': { t: 'STARLESS', d: 'ดาวโครเมียมกลางอวกาศ · 4K คอมและมือถือ', c: 'Wallpaper', img: '../wall/starless', tone: 'chrome', file: 1, wide: 1 },
+    'Wallpaper No Sleep': { t: 'NO SLEEP', d: 'Jibi สายสตรีทสำหรับคนเล่นเกมดึก · 4K คอมและมือถือ', c: 'Wallpaper', img: '../wall/no-sleep', tone: 'goat', file: 1, wide: 1 },
+    'Wallpaper Bloom': { t: 'BLOOM', d: 'กุหลาบสีชมพูโทนหวาน · 4K คอมและมือถือ', c: 'Wallpaper', img: '../wall/bloom', tone: 'pink', file: 1, wide: 1 },
   },
   prismxDl: 'https://github.com/xintapayyasiriphumi-web/insidex-website/releases/download/prismx-v1.0/PRISMX-1.0.zip',   // ลิงก์โหลด PRISMX ว่าง = ให้ลูกค้าขอไฟล์ใน Discord
 
@@ -116,4 +128,4 @@ const SHOP = {
   ],
 };
 // ชื่อหมวดที่ใช้นับในหลังบ้าน ใส่ก่อนแปลภาษา ทุกภาษาจึงนับเป็นหมวดเดียวกัน
-{ const k = { Pack: 'pack', Setting: 'setting', 'โปรแกรม': 'program', PRISMX: 'prismx', 'รุ่นก่อน': 'old' }; [...SHOP.products, ...Object.values(SHOP.later)].forEach(p => p.ck = k[p.c]); }
+{ const k = { Pack: 'pack', Setting: 'setting', 'โปรแกรม': 'program', PRISMX: 'prismx', Wallpaper: 'wallpaper', 'รุ่นก่อน': 'old' }; [...SHOP.products, ...Object.values(SHOP.later)].forEach(p => p.ck = k[p.c]); }

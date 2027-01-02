@@ -46,12 +46,12 @@ $('sheet').innerHTML = SHOP.menu.flatMap(m => m.sub || [m]).map(m => `<a class="
 const twice = h => h + `<div class="dup" aria-hidden="true" inert>${h}</div>`;
 $('ticker').innerHTML = twice(`<span>${esc(SHOP.desc)}</span>`.repeat(4));
 $('stats').innerHTML = SHOP.stats.map(s => `<div class="stat">${ic(s.i)}<div><span>${esc(s.t)}</span><b>${esc(s.v)}</b><small>${esc(s.u)}</small></div></div>`).join('');
-$('cats').innerHTML = SHOP.categories.map(c => `<a class="cat" data-cat="${esc(c.k)}" ${c.f ? `href="#products" data-f="${esc(c.f)}"` : ext(c.h)}>${c.photo ? `<img class="ph" src="${esc(c.photo)}" alt="" loading="lazy">${c.pin ? `<span class="pin" aria-hidden="true">${esc(c.pin)}</span>` : ''}` : `<span class="bxs">${c.boxes.map(b => `<img src="${esc(b)}" alt="" loading="lazy">`).join('')}</span>`}<div><b>${esc(c.t)}</b><span>${esc(c.p)}</span>${ic('arrow-right')}</div></a>`).join('');
+$('cats').innerHTML = SHOP.categories.map(c => `<a class="cat" data-cat="${esc(c.k)}"${c.live ? ' hidden' : ''} ${c.f ? `href="#products" data-f="${esc(c.f)}"` : ext(c.h)}>${c.photo ? `<img class="ph" src="${esc(c.photo)}" alt="" loading="lazy">${c.pin ? `<span class="pin" aria-hidden="true">${esc(c.pin)}</span>` : ''}` : `<span class="bxs">${c.boxes.map(b => `<img src="${esc(b)}" alt="" loading="lazy">`).join('')}</span>`}<div><b>${esc(c.t)}</b><span>${esc(c.p)}</span>${ic('arrow-right')}</div></a>`).join('');
 $('orders').innerHTML = twice(SHOP.reviews.map(r => `<div class="o" style="${tone(r)}">${art(r)}<div><b>${esc(r.q)}</b><span>${esc(r.on)}</span><small>${ic('chat-quote')}${esc(r.by)}</small></div></div>`).join(''));
 let cat = '';
 const grid = f => {
   cat = f;
-  $('grid').innerHTML = SHOP.products.filter(p => !f || p.c === f).map(p => `<a style="${tone(p)}" class="p${p.wide ? ' wide' : ''}${p.out ? ' out' : ''}" ${link(p)}>${p.tag ? `<span class="hot">${esc(p.tag)}</span>` : ''}${art(p)}<div class="p-b"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><b>${cost(p)}${p.per ? `<small>${esc(p.per)}</small>` : ''}${p.was ? `<s>${baht(p.was)}</s>` : ''}</b><div class="p-m"><span class="ct">${esc(p.c)}</span><u></u>${p.out ? 'สินค้าหมด' : p.free ? 'โหลดไปใช้ได้เลย' : p.h ? 'กดใช้งานได้ทันที' : p.self ? 'โหลดแล้วใส่คีย์เองได้เลย' : 'ลงให้ผ่าน Remote'}</div><span class="p-c">${p.out ? 'ถามสต็อก' : p.free ? 'โหลดฟรี' + ic('download') : 'สั่งซื้อ' + ic('arrow-right')}</span></div></a>`).join('');
+  $('grid').innerHTML = SHOP.products.filter(p => !f || p.c === f).map(p => `<a style="${tone(p)}" class="p${p.wide ? ' wide' : ''}${p.file ? ' wall' : ''}${p.out ? ' out' : ''}" ${link(p)}>${p.tag ? `<span class="hot">${esc(p.tag)}</span>` : ''}${art(p)}<div class="p-b"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><b>${cost(p)}${p.per ? `<small>${esc(p.per)}</small>` : ''}${p.was ? `<s>${baht(p.was)}</s>` : ''}</b><div class="p-m"><span class="ct">${esc(p.c)}</span><u></u>${p.out ? 'สินค้าหมด' : p.free ? 'โหลดไปใช้ได้เลย' : p.h ? 'กดใช้งานได้ทันที' : p.file ? 'จ่ายแล้วโหลดได้ทันที' : p.self ? 'โหลดแล้วใส่คีย์เองได้เลย' : 'ลงให้ผ่าน Remote'}</div><span class="p-c">${p.out ? 'ถามสต็อก' : p.free ? 'โหลดฟรี' + ic('download') : 'สั่งซื้อ' + ic('arrow-right')}</span></div></a>`).join('');
   all('button', $('chips')).forEach(b => { b.classList.toggle('on', b.dataset.f === f); b.setAttribute('aria-pressed', b.dataset.f === f); if (b.dataset.f === f) $('chips').scrollLeft = b.offsetLeft - $('chips').offsetLeft - 60; });   // จอแคบ: เลื่อนแท็บที่เลือกเข้ามาให้เห็น
 };
 const chips = () => $('chips').innerHTML = ['', ...new Set(SHOP.products.map(p => p.c))].map(c => `<button data-f="${esc(c)}">${esc(c || 'ทั้งหมด')}</button>`).join('');
@@ -96,7 +96,9 @@ fetch(SHOP.api, { signal: AbortSignal.timeout?.(8000) }).then(r => r.ok ? r.json
     // สินค้าที่เพิ่มในระบบร้านแต่ยังไม่อยู่ใน data.js ให้ขึ้นเองด้วยโลโก้ร้านแทนรูปกล่อง
     if (!p) { if (!x.is_active) continue; SHOP.products.push(p = { id: x.id, t: String(x.name), d: String(x.description || ''), c: /pack/.test(x.category) ? 'Pack' : 'Setting', ck: /pack/.test(x.category) ? 'pack' : 'setting', img: '../logo-big', tone: 'athenax', ...SHOP.later[x.name] }); }
     p.p = +x.price; p.was = x.original_price > x.price ? +x.original_price : 0;
-    p.out = !(+x.stock_count > 0) || (!x.is_active && !(x.release_at && Date.now() >= new Date(x.release_at))); }
+    p.out = !(+x.stock_count > 0) || (!x.is_active && !(x.release_at && Date.now() >= new Date(x.release_at)));
+    if (p.file) p.per = p.out ? '' : `เหลือ ${+x.stock_count} ชิ้น`; }
+  SHOP.categories.forEach((c, i) => { if (c.live) $('cats').children[i].hidden = !SHOP.products.some(p => p.c === c.f); });
   IX.live = true; chips(); grid(cat); show(at); if (view === 'prismx') paid($('page')); if (view === 'settings') { // อัปเดตราคาโดยคงตัวเลือกและตำแหน่งที่ลูกค้าเปิดอยู่
     const pg = $('page'), y = scrollY, keep = ['goal', 'k', 'v'].map(k => [k, all(`[data-${k}]`, pg).findIndex(b => b.getAttribute('aria-pressed') === 'true')]); route(true);
     for (const [k, i] of keep) all(`[data-${k}]`, pg)[i]?.click(); scrollTo({ top: y, behavior: 'instant' }); }
@@ -171,7 +173,7 @@ const info = l => `<div class="info2">${l.map(([i, t, d]) => `<div class="ic2">$
 const list = l => `<ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
 const price = p => p ? `${baht(p.p)}${p.was ? ` <s>${baht(p.was)}</s>` : ''}` : 'สอบถามราคา';
 // PRISMX: ชุดกรอบที่ขายมาจากระบบร้าน ยังไม่ตอบหรือปิดขาย = ไม่โชว์ แต่ปุ่มโหลดฟรีใช้ได้เสมอ
-const paid = r => { const l = Object.keys(SHOP.later).map(n => SHOP.products.find(p => p.t === n)).filter(Boolean), s = r.querySelector('.sets'); s.closest('.sec').hidden = !l.length;
+const paid = r => { const l = Object.keys(SHOP.later).filter(n => SHOP.later[n].self).map(n => SHOP.products.find(p => p.t === n)).filter(Boolean), s = r.querySelector('.sets'); s.closest('.sec').hidden = !l.length;
   s.innerHTML = l.map(x => `<a ${link(x)} style="${tone(x)}">${art(x)}<span><b>${esc(x.t)}</b><small>${esc(x.d)}</small><small>${x.out ? 'หมดชั่วคราว ถามใน Discord ได้' : 'จ่ายครั้งเดียว ได้คีย์ทันที'}</small></span><strong>${price(x)}</strong>${ic('arrow-right')}</a>`).join(''); };
 const phone = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform);   // iPad บอกตัวเองว่าเป็น Mac
 const VIEWS = {
