@@ -528,6 +528,8 @@ window.IX_LANG = {
   "ออกจากระบบ": "Đăng xuất",
   "ประวัติการซื้อ": "Lịch sử mua hàng",
   "การล็อกอินหมดอายุ": "Phiên đăng nhập đã hết hạn",
+  "การล็อกอินหมดอายุ กรุณา Login ใหม่แล้วส่งสลิปเดิม ไม่ต้องโอนซ้ำ": "Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại và gửi lại biên lai cũ, không chuyển tiền lần nữa",
+  "อ่านเวลาโอนในสลิปไม่ได้ กรุณาติดต่อ Discord พร้อมสลิป": "Không đọc được thời gian chuyển tiền trên biên lai. Hãy liên hệ Discord kèm biên lai",
   "ยังไม่มีประวัติการซื้อ": "Chưa có lịch sử mua hàng",
   "โหลดประวัติไม่สำเร็จ": "Không tải được lịch sử",
   "ออกจากระบบแล้ว": "Đã đăng xuất",

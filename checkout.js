@@ -50,7 +50,8 @@ const pay = async () => {
   if (!cart.length || busy) return;
   if (!user) return login();
   const me = ++run, before = sum(), ids = cart; wait('กำลังสร้าง QR');
-  try { const [r] = await Promise.all([api('/products'), lib()]); if (!r.ok) throw 0; const l = await r.json(); if (me !== run) return; live = l; }
+  // เช็กล็อกอินก่อนโชว์ QR ระบบร้านรับสลิปเฉพาะคนที่ล็อกอินอยู่ ลูกค้าจะได้ไม่โอนก่อนแล้วค่อยรู้ว่าล็อกอินหมดอายุ
+  try { const [r, , h] = await Promise.all([api('/products'), lib(), api('/shop/history').catch(() => null)]); if (me !== run) return; if (h?.status === 401) { setUser(null); order(); return toast('การล็อกอินหมดอายุ', true); } if (!r.ok) throw 0; const l = await r.json(); if (me !== run) return; live = l; }
   catch { if (me !== run) return; order(); return toast('สร้าง QR ไม่สำเร็จ ลองใหม่อีกครั้ง', true); }
   cart = ids.filter(id => sells(row(id)));
   if (cart.length < ids.length) { order(); return toast('มีสินค้าที่เพิ่งหมด เช็กรายการอีกครั้ง', true); }
@@ -94,7 +95,7 @@ const send = async b => {
   try {
     const r = await api('/shop/buy-slip', { method: 'POST', body: JSON.stringify({ product_ids: cart, discord_id: user.discord_id, slip_image: await small(slip), promo_code: promo?.code }) }), d = await r.json();
     if (d.success) { keys(d); return show(); }
-    M.querySelector('.co-err').textContent = d.message || d.error || 'ตรวจสลิปไม่ผ่าน ติดต่อทีมงานใน Discord พร้อมสลิป'; toast(d.message || d.error || 'ตรวจสลิปไม่ผ่าน', true);
+    if (d.login) M.querySelector('.co-err').innerHTML = `${esc(d.error)} <button data-login>Login อีกครั้ง</button>`; else M.querySelector('.co-err').textContent = d.message || d.error || 'ตรวจสลิปไม่ผ่าน ติดต่อทีมงานใน Discord พร้อมสลิป'; toast(d.message || d.error || 'ตรวจสลิปไม่ผ่าน', true);
   } catch { // ไม่รู้ว่าระบบรับสลิปไปแล้วหรือยัง ห้ามชวนให้โอนซ้ำ
     M.querySelector('.co-err').innerHTML = 'การเชื่อมต่อหลุดระหว่างตรวจสลิป อย่าโอนซ้ำ <button data-co="history">เช็กประวัติการซื้อ</button> ก่อน ถ้าไม่มีคีย์ให้กดยืนยันอีกครั้งด้วยสลิปเดิม';
   } finally { busy = false; M.inert = false; b.innerHTML = label; M.querySelector('.co-err:not(:empty)')?.scrollIntoView({ block: 'center' }); }
@@ -115,8 +116,9 @@ const clean = r => { const s = (v, n) => typeof v === 'string' && v.length <= n 
 const face = () => all('[data-login]').forEach(b => { if (b.closest('.co')) return; b.innerHTML = user ? `${user.avatar ? `<img class="ava" src="${esc(user.avatar)}" alt="">` : ic('person')}<span>${esc(user.username)}</span>` : ic('discord') + 'Login'; b.setAttribute('aria-label', user ? 'บัญชีของ ' + user.username : 'Login ด้วย Discord'); });
 const setUser = (u, save = true) => { user = u; if (save && !IX.demo) LS('ix_user', u ? JSON.stringify(u) : null); face(); };
 const resume = () => { let o; try { o = JSON.parse(SS('ix_new_order')); } catch {} const ids = o && Date.now() - o.at < 6e5 && Array.isArray(o.ids) ? o.ids.map(Number).filter(Number.isInteger) : []; ids.length ? buy(ids) : SS('ix_new_order', null); };
-// nonce กันลิงก์ ?code= จากข้างนอก: รับเฉพาะการล็อกอินที่เริ่มจากแท็บนี้
-const login = () => { if (cart.length && (step === 1 || step === 2)) SS('ix_new_order', JSON.stringify({ at: Date.now(), ids: cart })); SS('ix_pending_order', null); if (IX.demo) { setUser(clean(IX.demoUser)); toast('ล็อกอินจำลองแล้ว'); return SS('ix_new_order') ? resume() : account(); } SS('ix_login', crypto.randomUUID?.() || String(Math.random())); location.href = SHOP.base + '/auth/discord'; };
+// กันลิงก์ ?code= จากข้างนอก: สุ่มรหัสลับเก็บไว้ในแท็บนี้ ส่งแค่ SHA-256 ไปตอนเริ่มล็อกอิน แล้วส่งตัวจริงตอนแลก code ระบบร้านจึงรับเฉพาะ code ที่ออกให้แท็บนี้
+const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const login = async () => { if (cart.length && (step === 1 || step === 2)) SS('ix_new_order', JSON.stringify({ at: Date.now(), ids: cart })); SS('ix_pending_order', null); if (IX.demo) { setUser(clean(IX.demoUser)); toast('ล็อกอินจำลองแล้ว'); return SS('ix_new_order') ? resume() : account(); } const v = b64(crypto.getRandomValues(new Uint8Array(32))); SS('ix_login', v); location.href = SHOP.base + '/auth/discord?challenge=' + b64(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v))); };
 const account = () => { head(0, 'บัญชีของฉัน'); $('co').style.cssText = tone({ tone: 'athenax' }); swapBox($('coBox'), 'img/logo-big.webp', '', 1);
   paint(`<div class="co-me">${user.avatar ? `<img src="${esc(user.avatar)}" alt="">` : `<span>${ic('person')}</span>`}<div><b>${esc(user.username)}</b><small>Discord ${esc(user.discord_id)}</small></div><button class="btn ghost" data-co="logout">${ic('box-arrow-right')}ออกจากระบบ</button></div><h3>ประวัติการซื้อ</h3><div id="coHist"><div class="co-wait"><span class="spin"></span></div></div>`); show(); history_(); };
 const history_ = async () => { const h = $('coHist'), me = ++run; try { const r = await api('/shop/history'); if (me !== run || !h.isConnected) return; if (r.status === 401) { h.innerHTML = '<p class="co-hint">การล็อกอินหมดอายุ</p><button class="key" data-co="again">Login อีกครั้ง</button>'; return; } if (!r.ok) throw 0; const l = await r.json();
@@ -144,7 +146,7 @@ const q = new URLSearchParams(location.search), got = q.get('code'), started = S
 try { setUser(IX.demo ? null : clean(JSON.parse(LS('ix_user'))), false); } catch { face(); }
 if (got || q.get('error') || id) window.history.replaceState({}, '', location.pathname + location.hash);
 if (got) { SS('ix_login', null);
-  if (started) api('/auth/exchange', { method: 'POST', body: JSON.stringify({ code: got }) }).then(async r => { const u = r.ok && clean((await r.json()).user); if (!u) throw 0; setUser(u); toast('ยินดีต้อนรับ ' + u.username); resume(); }).catch(() => toast('Login ไม่สำเร็จ ลองใหม่อีกครั้ง', true));
+  if (started) api('/auth/exchange', { method: 'POST', body: JSON.stringify({ code: got, verifier: started }) }).then(async r => { const u = r.ok && clean((await r.json()).user); if (!u) throw 0; setUser(u); toast('ยินดีต้อนรับ ' + u.username); resume(); }).catch(() => toast('Login ไม่สำเร็จ ลองใหม่อีกครั้ง', true));
 } else if (q.get('error')) { SS('ix_login', null); toast('Login ไม่สำเร็จหรือถูกยกเลิก ลองใหม่อีกครั้ง', true); }
 else if (Number.isInteger(id) && id > 0) buy(id); else if (user) resume();
 }
