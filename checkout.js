@@ -9,7 +9,7 @@ const mem = (s, k, v) => { try { return v === undefined ? s.getItem(k) : v === n
 const LS = (k, v) => mem(localStorage, k, v), SS = (k, v) => mem(sessionStorage, k, v);
 let user = null, step = 0, cart = [], live = [], promo = null, slip = null, busy = false, tt, run = 0;
 const toast = (t, bad) => { const e = $('toast'); e.textContent = t; e.className = 'toast show' + (bad ? ' bad' : ''); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('show'), 4500); };
-const info = id => SHOP.products.find(p => p.id === id), row = id => live.find(x => x.id === id);
+const row = id => live.find(x => x.id === id), info = id => { const n = row(id)?.name; return SHOP.products.find(p => p.id === id) || (SHOP.later[n] && { id, t: n, ...SHOP.later[n] }); };
 const sells = x => x && x.price > 0 && +x.stock_count > 0 && (x.is_active || x.release_at && Date.now() >= new Date(x.release_at));
 const sum = () => cart.reduce((n, id) => n + +row(id).price, 0), due = () => promo ? promo.total : sum();
 const head = (n, t) => { step = n; $('coT').textContent = t; $('coSteps').hidden = !n; all('li', $('coSteps')).forEach((l, i) => { l.className = i + 1 < n ? 'done' : i + 1 === n ? 'now' : ''; i + 1 === n ? l.setAttribute('aria-current', 'step') : l.removeAttribute('aria-current'); }); };
