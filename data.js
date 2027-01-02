@@ -76,6 +76,7 @@ const SHOP = {
     { id: 9, t: 'GOAT PACK V2.5', d: 'GOATX + ULTIMATEX รุ่น V2.5', c: 'Pack', p: 1267, img: 'goat-pack-v2-5', tone: 'chrome' },
     { id: 10, t: 'ELITE PACK V2.5', d: 'ULTIMATEX + PLUS รุ่น V2.5', c: 'Pack', p: 1298, img: 'elite-pack-v2-5', tone: 'copper' },
     { t: 'TOOLBOX PREMIUM', d: 'รวมเครื่องมือ Optimize ไว้ในโปรแกรมเดียว กดใช้เองได้ทันที', c: 'โปรแกรม', p: 199, per: '/เดือน', img: 'hero-toolbox', tone: 'athenax', wide: 1, h: '#/toolbox', pick: 4, big: 'hero-toolbox' },
+    { t: 'PRISMX ฟรี', d: 'โปรแกรมใส่กรอบและโทนสีให้ Roblox', c: 'PRISMX', p: 0, free: 1, img: 'prismx-free', tone: 'athenax', h: '#/prismx' },
     { id: 3, t: 'ULTIMATEX', d: 'เน้นให้ Windows เบาขึ้น', c: 'Setting', p: 399, img: 'ultimatex', tone: 'ultimate' },
     { id: 12, t: 'INTERNET X', d: 'Setting สำหรับเน็ตโดยเฉพาะ', c: 'Setting', p: 179, img: 'internet-x', tone: 'net' },
     { id: 14, t: 'AEGIS PACK', d: 'ATHENAX + SHX V2', c: 'Pack', p: 699, was: 788, img: 'aegis-pack', tone: 'plus' },
@@ -109,7 +110,7 @@ const SHOP = {
   song: { file: 'audio/song.mp3', volume: 90 },
 
   footer: [
-    { t: 'ร้านค้า', l: [['หน้าแรก', 'house-door', '#top'], ['สินค้าทั้งหมด', 'bag', '#products'], ['หมวดหมู่', 'grid', '#categories'], ['Toolbox Premium', 'tools', '#/toolbox'], ['INSIDEXPLAYBOOK', 'windows', '#/playbook']] },
+    { t: 'ร้านค้า', l: [['หน้าแรก', 'house-door', '#top'], ['สินค้าทั้งหมด', 'bag', '#products'], ['หมวดหมู่', 'grid', '#categories'], ['Toolbox Premium', 'tools', '#/toolbox'], ['PRISMX โหลดฟรี', 'palette', '#/prismx'], ['INSIDEXPLAYBOOK', 'windows', '#/playbook']] },
     { t: 'ติดตามร้าน', l: [['TikTok', 'tiktok', 'https://www.tiktok.com/@shxrkcxy'], ['Facebook', 'facebook', 'https://www.facebook.com/insidex.online'], ['Instagram', 'instagram', 'https://www.instagram.com/insidexstore.official/'], ['YouTube', 'youtube', 'https://www.youtube.com/@shxcry']] },
     { t: 'ช่วยเหลือ', l: [['ติดต่อทีมงาน', 'headset', DC], ['คำถามที่พบบ่อย', 'question-circle', '#faq'], ['นโยบายและข้อตกลง', 'file-text', '#/policy'], ['ค้นหาสินค้า', 'search', 'search'], ['เปลี่ยนธีม', 'circle-half', 'theme']] },
   ],
