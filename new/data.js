@@ -96,7 +96,7 @@ const SHOP = {
 
   // เพลง: วางไฟล์ MP3 ที่ได้รับอนุญาตใน audio/ แล้วใส่ชื่อที่ file เช่น 'audio/song.mp3'  ถ้าว่าง = ไม่มีเพลงและไม่มีปุ่มเพลง
   // volume = เสียงเริ่มต้น 0-100
-  song: { file: '', volume: 45 },
+  song: { file: 'audio/song.mp3', volume: 45 },
 
   footer: [
     { t: 'ร้านค้า', l: [['หน้าแรก', 'house-door', '#top'], ['สินค้าทั้งหมด', 'bag', '#products'], ['หมวดหมู่', 'grid', '#categories'], ['Toolbox Premium', 'tools', '#/toolbox'], ['INSIDEXPLAYBOOK', 'windows', '#/playbook']] },

@@ -1,8 +1,8 @@
-// INSIDEX — Worker in front of the static assets, for /assets/video/* only
+// INSIDEX — Worker in front of the static assets, for the video and music files only
 // (wrangler.jsonc "run_worker_first"). Everything else is served by static assets directly.
 //
 // Static assets answer a Range request with the whole file (200). Safari on iPhone/iPad
-// requests video in byte ranges and will not play it without 206 Partial Content, so this
+// requests media in byte ranges and will not play it without 206 Partial Content, so this
 // slices the asset to the requested range. Not uploaded as an asset (.assetsignore allowlist).
 
 export default {

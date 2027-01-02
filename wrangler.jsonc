@@ -5,13 +5,13 @@
   "name": "insidex-store",
   "compatibility_date": "2026-10-01",
 
-  // worker.js runs only for the video files: it answers byte-range requests with 206,
-  // which Safari on iPhone/iPad needs to play video. All other paths are plain static assets.
+  // worker.js runs only for the video and music files: it answers byte-range requests with 206,
+  // which Safari on iPhone/iPad needs to play them. All other paths are plain static assets.
   "main": "worker.js",
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
-    "run_worker_first": ["/assets/video/*"]
+    "run_worker_first": ["/assets/video/*", "/new/audio/*"]
   },
 
   // Keep the insidex-store.<account>.workers.dev URL — declaring routes turns it off otherwise.

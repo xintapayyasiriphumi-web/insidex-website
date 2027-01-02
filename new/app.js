@@ -143,7 +143,7 @@ const slide = v => { pill.classList.toggle('open', v); $('vol').tabIndex = v ? 0
 const arm = () => { if (au && store('music') !== 'off') addEventListener('pointerup', first, true); }, disarm = () => removeEventListener('pointerup', first, true);
 const start = () => au?.play().catch(arm), stop = () => au?.pause();
 const first = e => { if (e.button > 0 || e.target.closest?.('a[target=_blank],#pill,[data-clip]')) return; disarm(); start(); };
-if (au) { au.loop = true; au.preload = 'auto'; au.src = S.file; au.onplay = () => face(true); au.onpause = () => face(false); au.onerror = () => { disarm(); pill.hidden = true; }; }
+if (au) { au.loop = true; au.preload = 'metadata'; au.src = S.file; au.onplay = () => face(true); au.onpause = () => face(false); au.onerror = () => { disarm(); pill.hidden = true; }; }
 $('fab').onclick = () => { disarm(); store('music', on ? 'off' : 'on'); on ? stop() : start(); };
 $('vol').oninput = e => setVol(+e.target.value);
 $('mute').onclick = () => fixed ? setVol(vol ? 0 : last) : slide(!pill.classList.contains('open'));
