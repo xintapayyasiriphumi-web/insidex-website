@@ -106,7 +106,7 @@ const SHOP = {
     'Wallpaper No Sleep': { t: 'NO SLEEP', d: 'Jibi สายสตรีทสำหรับคนเล่นเกมดึก · 4K คอมและมือถือ', c: 'Wallpaper', img: '../wall/no-sleep', tone: 'goat', file: 1, wide: 1 },
     'Wallpaper Bloom': { t: 'BLOOM', d: 'กุหลาบสีชมพูโทนหวาน · 4K คอมและมือถือ', c: 'Wallpaper', img: '../wall/bloom', tone: 'pink', file: 1, wide: 1 },
   },
-  prismxDl: 'https://github.com/xintapayyasiriphumi-web/insidex-website/releases/download/prismx-v1.0/PRISMX-1.0.zip',   // ลิงก์โหลด PRISMX ว่าง = ให้ลูกค้าขอไฟล์ใน Discord
+  prismxDl: 'https://github.com/xintapayyasiriphumi-web/insidex-website/releases/download/prismx-v1.0.1/PRISMX-1.0.1.zip',   // ลิงก์โหลด PRISMX ว่าง = ให้ลูกค้าขอไฟล์ใน Discord
 
   // รีวิวจริงจาก insidex.online
   reviews: [
