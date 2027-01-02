@@ -93,7 +93,7 @@ const SHOP = {
     'PRISMX V1': { d: 'กรอบตกแต่งจอ Roblox 10 แบบ', c: 'PRISMX', img: 'prismx-v1', tone: 'pink', self: 1 },
     'PRISMX V2': { d: 'กรอบตกแต่งจอ Roblox 35 แบบ รวม V1 แล้ว', c: 'PRISMX', img: 'prismx-v2', tone: 'cyan', self: 1 },
   },
-  prismxDl: '',   // ลิงก์โหลด PRISMX ต้องใส่ก่อนเปิดขาย ว่าง = ให้ลูกค้าขอไฟล์ใน Discord
+  prismxDl: 'https://github.com/xintapayyasiriphumi-web/insidex-website/releases/download/prismx-v1.0/PRISMX-1.0.zip',   // ลิงก์โหลด PRISMX ว่าง = ให้ลูกค้าขอไฟล์ใน Discord
 
   // รีวิวจริงจาก insidex.online
   reviews: [
