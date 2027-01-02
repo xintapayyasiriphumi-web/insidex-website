@@ -44,10 +44,11 @@ $('orders').innerHTML = twice(SHOP.reviews.map(r => `<div class="o" style="${ton
 let cat = '';
 const grid = f => {
   cat = f;
-  $('grid').innerHTML = SHOP.products.filter(p => !f || p.c === f).map(p => `<a style="${tone(p)}" class="p${p.wide ? ' wide' : ''}${p.out ? ' out' : ''}" ${link(p)}>${p.tag ? `<span class="hot">${esc(p.tag)}</span>` : ''}${art(p)}<div class="p-b"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><b>${baht(p.p)}${p.per ? `<small>${esc(p.per)}</small>` : ''}${p.was ? `<s>${baht(p.was)}</s>` : ''}</b><div class="p-m"><span class="ct">${esc(p.c)}</span><u></u>${p.out ? 'สินค้าหมด' : p.h ? 'กดใช้งานได้ทันที' : 'ลงให้ผ่าน Remote'}</div><span class="p-c">${p.out ? 'ถามสต็อก' : 'สั่งซื้อ' + ic('arrow-right')}</span></div></a>`).join('');
-  all('button', $('chips')).forEach(b => { b.classList.toggle('on', b.dataset.f === f); b.setAttribute('aria-pressed', b.dataset.f === f); });
+  $('grid').innerHTML = SHOP.products.filter(p => !f || p.c === f).map(p => `<a style="${tone(p)}" class="p${p.wide ? ' wide' : ''}${p.out ? ' out' : ''}" ${link(p)}>${p.tag ? `<span class="hot">${esc(p.tag)}</span>` : ''}${art(p)}<div class="p-b"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><b>${baht(p.p)}${p.per ? `<small>${esc(p.per)}</small>` : ''}${p.was ? `<s>${baht(p.was)}</s>` : ''}</b><div class="p-m"><span class="ct">${esc(p.c)}</span><u></u>${p.out ? 'สินค้าหมด' : p.h ? 'กดใช้งานได้ทันที' : p.self ? 'โหลดแล้วใส่คีย์เองได้เลย' : 'ลงให้ผ่าน Remote'}</div><span class="p-c">${p.out ? 'ถามสต็อก' : 'สั่งซื้อ' + ic('arrow-right')}</span></div></a>`).join('');
+  all('button', $('chips')).forEach(b => { b.classList.toggle('on', b.dataset.f === f); b.setAttribute('aria-pressed', b.dataset.f === f); if (b.dataset.f === f) $('chips').scrollLeft = b.offsetLeft - $('chips').offsetLeft - 60; });   // จอแคบ: เลื่อนแท็บที่เลือกเข้ามาให้เห็น
 };
-$('chips').innerHTML = ['', ...new Set(SHOP.products.map(p => p.c))].map(c => `<button data-f="${esc(c)}">${esc(c || 'ทั้งหมด')}</button>`).join('');
+const chips = () => $('chips').innerHTML = ['', ...new Set(SHOP.products.map(p => p.c))].map(c => `<button data-f="${esc(c)}">${esc(c || 'ทั้งหมด')}</button>`).join('');
+chips();
 grid('');
 document.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) grid(b.dataset.f); });
 $('footcols').innerHTML = SHOP.footer.map(c => `<div><b>${esc(c.t)}</b><ul>${c.l.map(([t, i, h]) => `<li>${h === 'theme' ? `<button data-theme-btn>${ic(i)}${esc(t)}</button>` : h === 'search' ? `<button data-open="search">${ic(i)}${esc(t)}</button>` : `<a ${ext(h)}>${ic(i)}${esc(t)}</a>`}</li>`).join('')}</ul></div>`).join('');
@@ -86,10 +87,10 @@ show(0); timer = setInterval(() => hold || document.hidden || $('home').hidden |
 fetch(SHOP.api, { signal: AbortSignal.timeout?.(8000) }).then(r => r.ok ? r.json() : Promise.reject()).then(list => {
   for (const x of list) { let p = SHOP.products.find(p => p.id === x.id); if (!(x.price > 0)) continue;
     // สินค้าที่เพิ่มในระบบร้านแต่ยังไม่อยู่ใน data.js ให้ขึ้นเองด้วยโลโก้ร้านแทนรูปกล่อง
-    if (!p) { if (!x.is_active) continue; SHOP.products.push(p = { id: x.id, t: String(x.name), d: String(x.description || ''), c: /pack/.test(x.category) ? 'Pack' : 'Setting', img: '../logo-big', tone: 'athenax' }); }
+    if (!p) { if (!x.is_active) continue; SHOP.products.push(p = { id: x.id, t: String(x.name), d: String(x.description || ''), c: /pack/.test(x.category) ? 'Pack' : 'Setting', img: '../logo-big', tone: 'athenax', ...SHOP.later[x.name] }); }
     p.p = +x.price; p.was = x.original_price > x.price ? +x.original_price : 0;
     p.out = !(+x.stock_count > 0) || (!x.is_active && !(x.release_at && Date.now() >= new Date(x.release_at))); }
-  IX.live = true; grid(cat); show(at); if (view === 'settings') { // อัปเดตราคาโดยคงตัวเลือกและตำแหน่งที่ลูกค้าเปิดอยู่
+  IX.live = true; chips(); grid(cat); show(at); if (view === 'settings') { // อัปเดตราคาโดยคงตัวเลือกและตำแหน่งที่ลูกค้าเปิดอยู่
     const pg = $('page'), y = scrollY, keep = ['goal', 'k', 'v'].map(k => [k, all(`[data-${k}]`, pg).findIndex(b => b.getAttribute('aria-pressed') === 'true')]); route(true);
     for (const [k, i] of keep) all(`[data-${k}]`, pg)[i]?.click(); scrollTo({ top: y, behavior: 'instant' }); }
 }).catch(() => {});

@@ -18,6 +18,8 @@ const stage = id => { const p = info(id) || { img: '../logo-big', tone: 'athenax
 const show = () => { if (!box.classList.contains('show')) IX.open('shop'); };
 const thumb = id => `<span class="co-th" style="${tone(info(id) || { tone: 'athenax' })}"><img src="img/box/${esc((info(id) || { img: '../logo-big' }).img)}.webp" alt=""></span>`;
 const name = id => info(id)?.t || row(id)?.name || 'สินค้า';
+const self = t => !!SHOP.later[t]?.self;   // โปรแกรมที่ลูกค้าโหลดแล้วใส่คีย์เอง
+const getApp = () => `<p class="co-hint">แตกไฟล์ เปิด PRISMX เลือกกรอบที่ล็อกอยู่ กดปลดล็อก แล้วใส่คีย์ ใช้ได้กับคอม 1 เครื่อง</p><a class="key" href="${esc(SHOP.prismxDl || SHOP.discord)}" target="_blank" rel="noopener">${SHOP.prismxDl ? ic('download') + 'โหลด PRISMX' : ic('discord') + 'ขอไฟล์ PRISMX ใน Discord'}</a>`;
 const wait = t => paint(`<div class="co-wait"><span class="spin"></span><p>${esc(t)}</p></div>`);
 
 // ── 1. คำสั่งซื้อ ──
@@ -32,8 +34,11 @@ const buy = async ids => {
   order();
 };
 const order = () => {
-  head(1, 'สั่งซื้อ'); promo = slip = null; if (cart.length) stage(cart[0]);
-  const more = live.filter(x => sells(x) && !cart.includes(x.id));
+  head(1, 'สั่งซื้อ'); promo = slip = null;
+  const hasV2 = cart.some(id => row(id).name === 'PRISMX V2');   // V2 รวม V1 แล้ว ไม่ให้ซื้อซ้ำ
+  if (hasV2 && cart.some(id => row(id).name === 'PRISMX V1')) { cart = cart.filter(id => row(id).name !== 'PRISMX V1'); toast('V2 รวม V1 แล้ว เอา V1 ออกให้'); }
+  if (cart.length) stage(cart[0]);
+  const more = live.filter(x => sells(x) && !cart.includes(x.id) && !(hasV2 && x.name === 'PRISMX V1'));
   paint(`<ul class="co-list">${cart.map(id => { const x = row(id); return `<li>${thumb(id)}<span><b>${esc(name(id))}</b><small>เหลือ ${esc(+x.stock_count)} ชิ้น</small></span><strong>${x.original_price > x.price ? `<s>${baht(+x.original_price)}</s>` : ''}${baht(+x.price)}</strong><button data-co="drop" data-id="${+id}" aria-label="เอา ${esc(name(id))} ออก">${ic('x-lg')}</button></li>`; }).join('') || '<li class="co-none">ยังไม่ได้เลือกสินค้า</li>'}</ul>
   ${more.length ? `<details class="co-more"${cart.length ? '' : ' open'}><summary>เพิ่มสินค้าอื่น<span class="pl">${ic('plus-lg')}</span></summary><div>${more.map(x => `<button data-co="add" data-id="${+x.id}">${thumb(x.id)}<span>${esc(name(x.id))}<small>${baht(+x.price)}</small></span></button>`).join('')}</div></details>` : ''}
   <div class="co-sum"><span>ยอดชำระ</span><b>${baht(sum())}</b></div>
@@ -105,9 +110,10 @@ const send = async b => {
 // แพ็กเก็บหลายคีย์ในช่องเดียว "ATHENAX: xxx | SHX V2: yyy" แยกเป็นแถวละโปรแกรม
 const keyRows = k => { const p = String(k).split(' | ').map(s => /^([A-Z0-9][A-Z0-9 .+]*): (\S+)$/.exec(s)); return (p.length > 1 && p.every(Boolean) ? p.map(m => [m[1], m[2]]) : [['', k]]).map(([t, v]) => `<div class="co-key">${t ? `<small>${esc(t)}</small>` : ''}<code>${esc(v)}</code><button class="btn ghost" data-copy="${esc(v)}">${ic('copy')}คัดลอก</button></div>`).join(''); };
 const keys = d => {
+  const names = d.products || [], own = names.filter(self).length, team = !own || names.length > own;
   head(3, 'รับ Key'); $('toast').classList.remove('show'); slip = promo = null; cart = [];
   paint(`<div class="co-ok"><span>${ic('check-lg')}</span><h3 tabindex="-1">จ่ายเงินสำเร็จ</h3></div>${(d.keys || []).map((k, i) => `<div class="co-item"><b>${esc(d.products?.[i] || 'KEY ' + (i + 1))}</b>${keyRows(k)}</div>`).join('')}
-  <p class="co-hint">ส่งคีย์ให้แอดมินใน Discord ทีมงานจะ Remote เข้ามาลงให้ ดูคีย์ย้อนหลังได้ที่ประวัติการซื้อ</p><a class="key" href="${esc(SHOP.discord)}" target="_blank" rel="noopener">${ic('discord')}ไปที่ Discord</a>`);
+  ${own ? getApp() : ''}${team ? `<p class="co-hint">${own ? 'สินค้าอื่น: ' : ''}ส่งคีย์ให้แอดมินใน Discord ทีมงานจะ Remote เข้ามาลงให้ ดูคีย์ย้อนหลังได้ที่ประวัติการซื้อ</p><a class="key" href="${esc(SHOP.discord)}" target="_blank" rel="noopener">${ic('discord')}ไปที่ Discord</a>` : '<p class="co-hint">ดูคีย์ย้อนหลังได้ที่ประวัติการซื้อ</p>'}`);
   M.querySelector('h3').focus({ preventScroll: true });
 };
 
@@ -122,7 +128,7 @@ const login = async () => { if (cart.length && (step === 1 || step === 2)) SS('i
 const account = () => { head(0, 'บัญชีของฉัน'); $('co').style.cssText = tone({ tone: 'athenax' }); swapBox($('coBox'), 'img/logo-big.webp', '', 1);
   paint(`<div class="co-me">${user.avatar ? `<img src="${esc(user.avatar)}" alt="">` : `<span>${ic('person')}</span>`}<div><b>${esc(user.username)}</b><small>Discord ${esc(user.discord_id)}</small></div><button class="btn ghost" data-co="logout">${ic('box-arrow-right')}ออกจากระบบ</button></div><h3>ประวัติการซื้อ</h3><div id="coHist"><div class="co-wait"><span class="spin"></span></div></div>`); show(); history_(); };
 const history_ = async () => { const h = $('coHist'), me = ++run; try { const r = await api('/shop/history'); if (me !== run || !h.isConnected) return; if (r.status === 401) { h.innerHTML = '<p class="co-hint">การล็อกอินหมดอายุ</p><button class="key" data-co="again">Login อีกครั้ง</button>'; return; } if (!r.ok) throw 0; const l = await r.json();
-  h.innerHTML = l.length ? l.map(x => `<div class="co-item"><b>${esc(x.product_name)}</b><small>${esc(new Date(x.created_at).toLocaleString({ en: 'en-GB', vi: 'vi-VN' }[document.documentElement.lang] || 'th-TH', { dateStyle: 'medium', timeStyle: 'short' }))}</small>${keyRows(x.key)}</div>`).join('') : '<p class="co-hint">ยังไม่มีประวัติการซื้อ</p>'; } catch { if (me === run && h.isConnected) h.innerHTML = '<p class="co-hint">โหลดประวัติไม่สำเร็จ</p><button class="btn ghost" data-co="history">ลองใหม่</button>'; } };
+  h.innerHTML = l.length ? l.map(x => `<div class="co-item"><b>${esc(x.product_name)}</b><small>${esc(new Date(x.created_at).toLocaleString({ en: 'en-GB', vi: 'vi-VN' }[document.documentElement.lang] || 'th-TH', { dateStyle: 'medium', timeStyle: 'short' }))}</small>${keyRows(x.key)}${self(x.product_name) ? getApp() : ''}</div>`).join('') : '<p class="co-hint">ยังไม่มีประวัติการซื้อ</p>'; } catch { if (me === run && h.isConnected) h.innerHTML = '<p class="co-hint">โหลดประวัติไม่สำเร็จ</p><button class="btn ghost" data-co="history">ลองใหม่</button>'; } };
 const logout = async () => { try { await api('/auth/logout', { method: 'POST' }); } catch {} setUser(null); step = 0; IX.close(); toast('ออกจากระบบแล้ว'); };
 
 const acts = { retry: () => buy(M.dataset.ids.split(',').map(Number)), pay, back: () => { if (!busy) order(); }, send, uncode: () => { promo = null; bill(); }, logout, again: login, history: () => user && !busy && account(),
