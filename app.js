@@ -128,7 +128,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-close],#drawer a,#results a,#drawer [data-login]')) close();
   if (!e.target.closest('.notify')) shut();
 });
-document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open('search'); } if (e.key === 'Escape') { close(); shut(); } });
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if ($('wall').classList.contains('show')) close(); open('search'); } if (e.key === 'Escape') { close(); shut(); } });
 // ===== ดูวอลเปเปอร์เต็มจอ =====
 // รูปใน img/wall/ เป็นภาพเดียวกว้าง 1276 สูง 540: คอม 16:9 อยู่ซ้าย 960px มือถือ 9:16 อยู่ขวา 304px ตรงนี้ตัดมาโชว์ทีละแบบ
 const wv = $('wall'), walls = () => SHOP.products.filter(p => p.file); let wAt = 0, wPh = false;
