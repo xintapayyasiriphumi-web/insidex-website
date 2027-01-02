@@ -438,3 +438,6 @@ html.tr body{visibility:hidden}.lang{font:600 15px/1 var(--art)}.menu.langs{left
 .acts .btn{flex:none}html:not([lang=th]) .search-btn kbd{display:none}
 @media(max-width:420px){.acts .drop:has(.notify){display:none}}
 @media(max-width:350px){.pick .hero-acts{flex-wrap:wrap}}
+/* หน้า PRISMX */
+.need{margin-top:14px;font-size:15.5px!important;color:#ffffffc7}.frs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.frs figure{margin:0;border:1px solid var(--bd);border-radius:16px;overflow:hidden;background:var(--card)}.frs img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.frs figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px}.frs b{font:600 17px/1.4 var(--art)}.frs span{font-size:15px;color:var(--mut)}.frs+.sum{margin:14px 0 0}
+@media(max-width:767px){.frs{grid-template-columns:1fr 1fr;gap:10px}.frs figcaption{padding:9px 11px}.frs b{font-size:15.5px}}@media(max-width:350px){.frs{grid-template-columns:1fr}}
