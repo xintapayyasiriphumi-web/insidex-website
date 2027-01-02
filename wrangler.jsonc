@@ -1,6 +1,6 @@
 // Cloudflare Worker (static assets only) — serves insidex.online
 // Deploy:  npx wrangler@4 deploy        Local:  npx wrangler@4 dev
-// Files uploaded are allowlisted in .assetsignore (index.html, css/, js/, assets/).
+// Files uploaded are allowlisted in .assetsignore (the storefront files, plus assets/ and the old site's css/ and js/).
 {
   "name": "insidex-store",
   "compatibility_date": "2026-10-01",
@@ -11,7 +11,7 @@
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
-    "run_worker_first": ["/assets/video/*", "/new/audio/*"]
+    "run_worker_first": ["/assets/video/*", "/audio/*"]
   },
 
   // Keep the insidex-store.<account>.workers.dev URL — declaring routes turns it off otherwise.
