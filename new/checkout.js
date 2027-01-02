@@ -2,7 +2,9 @@
 // ราคาที่จ่ายมาจากระบบร้านเท่านั้น ดึงราคาไม่ได้ = ไม่เปิดให้จ่าย
 {
 const { $, all, esc, ic, baht, tone, swapBox } = IX;
-const M = $('coM'), box = $('shop'), api = IX.demo || ((path, opt = {}) => fetch(SHOP.base + path, { credentials: 'include', ...opt, headers: { ...(opt.body ? { 'Content-Type': 'application/json' } : {}), ...(user?.token ? { 'X-User-Token': user.token } : {}) } }));
+const M = $('coM'), box = $('shop'), late = ms => { const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal; };
+// ทุกคำขอมีเวลาจำกัด ระบบร้านไม่ตอบจะได้ลองใหม่ได้ ตรวจสลิปให้เวลานานกว่าเพราะต้องรอธนาคาร
+const api = IX.demo || ((path, opt = {}) => fetch(SHOP.base + path, { credentials: 'include', signal: late(path === '/shop/buy-slip' ? 90000 : 20000), ...opt, headers: { ...(opt.body ? { 'Content-Type': 'application/json' } : {}), ...(user?.token ? { 'X-User-Token': user.token } : {}) } }));
 const mem = (s, k, v) => { try { return v === undefined ? s.getItem(k) : v === null ? s.removeItem(k) : s.setItem(k, v); } catch { return null; } };
 const LS = (k, v) => mem(localStorage, k, v), SS = (k, v) => mem(sessionStorage, k, v);
 let user = null, step = 0, cart = [], live = [], promo = null, slip = null, busy = false, tt, run = 0;
@@ -25,7 +27,7 @@ const buy = async ids => {
   const me = ++run; promo = slip = null; cart = []; head(1, 'สั่งซื้อ'); stage(ids[0]); wait('กำลังเช็กราคาและสต็อก'); show();
   try { const r = await api('/products'); if (!r.ok) throw 0; const l = await r.json(); if (me !== run) return; live = l; }
   catch { if (me !== run) return; paint(`<div class="co-wait"><p>โหลดราคาไม่สำเร็จ เช็กอินเทอร์เน็ตแล้วลองใหม่</p><button class="key" data-co="retry">ลองใหม่</button></div>`); M.dataset.ids = ids.join(); return; }
-  cart = ids.filter(id => sells(row(id)));
+  SS('ix_new_order', null); cart = ids.filter(id => sells(row(id)));
   if (cart.length < ids.length) toast('สินค้าที่เลือกหมดชั่วคราวหรือยังไม่เปิดขาย', true);
   order();
 };
@@ -46,7 +48,7 @@ const lib = () => window.qrcode ? Promise.resolve() : new Promise((ok, no) => { 
 const qr = text => { const q = qrcode(0, 'M'); q.addData(text); q.make(); const n = q.getModuleCount(), c = Math.ceil(480 / (n + 8)), k = document.createElement('canvas'); k.width = k.height = (n + 8) * c; const g = k.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, k.width, k.width); g.fillStyle = '#000'; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) g.fillRect((x + 4) * c, (y + 4) * c, c, c); return k.toDataURL('image/png'); };
 const pay = async () => {
   if (!cart.length || busy) return;
-  if (!user) { SS('ix_new_order', JSON.stringify({ at: Date.now(), ids: cart })); return login(); }
+  if (!user) return login();
   const me = ++run, before = sum(), ids = cart; wait('กำลังสร้าง QR');
   try { const [r] = await Promise.all([api('/products'), lib()]); if (!r.ok) throw 0; const l = await r.json(); if (me !== run) return; live = l; }
   catch { if (me !== run) return; order(); return toast('สร้าง QR ไม่สำเร็จ ลองใหม่อีกครั้ง', true); }
@@ -112,9 +114,9 @@ const keys = d => {
 const clean = r => { const s = (v, n) => typeof v === 'string' && v.length <= n ? v : ''; const u = r && s(r.username, 100).trim(); return u ? { username: u, token: /[\s<>"']/.test(r.token) ? '' : s(r.token, 1000), discord_id: /^\d{5,25}$/.test(r.discord_id) ? String(r.discord_id) : '', avatar: /^https:\/\/cdn\.discordapp\.com\/[\w./-]*$/.test(r.avatar) ? r.avatar : '', is_admin: !!r.is_admin } : null; };
 const face = () => all('[data-login]').forEach(b => { if (b.closest('.co')) return; b.innerHTML = user ? `${user.avatar ? `<img class="ava" src="${esc(user.avatar)}" alt="">` : ic('person')}<span>${esc(user.username)}</span>` : ic('discord') + 'Login'; b.setAttribute('aria-label', user ? 'บัญชีของ ' + user.username : 'Login ด้วย Discord'); });
 const setUser = (u, save = true) => { user = u; if (save && !IX.demo) LS('ix_user', u ? JSON.stringify(u) : null); face(); };
-const resume = () => { let o; try { o = JSON.parse(SS('ix_new_order')); } catch {} SS('ix_new_order', null); if (o && Date.now() - o.at < 6e5 && Array.isArray(o.ids)) buy(o.ids.map(Number).filter(Number.isInteger)); };
+const resume = () => { let o; try { o = JSON.parse(SS('ix_new_order')); } catch {} const ids = o && Date.now() - o.at < 6e5 && Array.isArray(o.ids) ? o.ids.map(Number).filter(Number.isInteger) : []; ids.length ? buy(ids) : SS('ix_new_order', null); };
 // nonce กันลิงก์ ?code= จากข้างนอก: รับเฉพาะการล็อกอินที่เริ่มจากแท็บนี้
-const login = () => { if (IX.demo) { setUser(clean(IX.demoUser)); toast('ล็อกอินจำลองแล้ว'); return SS('ix_new_order') ? resume() : account(); } SS('ix_login', crypto.randomUUID?.() || String(Math.random())); location.href = SHOP.base + '/auth/discord'; };
+const login = () => { if (cart.length && (step === 1 || step === 2)) SS('ix_new_order', JSON.stringify({ at: Date.now(), ids: cart })); SS('ix_pending_order', null); if (IX.demo) { setUser(clean(IX.demoUser)); toast('ล็อกอินจำลองแล้ว'); return SS('ix_new_order') ? resume() : account(); } SS('ix_login', crypto.randomUUID?.() || String(Math.random())); location.href = SHOP.base + '/auth/discord'; };
 const account = () => { head(0, 'บัญชีของฉัน'); $('co').style.cssText = tone({ tone: 'athenax' }); swapBox($('coBox'), 'img/logo-big.webp', '', 1);
   paint(`<div class="co-me">${user.avatar ? `<img src="${esc(user.avatar)}" alt="">` : `<span>${ic('person')}</span>`}<div><b>${esc(user.username)}</b><small>Discord ${esc(user.discord_id)}</small></div><button class="btn ghost" data-co="logout">${ic('box-arrow-right')}ออกจากระบบ</button></div><h3>ประวัติการซื้อ</h3><div id="coHist"><div class="co-wait"><span class="spin"></span></div></div>`); show(); history_(); };
 const history_ = async () => { const h = $('coHist'), me = ++run; try { const r = await api('/shop/history'); if (me !== run || !h.isConnected) return; if (r.status === 401) { h.innerHTML = '<p class="co-hint">การล็อกอินหมดอายุ</p><button class="key" data-co="again">Login อีกครั้ง</button>'; return; } if (!r.ok) throw 0; const l = await r.json();
