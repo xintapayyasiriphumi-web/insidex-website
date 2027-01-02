@@ -22,6 +22,7 @@ const swapBox = async (host, src, alt, dir) => {
 const art = p => `<span class="pic" style="${tone(p)}"><img src="img/box/${esc(p.img)}.webp" alt="" loading="lazy"></span>`;
 const baht = n => '฿' + n.toLocaleString('en-US');
 const url = p => p.out ? SHOP.discord : p.h || (p.id ? '?buy=' + p.id : SHOP.buy), link = p => ext(url(p));
+const t_ = window.IX_T || (s => s);   // มีเฉพาะหน้าภาษาอื่น (lang/translate.js)
 const store = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
 
 // ข้อความร้าน
@@ -69,7 +70,7 @@ const picks = SHOP.products.filter(p => p.pick).sort((a, b) => a.pick - b.pick),
 $('tabs').innerHTML = picks.map(x => `<button style="${tone(x)}"><img src="img/box/${esc(x.img)}.webp" alt=""><span><b>${esc(x.t)}</b><small></small></span></button>`).join('');
 const tabs = all('button', $('tabs')); $('heroBuy').rel = 'noopener';
 const show = (i, dir = 1) => {
-  const p = picks[i], buy = $('heroBuy'), label = p.out ? 'ถามสต็อกใน Discord' : `สั่งซื้อ ${esc(p.t)}${ic('arrow-right')}`; at = i; hero.style.cssText = tone(p);
+  const p = picks[i], buy = $('heroBuy'), label = p.out ? t_('ถามสต็อกใน Discord') : t_(`สั่งซื้อ ${esc(p.t)}`) + ic('arrow-right'); at = i; hero.style.cssText = tone(p);
   buy.href = url(p); buy.target = /^https?:/.test(url(p)) ? '_blank' : '';
   if (buy.dataset.l !== label) { const w = buy.offsetWidth, had = buy.dataset.l; buy.dataset.l = label; buy.innerHTML = `<span>${label}</span>`;
     if (had) { buy.animate([{ width: w + 'px' }, { width: buy.offsetWidth + 'px' }], { duration: 450, easing: 'cubic-bezier(.2,.8,.2,1)' }); buy.firstChild.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 400, easing: 'ease-out' }); } }
@@ -98,9 +99,13 @@ const flip = () => { const r = document.documentElement, t = r.classList.contain
 const sun = () => $('theme').innerHTML = ic(document.documentElement.classList.contains('dark') ? 'sun' : 'moon-stars');
 sun(); $('theme').onclick = flip; all('[data-theme-btn]').forEach(b => b.onclick = flip);
 
+// ภาษา: เลือกแล้วโหลดหน้าใหม่ในภาษานั้น
+const lang = document.documentElement.lang; $('lang').textContent = lang.toUpperCase();
+all('[data-lang]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.lang === lang); b.onclick = () => { if (b.dataset.lang !== lang) { store('ix_lang', b.dataset.lang); location.reload(); } }; });
+
 // เมนูย่อย กล่องค้นหา เมนูมือถือ
 const shut = () => all('.drop.open').forEach(d => { d.classList.remove('open'); d.querySelector('[data-drop]').setAttribute('aria-expanded', false); });
-let back = null; const behind = v => all('header,main,footer,.fab').forEach(e => e.inert = v);
+let back = null; const behind = v => all('header,main,footer,.pill').forEach(e => e.inert = v);
 const open = id => { back = document.activeElement; shut(); $(id).classList.add('show'); $(id).inert = false; behind(true); document.body.classList.add('lock'); if (id === 'search') { $('q').value = ''; find(); setTimeout(() => $('q').focus(), 60); } else setTimeout(() => $(id).querySelector('button').focus(), 60); };
 const close = () => { const o = all('.over.show'); if (!o.length) return; o.forEach(e => { e.classList.remove('show'); e.inert = true; }); behind(false); document.body.classList.remove('lock'); back?.focus({ preventScroll: true }); };
 const find = () => { const q = $('q').value.trim().toLowerCase(), r = SHOP.products.filter(p => (p.t + ' ' + p.c + ' ' + p.d).toLowerCase().includes(q)).slice(0, q ? 20 : 5);
@@ -123,38 +128,28 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 all('.stats,.sec').forEach(s => { s.classList.add('rv'); io.observe(s); });
 
 // ===== เพลง =====
-// เตรียมตัวเล่น YouTube ไว้ก่อน แล้วสั่งเล่นตอนคลิกหรือแตะครั้งแรกตรงไหนก็ได้ของหน้า (เบราว์เซอร์ห้ามเปิดเสียงก่อนผู้ใช้กด)
-// ไม่นับลิงก์ที่เปิดแท็บใหม่ และถ้าลูกค้ากดหยุดเอง ครั้งหน้าจะไม่เล่นเองอีก
-const S = SHOP.song, au = S.file ? new Audio() : null; let fr = null, ready = false, want = false, on = false, dead = false, hint = 0;
-// มีไฟล์เพลง (song.file) = เล่นจากไฟล์ ไม่มีวิดีโอหรือชื่อเพลงบนหน้า / ไม่มีไฟล์ = ตัวเล่น YouTube ขนาดเล็กสุดที่กติกายอม (200x200 ห้ามซ่อน)
-if (au) { au.loop = true; au.preload = 'auto'; au.src = S.file; au.volume = S.volume / 100; au.onplay = () => face(true); au.onpause = () => face(false); au.onerror = () => { dead = true; face(false); }; }
-const say = (func, args = []) => fr?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
-// กล่องเพลงต้องเห็นตลอดที่เล่น (กติกาของ YouTube)
-const panel = v => { if (au) v = false; $('music').classList.toggle('show', v); $('music').inert = !v; };
-const face = v => { on = v; $('fab').classList.toggle('playing', v); $('fab').setAttribute('aria-label', v ? 'หยุดเพลง' : 'เล่นเพลง'); };
-const broken = () => { if (au) return; dead = true; fr?.remove(); fr = null; face(false); $('screen').innerHTML = `<p>หน้านี้เปิดตัวเล่นเพลงไม่ได้<br><a class="btn solid" ${ext('https://www.youtube.com/watch?v=' + S.id)}>${ic('youtube')}ฟังบน YouTube</a></p>`; if (want) panel(true); };
-const load = () => {
-  if (au || fr || dead) return;
-  fr = document.createElement('iframe'); fr.title = 'เพลงประกอบ'; fr.allow = 'autoplay; encrypted-media; fullscreen'; fr.referrerPolicy = 'strict-origin-when-cross-origin';
-  fr.src = `https://www.youtube-nocookie.com/embed/${S.id}?enablejsapi=1&playsinline=1&rel=0&controls=0&iv_load_policy=3&loop=1&playlist=${S.id}&origin=${encodeURIComponent(location.origin)}`;
-  const f = fr, hello = () => f.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1 }), '*'); let n = 0;
-  f.onload = () => { hello(); const t = setInterval(() => { if (ready || dead) return clearInterval(t); if (++n > 24) { clearInterval(t); return broken(); } hello(); }, 500); };
-  $('screen').append(f);
-};
-const start = () => { want = true; if (au) { au.play().catch(() => { want = false; if (store('music') !== 'off') addEventListener('pointerup', first, true); }); return; } panel(true); if (dead) return broken(); load(); if (!ready) return; say('setVolume', [S.volume]); say('playVideo'); };
-const stop = () => { want = false; clearTimeout(hint); au?.pause(); say('pauseVideo'); face(false); };
-addEventListener('message', e => {
-  if (!fr || e.source !== fr.contentWindow || !/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return;
-  let d; try { d = JSON.parse(e.data); } catch { return; }
-  if (d.event === 'onError') return broken();
-  if (!ready && /^(onReady|initialDelivery|infoDelivery)$/.test(d.event)) { ready = true; if (want) start(); }
-  const s = d.info?.playerState; if (s === 1) { clearTimeout(hint); want = true; face(true); } else if (s === 2 || s === 0) face(false);
-});
-const press = () => { disarm(); if (on || want && !dead) { stop(); store('music', 'off'); } else { store('music', 'on'); start(); } };
-$('fab').onclick = press; $('mClose').onclick = () => { disarm(); stop(); panel(false); store('music', 'off'); };
-const first = e => { const a = e.target.closest?.('a[target=_blank]'); if (a || e.button > 0 || e.target.closest?.('#fab,#mClose,[data-clip]')) return; disarm(); start(); };
-const disarm = () => removeEventListener('pointerup', first, true);
-if (store('music') !== 'off') addEventListener('pointerup', first, true);
+// เล่นจากไฟล์ที่ song.file เริ่มตอนคลิกหรือแตะครั้งแรกตรงไหนก็ได้ (เบราว์เซอร์ห้ามเปิดเสียงก่อนผู้ใช้กด)
+// ไม่นับลิงก์ที่เปิดแท็บใหม่ และถ้าลูกค้ากดหยุดเอง ครั้งหน้าจะไม่เล่นเองอีก  ไม่มีไฟล์ = ไม่มีปุ่มเพลง
+const S = SHOP.song, au = S.file ? new Audio() : null, pill = $('pill'); pill.hidden = !au; let on = false;
+const face = v => { on = v; pill.classList.toggle('playing', v); $('fab').innerHTML = ic(v ? 'pause-fill' : 'play-fill'); $('fab').setAttribute('aria-label', v ? 'หยุดเพลง' : 'เล่นเพลง'); };
+// เสียง 0-100 จำค่าไว้ครั้งหน้า  iPhone ไม่ให้เว็บปรับระดับเสียง จึงเหลือปุ่มปิด/เปิดเสียงแทนแถบเลื่อน
+const fixed = (() => { const a = new Audio(); a.volume = .5; return a.volume !== .5; })();
+let vol = store('vol') === null ? S.volume : Math.min(100, Math.max(0, +store('vol') || 0)), last = vol || S.volume;
+const loud = () => { if (au) { au.volume = vol / 100; au.muted = !vol; }
+  $('vol').value = vol; $('vol').style.setProperty('--v', vol + '%'); $('mute').innerHTML = ic(vol > 50 ? 'volume-up-fill' : vol ? 'volume-down-fill' : 'volume-mute-fill');
+  $('mute').setAttribute('aria-label', fixed ? (vol ? 'ปิดเสียง' : 'เปิดเสียง') : 'ปรับเสียงเพลง'); };
+const setVol = v => { if (v) last = v; vol = v; store('vol', v); loud(); };
+const slide = v => { pill.classList.toggle('open', v); $('vol').tabIndex = v ? 0 : -1; if (!fixed) $('mute').setAttribute('aria-expanded', v); };
+const arm = () => { if (au && store('music') !== 'off') addEventListener('pointerup', first, true); }, disarm = () => removeEventListener('pointerup', first, true);
+const start = () => au?.play().catch(arm), stop = () => au?.pause();
+const first = e => { if (e.button > 0 || e.target.closest?.('a[target=_blank],#pill,[data-clip]')) return; disarm(); start(); };
+if (au) { au.loop = true; au.preload = 'auto'; au.src = S.file; au.onplay = () => face(true); au.onpause = () => face(false); au.onerror = () => { disarm(); pill.hidden = true; }; }
+$('fab').onclick = () => { disarm(); store('music', on ? 'off' : 'on'); on ? stop() : start(); };
+$('vol').oninput = e => setVol(+e.target.value);
+$('mute').onclick = () => fixed ? setVol(vol ? 0 : last) : slide(!pill.classList.contains('open'));
+addEventListener('pointerdown', e => { if (!e.target.closest?.('#pill')) slide(false); });
+pill.onkeydown = e => { if (e.key === 'Escape') { slide(false); $('mute').focus(); } };
+if (fixed) $('mute').removeAttribute('aria-expanded'); face(false); loud(); arm();
 // ===== หน้าในเว็บ: #/toolbox #/playbook #/guide #/settings #/showcase =====
 const prod = id => SHOP.products.find(p => p.id === id), P = PAGES;
 const out = (t, h, k = '') => `<a class="key ${k}" ${ext(h)}>${t}</a>`;
@@ -206,7 +201,7 @@ const VIEWS = {
   showcase: { html: () => { const p = P.showcase; return plain(p) + `<div class="cine" style="${tone({ tone: 'athenax' })}"><div><div class="play"></div><div class="cap"><b></b><a class="btn ghost">${ic('youtube')}ดูบน YouTube</a></div></div><div class="clips">${p.clips.map(([, im, t, d, n]) => `<button data-clip><img src="img/clip/${im}-s.webp" alt=""><span><b>${esc(t)}</b><small>${esc(d)}</small></span><em>${n}</em></button>`).join('')}</div></div><div class="end">${out(`ดูสินค้าทั้งหมด${ic('arrow-right')}`, '#products')}</div></div>`; },
     on: r => { const box = r.querySelector('.play');
       const pick = (i, go) => { const [id, im, t, d] = P.showcase.clips[i]; all('.clips button', r).forEach((b, n) => b.setAttribute('aria-pressed', n === i)); r.querySelector('.cap b').textContent = `${t} · ${d}`; const y = r.querySelector('.cap a'); y.href = `https://www.youtube.com/watch?v=${id}`; y.target = '_blank'; y.rel = 'noopener';
-        if (go) { if (on || want) { stop(); panel(false); } const f = document.createElement('iframe'); f.title = d; f.allow = 'autoplay; encrypted-media; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`; box.replaceChildren(f); }
+        if (go) { stop(); const f = document.createElement('iframe'); f.title = d; f.allow = 'autoplay; encrypted-media; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`; box.replaceChildren(f); }
         else { box.innerHTML = `<img src="img/clip/${im}.webp" alt=""><button class="big" data-clip aria-label="เล่นคลิป ${esc(d)}">${ic('play-fill')}</button>`; box.querySelector('button').onclick = () => pick(i, true); } };
       all('.clips button', r).forEach((b, i) => b.onclick = () => pick(i, true)); pick(0); } },
 };
@@ -221,6 +216,4 @@ const route = first => {
 window.IX = Object.assign(window.IX || {}, { $, all, esc, ic, ext, baht, tone, swapBox, open, close });
 const siteTitle = document.title; addEventListener('hashchange', route); route(true);
 
-face(false);
-document.readyState === 'complete' ? load() : addEventListener('load', load);
 }

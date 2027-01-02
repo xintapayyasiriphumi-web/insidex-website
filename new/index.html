@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>INSIDEX | Setting เพิ่ม FPS, ReShade, Windows สำหรับเกมเมอร์</title>
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="img/logo.webp">
 <meta name="description" content="INSIDEX ร้านขาย Setting เพิ่ม FPS ลดดีเลย์ ReShade และ Windows สำหรับเกมเมอร์ ทีมงานลงให้ถึงเครื่องผ่าน Remote">
-<meta name="robots" content="noindex">
 <link rel="canonical" href="https://insidex.online">
 <meta property="og:type" content="website"><meta property="og:url" content="https://insidex.online"><meta property="og:site_name" content="INSIDEX"><meta property="og:locale" content="th_TH">
 <meta property="og:title" content="INSIDEX | Setting เพิ่ม FPS, ReShade, Windows สำหรับเกมเมอร์">
@@ -29,6 +29,10 @@
         <button class="search-btn" data-open="search"><i class="bi bi-search"></i><span>ค้นหาสินค้า</span><kbd>Ctrl K</kbd></button>
         <button class="ibtn sm-only" data-open="search" aria-label="ค้นหาสินค้า"><i class="bi bi-search"></i></button>
         <button class="ibtn" id="theme" aria-label="สลับโหมดมืด/สว่าง"><i class="bi bi-sun"></i></button>
+        <div class="drop">
+          <button class="ibtn lang" data-drop aria-expanded="false" aria-label="เลือกภาษา" id="lang"></button>
+          <div class="menu langs" role="group" aria-label="ภาษา"><button data-lang="th" lang="th">ไทย</button><button data-lang="en" lang="en">English</button><button data-lang="vi" lang="vi">Tiếng Việt</button></div>
+        </div>
         <div class="drop">
           <button class="ibtn" data-drop aria-expanded="false" aria-label="ประกาศจากร้าน"><i class="bi bi-bell"></i></button>
           <div class="menu notify"><b>ประกาศจากร้าน</b><p><i class="bi bi-stars"></i>Setting รุ่น V2.5 มาแล้ว<a class="btn solid" href="#products">ดูสินค้า</a></p></div>
@@ -113,11 +117,8 @@
   <label class="sfield"><i class="bi bi-search"></i><input id="q" type="search" placeholder="ค้นหาสินค้าที่คุณต้องการ..." autocomplete="off"><kbd>ESC</kbd></label><div id="results"></div></div>
 </div>
 
-<button class="fab" id="fab" aria-label="เล่นเพลง"><span class="disc"></span><span class="eq"><u></u><u></u><u></u><u></u></span></button>
-<section class="music" id="music" aria-label="เครื่องเล่นเพลง" inert>
-  <div class="screen" id="screen"></div>
-  <button id="mClose" aria-label="ปิดเพลง"><i class="bi bi-x-lg"></i></button>
-</section>
+<div class="pill" id="pill" role="group" aria-label="เพลงประกอบ"><button id="fab" aria-label="เล่นเพลง"></button>
+  <input id="vol" type="range" min="0" max="100" step="5" tabindex="-1" aria-label="ระดับเสียงเพลง"><button id="mute" aria-label="ปรับเสียงเพลง" aria-expanded="false"></button></div>
 
 <div class="over" id="shop" role="dialog" aria-modal="true" aria-labelledby="coT" inert><div class="shade"></div>
   <div class="co" id="co"><div class="co-h"><b id="coT">สั่งซื้อ</b><ol class="co-steps" id="coSteps"><li>เลือกสินค้า</li><li>จ่ายเงิน</li><li>รับ Key</li></ol><button data-close class="co-x" aria-label="ปิด"><i class="bi bi-x-lg"></i></button></div>
@@ -125,9 +126,6 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data.js"></script>
-<script src="pages.js"></script>
-<script src="app.js"></script>
-<script src="checkout.js"></script>
+<script src="start.js" data-files="data.js pages.js app.js checkout.js"></script>
 </body>
 </html>

@@ -228,18 +228,13 @@ html{scroll-padding-top:124px}
 .sheet,.sbox{box-shadow:none}.sheet-h{border:0}.sheet-h button{width:44px;height:44px;border:0}#sheet{gap:0}.sheet-i,.sheet-i.on{background:none;border:0;padding:8px 0;min-height:52px;font-size:16px;color:var(--fg)}.sfield{border:0;color:var(--mut)}#results a:hover{background:var(--sec)}#results a>b{color:var(--fg)}
 
 /* เพลง */
-.fab{position:fixed;right:18px;bottom:18px;z-index:30;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--fg);color:var(--bg)}.disc{display:none}
-.eq{display:flex;align-items:center;gap:3px;height:20px}.eq u{width:3px;height:6px;border-radius:2px;background:currentColor}.playing .eq u{animation:bar .5s ease-in-out infinite alternate}.playing .eq u:nth-child(2){animation-delay:-.2s}.playing .eq u:nth-child(3){animation-delay:-.35s}.playing .eq u:nth-child(4){animation-delay:-.1s}
-.music{position:fixed;right:18px;bottom:86px;z-index:30;width:356px;max-width:calc(100vw - 24px);border-radius:16px;overflow:hidden;background:var(--menu);border:1px solid var(--bd2);visibility:hidden;opacity:0;transform:translateY(8px);transition:.2s}.music.show{visibility:visible;opacity:1;transform:none}
-.screen{height:200px;background:#000;color:#e6e6ea;display:grid;place-items:center;text-align:center;font-size:15px;position:relative}.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.screen .btn{margin-top:14px}
-.now{display:flex;align-items:center;gap:2px;padding:8px 8px 8px 16px}.now>div{flex:1}.now b{display:block;font-size:16px;font-weight:600;line-height:1.4}.now span{font-size:14px;color:var(--mut)}.now button{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-size:17px}.now button:hover{background:var(--sec)}#mPlay{font-size:24px}
-@keyframes bar{to{height:20px}}
+
 
 @media(max-width:1199px){.boxes{width:46%;height:300px}.boxes img:nth-child(3){margin-left:-108px}}
 @media(max-width:991px){.stat:nth-child(3){border-left:0;padding-left:0}.stat:nth-child(n+3){border-top:1px solid var(--bd)}.cats{grid-template-columns:1fr 1fr;gap:24px 14px}.grid{grid-template-columns:repeat(3,1fr)}.wide:not(:first-child){grid-column:auto}.picks{grid-template-columns:1fr}}
 @media(max-width:767px){.hero-in{padding:56px 20px 48px}.hero p{font-size:17px}.sec{margin-top:64px}.grid{grid-template-columns:1fr 1fr;gap:30px 12px}.wide:not(:first-child){grid-column:span 2}.p .pic{height:200px}.p h3{font-size:17px}#products .sec-h{flex-direction:column;align-items:stretch;gap:10px}
   .boxes{right:50%;transform:translateX(50%);width:310px;max-width:88%;height:230px;bottom:24px}.boxes img:nth-child(3){margin-left:-83px}
-  .fab{right:12px;bottom:12px}.music{right:12px;bottom:78px;width:260px}.foot-b{padding-right:70px}.stat{padding:18px 14px}.stat b{font-size:25px}}
+  .foot-b{padding-right:70px}.stat{padding:18px 14px}.stat b{font-size:25px}}
 @media(max-width:575px){.nav-in{gap:0}.acts{gap:0}.brand{margin:0}.info h4{font-size:19px}.hero-acts .btn{padding:0 10px}}
 @media(max-width:350px){.grid{grid-template-columns:1fr}.grid .p.p{grid-column:auto}}
 /* วัตถุ 3D สีม่วงหลังชื่อร้าน */
@@ -397,8 +392,13 @@ main[hidden]{display:none}#page{padding-bottom:40px;min-height:70vh}#page h1:foc
 .search-btn span{white-space:nowrap;overflow:hidden}.search-btn kbd{transition:opacity .2s}.scrolled .search-btn kbd{position:absolute;opacity:0}
 @media(max-width:350px){.scrolled .nav .brand{font-size:15px;gap:6px;margin-right:0}.scrolled .nav .logo{width:22px}.scrolled .nav .ibtn{width:34px}.scrolled .nav .acts .btn{padding-inline:8px}}
 
-/* ตัวเล่น YouTube สำรอง: 200x200 คือขนาดเล็กสุดที่ YouTube ยอม ไม่มีชื่อเพลง (มีไฟล์เพลงแล้วกล่องนี้ไม่ขึ้น) */
-.music,.music.show{width:200px;border-radius:14px}.screen{height:200px}#mClose{position:absolute;right:0;top:-44px;width:44px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--menu);border:1px solid var(--bd2)}.music{overflow:visible}.screen{border-radius:13px;overflow:hidden}
+/* เพลง: แคปซูลเล็กมุมขวาล่าง กดลำโพงแล้วแถบเสียงเลื่อนออก */
+.pill[hidden]{display:none}.pill{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;height:46px;border-radius:23px;color:var(--fg);background:var(--menu);border:1px solid var(--bd2);transition:border-color .4s,box-shadow .4s}.pill.playing{border-color:color-mix(in srgb,var(--acc) 65%,transparent);box-shadow:0 8px 26px -10px var(--acc)}
+.pill button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:19px;color:inherit}#fab{font-size:23px}.pill button:hover{color:var(--acc)}
+#vol{appearance:none;-webkit-appearance:none;width:0;height:44px;margin:0;padding:0;opacity:0;visibility:hidden;background:none;cursor:pointer;transition:width .35s cubic-bezier(.2,.9,.2,1),margin .35s,opacity .2s,visibility .35s}.open #vol{width:104px;margin:0 6px;opacity:1;visibility:visible}
+#vol::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--acc) var(--v),var(--bd2) 0)}#vol::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--acc) var(--v),var(--bd2) 0)}
+#vol::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:var(--fg)}#vol::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--fg)}
+@media(max-width:767px){.pill{right:12px;bottom:12px}}
 
 /* ===== สั่งซื้อและจ่ายเงิน: เวทีไฟสีตามกล่องที่ซื้อ ===== */
 #shop{z-index:45}.sr{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
@@ -429,4 +429,11 @@ main[hidden]{display:none}#page{padding-bottom:40px;min-height:70vh}#page h1:foc
 @media(max-width:420px){.co-more>div{grid-template-columns:1fr}}
 @media(max-width:350px){.nav .brand{font-size:15px;gap:5px;margin-right:0}.nav .logo{width:24px}.nav .ibtn{width:33px}.nav .acts .btn{padding-inline:8px}.nav-in{padding:0 10px}}
 .nav .brand{min-height:44px}
-@media(max-width:350px){#reviews .sec-h{flex-wrap:wrap;gap:0 16px}}
+@media(max-width:767px){.sec:not(#products)>.sec-h{flex-wrap:wrap;gap:0 16px}.sec-h .see{flex:none}}
+
+/* ===== ภาษา ===== */
+html.tr body{visibility:hidden}.lang{font:600 15px/1 var(--art)}.menu.langs{left:auto;right:0;width:170px}.langs button{display:block;width:100%;min-height:44px;padding:0 14px;border-radius:10px;text-align:left;font-size:16px}.langs button:hover{background:var(--sec)}.langs [aria-pressed=true]{font-weight:700;color:var(--acc)}
+@media(max-width:767px){#theme{display:none}}
+.acts .btn{flex:none}html:not([lang=th]) .search-btn kbd{display:none}
+@media(max-width:420px){.acts .drop:has(.notify){display:none}}
+@media(max-width:350px){.pick .hero-acts{flex-wrap:wrap}}

@@ -94,7 +94,7 @@ const send = async b => {
   try {
     const r = await api('/shop/buy-slip', { method: 'POST', body: JSON.stringify({ product_ids: cart, discord_id: user.discord_id, slip_image: await small(slip), promo_code: promo?.code }) }), d = await r.json();
     if (d.success) { keys(d); return show(); }
-    M.querySelector('.co-err').textContent = d.error || d.message || 'ตรวจสลิปไม่ผ่าน ติดต่อทีมงานใน Discord พร้อมสลิป'; toast(d.error || d.message || 'ตรวจสลิปไม่ผ่าน', true);
+    M.querySelector('.co-err').textContent = d.message || d.error || 'ตรวจสลิปไม่ผ่าน ติดต่อทีมงานใน Discord พร้อมสลิป'; toast(d.message || d.error || 'ตรวจสลิปไม่ผ่าน', true);
   } catch { // ไม่รู้ว่าระบบรับสลิปไปแล้วหรือยัง ห้ามชวนให้โอนซ้ำ
     M.querySelector('.co-err').innerHTML = 'การเชื่อมต่อหลุดระหว่างตรวจสลิป อย่าโอนซ้ำ <button data-co="history">เช็กประวัติการซื้อ</button> ก่อน ถ้าไม่มีคีย์ให้กดยืนยันอีกครั้งด้วยสลิปเดิม';
   } finally { busy = false; M.inert = false; b.innerHTML = label; M.querySelector('.co-err:not(:empty)')?.scrollIntoView({ block: 'center' }); }
@@ -120,7 +120,7 @@ const login = () => { if (cart.length && (step === 1 || step === 2)) SS('ix_new_
 const account = () => { head(0, 'บัญชีของฉัน'); $('co').style.cssText = tone({ tone: 'athenax' }); swapBox($('coBox'), 'img/logo-big.webp', '', 1);
   paint(`<div class="co-me">${user.avatar ? `<img src="${esc(user.avatar)}" alt="">` : `<span>${ic('person')}</span>`}<div><b>${esc(user.username)}</b><small>Discord ${esc(user.discord_id)}</small></div><button class="btn ghost" data-co="logout">${ic('box-arrow-right')}ออกจากระบบ</button></div><h3>ประวัติการซื้อ</h3><div id="coHist"><div class="co-wait"><span class="spin"></span></div></div>`); show(); history_(); };
 const history_ = async () => { const h = $('coHist'), me = ++run; try { const r = await api('/shop/history'); if (me !== run || !h.isConnected) return; if (r.status === 401) { h.innerHTML = '<p class="co-hint">การล็อกอินหมดอายุ</p><button class="key" data-co="again">Login อีกครั้ง</button>'; return; } if (!r.ok) throw 0; const l = await r.json();
-  h.innerHTML = l.length ? l.map(x => `<div class="co-item"><b>${esc(x.product_name)}</b><small>${esc(new Date(x.created_at).toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' }))}</small>${keyRows(x.key)}</div>`).join('') : '<p class="co-hint">ยังไม่มีประวัติการซื้อ</p>'; } catch { if (me === run && h.isConnected) h.innerHTML = '<p class="co-hint">โหลดประวัติไม่สำเร็จ</p><button class="btn ghost" data-co="history">ลองใหม่</button>'; } };
+  h.innerHTML = l.length ? l.map(x => `<div class="co-item"><b>${esc(x.product_name)}</b><small>${esc(new Date(x.created_at).toLocaleString({ en: 'en-GB', vi: 'vi-VN' }[document.documentElement.lang] || 'th-TH', { dateStyle: 'medium', timeStyle: 'short' }))}</small>${keyRows(x.key)}</div>`).join('') : '<p class="co-hint">ยังไม่มีประวัติการซื้อ</p>'; } catch { if (me === run && h.isConnected) h.innerHTML = '<p class="co-hint">โหลดประวัติไม่สำเร็จ</p><button class="btn ghost" data-co="history">ลองใหม่</button>'; } };
 const logout = async () => { try { await api('/auth/logout', { method: 'POST' }); } catch {} setUser(null); step = 0; IX.close(); toast('ออกจากระบบแล้ว'); };
 
 const acts = { retry: () => buy(M.dataset.ids.split(',').map(Number)), pay, back: () => { if (!busy) order(); }, send, uncode: () => { promo = null; bill(); }, logout, again: login, history: () => user && !busy && account(),
