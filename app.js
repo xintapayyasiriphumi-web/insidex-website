@@ -51,7 +51,7 @@ $('orders').innerHTML = twice(SHOP.reviews.map(r => `<div class="o" style="${ton
 let cat = '';
 const grid = f => {
   cat = f;
-  $('grid').innerHTML = SHOP.products.filter(p => !f || p.c === f).map(p => `<a style="${tone(p)}" class="p${p.wide ? ' wide' : ''}${p.file ? ' wall' : ''}${p.out ? ' out' : ''}" ${link(p)}>${p.tag ? `<span class="hot">${esc(p.tag)}</span>` : ''}${art(p)}<div class="p-b"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><b>${cost(p)}${p.per ? `<small>${esc(p.per)}</small>` : ''}${p.was ? `<s>${baht(p.was)}</s>` : ''}</b><div class="p-m"><span class="ct">${esc(p.c)}</span><u></u>${p.out ? 'สินค้าหมด' : p.free ? 'โหลดไปใช้ได้เลย' : p.h ? 'กดใช้งานได้ทันที' : p.file ? 'จ่ายแล้วโหลดได้ทันที' : p.self ? 'โหลดแล้วใส่คีย์เองได้เลย' : 'ลงให้ผ่าน Remote'}</div><span class="p-c">${p.out ? 'ถามสต็อก' : p.free ? 'โหลดฟรี' + ic('download') : 'สั่งซื้อ' + ic('arrow-right')}</span></div></a>`).join('');
+  $('grid').innerHTML = SHOP.products.filter(p => !f || p.c === f).map(p => `${p.file ? `<div style="${tone(p)}" class="pw wall wide">` : ''}<a style="${tone(p)}" class="p${p.wide && !p.file ? ' wide' : ''}${p.file ? ' wall' : ''}${p.out ? ' out' : ''}" ${link(p)}>${p.tag ? `<span class="hot">${esc(p.tag)}</span>` : ''}${art(p)}<div class="p-b"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><b>${cost(p)}${p.per ? `<small>${esc(p.per)}</small>` : ''}${p.was ? `<s>${baht(p.was)}</s>` : ''}</b><div class="p-m"><span class="ct">${esc(p.c)}</span><u></u>${p.out ? 'สินค้าหมด' : p.free ? 'โหลดไปใช้ได้เลย' : p.h ? 'กดใช้งานได้ทันที' : p.file ? 'จ่ายแล้วโหลดได้ทันที' : p.self ? 'โหลดแล้วใส่คีย์เองได้เลย' : 'ลงให้ผ่าน Remote'}</div><span class="p-c">${p.out ? 'ถามสต็อก' : p.free ? 'โหลดฟรี' + ic('download') : 'สั่งซื้อ' + ic('arrow-right')}</span></div></a>${p.file ? `<button class="zoom" data-zoom="${+p.id}" aria-label="ดูเต็มจอ ${esc(p.t)}"><span>${ic('arrows-fullscreen')}ดูเต็มจอ</span></button></div>` : ''}`).join('');
   all('button', $('chips')).forEach(b => { b.classList.toggle('on', b.dataset.f === f); b.setAttribute('aria-pressed', b.dataset.f === f); if (b.dataset.f === f) $('chips').scrollLeft = b.offsetLeft - $('chips').offsetLeft - 60; });   // จอแคบ: เลื่อนแท็บที่เลือกเข้ามาให้เห็น
 };
 const chips = () => $('chips').innerHTML = ['', ...new Set(SHOP.products.map(p => p.c))].map(c => `<button data-f="${esc(c)}">${esc(c || 'ทั้งหมด')}</button>`).join('');
@@ -128,7 +128,27 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-close],#drawer a,#results a,#drawer [data-login]')) close();
   if (!e.target.closest('.notify')) shut();
 });
-document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open('search'); } if (e.key === 'Escape') { close(); shut(); } });
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if ($('wall').classList.contains('show')) close(); open('search'); } if (e.key === 'Escape') { close(); shut(); } });
+// ===== ดูวอลเปเปอร์เต็มจอ =====
+// รูปใน img/wall/ เป็นภาพเดียวกว้าง 1276 สูง 540: คอม 16:9 อยู่ซ้าย 960px มือถือ 9:16 อยู่ขวา 304px ตรงนี้ตัดมาโชว์ทีละแบบ
+const wv = $('wall'), walls = () => SHOP.products.filter(p => p.file); let wAt = 0, wPh = false;
+const wDraw = dir => {
+  const l = walls(), p = l[wAt], f = document.createElement('div'), src = i => `img/box/${l[(i + l.length) % l.length].img}.webp`; wv.style.cssText = tone(p); wv.classList.toggle('ph', wPh);
+  f.className = 'wv-f'; f.innerHTML = `<img src="${esc(src(wAt))}" alt="${esc(p.t)}" draggable="false">`; $('wvPic').replaceChildren(f);
+  f.animate([{ opacity: 0, transform: dir ? `translateX(${dir * 60}px)` : 'scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  $('wvT').textContent = p.t; $('wvP').innerHTML = `${cost(p)}${p.was ? `<s>${baht(p.was)}</s>` : ''}`;
+  $('wvBuy').innerHTML = `<a class="key" ${link(p)}>${p.out ? 'ถามสต็อก' : 'สั่งซื้อ' + ic('arrow-right')}</a>`;
+  all('[data-wv]', wv).forEach(b => b.setAttribute('aria-pressed', (b.dataset.wv === 'ph') === wPh)); all('[data-go]', wv).forEach(b => b.hidden = l.length < 2);
+  new Image().src = src(wAt + 1); new Image().src = src(wAt - 1);
+};
+const wGo = d => { const n = walls().length; if (n < 2) return; wAt = (wAt + d + n) % n; wDraw(d); };
+document.addEventListener('click', e => { const z = e.target.closest('[data-zoom]'); if (!z) return; wAt = walls().findIndex(p => p.id === +z.dataset.zoom); if (wAt < 0) return; wPh = innerWidth < innerHeight; wv.classList.remove('bare'); wDraw(0); open('wall'); });
+all('[data-wv]', wv).forEach(b => b.onclick = () => { wPh = b.dataset.wv === 'ph'; wDraw(0); });
+all('[data-go]', wv).forEach(b => b.onclick = () => wGo(+b.dataset.go));
+document.addEventListener('keydown', e => { if (!wv.classList.contains('show')) return; wv.classList.remove('bare'); if (e.key === 'ArrowLeft') wGo(-1); if (e.key === 'ArrowRight') wGo(1); });
+// ปัดซ้ายขวาเปลี่ยนรูป แตะรูปเฉยๆ ซ่อนหรือโชว์ปุ่ม
+{ let x = null; const pic = $('wvPic'); pic.onpointerdown = e => { x = e.isPrimary && !e.button ? e.clientX : null; }; pic.onpointercancel = () => { x = null; };
+  pic.onpointerup = e => { if (x === null || !e.isPrimary) return; const d = e.clientX - x; x = null; Math.abs(d) > 45 ? wGo(d < 0 ? 1 : -1) : Math.abs(d) < 10 && wv.classList.toggle('bare'); }; }
 // เลื่อนลงแล้วเมนูหดเป็นแถบลอย กลับบนสุดแล้วขยาย (สองระยะกันกะพริบ)
 const shrink = () => { const c = document.body.classList; c.toggle('scrolled', scrollY > (c.contains('scrolled') ? 16 : 70)); };
 addEventListener('scroll', shrink, { passive: true }); shrink();

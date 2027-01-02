@@ -661,4 +661,12 @@ window.IX_LANG = {
   "ข้อมูลนี้ใช้ดูภาพรวมของร้านเท่านั้น และลบเมื่อเก่ากว่า 180 วัน": "This data is only used for shop statistics and is deleted after 180 days.",
   "อัปเดตล่าสุด มกราคม 2027": "Last updated January 2027",
   "ดูหลังบ้านร้าน": "Shop dashboard",
+  "ดูเต็มจอ": "Full screen",
+  "ดูเต็มจอ {a}": "Full screen {a}",
+  "ขนาดจอ": "Screen size",
+  "คอม": "PC",
+  "มือถือ": "Phone",
+  "รูปก่อนหน้า": "Previous picture",
+  "รูปถัดไป": "Next picture",
+  "รูปตัวอย่าง ไฟล์จริงคมชัด 4K": "Preview only. The real file is sharp 4K",
 };
