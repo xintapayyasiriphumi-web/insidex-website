@@ -1,7 +1,23 @@
 # Allowlist: upload only the public site. Anything new at the top level stays private by default.
 /*
 !/index.html
+!/app.js
+!/checkout.js
+!/data.js
+!/pages.js
+!/start.js
+!/theme.js
+!/style.css
+!/fonts.css
+!/icons.css
+!/audio/
+!/fonts/
+!/img/
+!/lang/
+!/vendor/
+# Previous home page's files: assets/ is used by the Toolbox and the shop API, css/ and js/ by tabs still open
 !/css/
 !/js/
 !/assets/
 !/_headers
+!/_redirects

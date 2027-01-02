@@ -1,34 +1,19 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" class="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07050f">
-
-<!-- ══ SEO ══ -->
-<title>INSIDEX — ร้านขาย FPS Setting, ReShade, Windows OS สำหรับเกมเมอร์</title>
-<meta name="description" content="ร้านขาย Boost FPS, Setting, ReShade Preset, Windows Gaming OS คุณภาพสูง ราคาเริ่มต้น ฿39 ลง Setup ให้โดยตรง Support 24/7 รองรับ FiveM, CS2, Valorant">
-<meta name="keywords" content="FPS setting, ReShade, Windows OS gaming, FiveM setting, CS2 setting, Valorant setting, เพิ่ม FPS, ลด lag, gaming setup, INSIDEX">
-<meta name="author" content="INSIDEX">
+<meta charset="utf-8">
+<title>INSIDEX | Setting เพิ่ม FPS, ReShade, Windows สำหรับเกมเมอร์</title>
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://insidex.online">
-<link rel="icon" type="image/png" href="assets/img/logo.png">
+<meta name="theme-color" content="#0c0c0e">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="img/logo.webp">
 <link rel="apple-touch-icon" href="assets/img/logo.png">
-
-<!-- ══ Open Graph / Twitter ══ -->
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://insidex.online">
-<meta property="og:title" content="INSIDEX — Premium Gaming Setup Store">
-<meta property="og:description" content="ร้านขาย Boost FPS, Setting, ReShade, Windows Gaming OS ลง Setup ให้โดยตรง ราคาเริ่มต้น ฿39">
+<meta name="description" content="INSIDEX ร้านขาย Setting เพิ่ม FPS ลดดีเลย์ ReShade และ Windows สำหรับเกมเมอร์ ทีมงานลงให้ถึงเครื่องผ่าน Remote">
+<link rel="canonical" href="https://insidex.online">
+<meta property="og:type" content="website"><meta property="og:url" content="https://insidex.online"><meta property="og:site_name" content="INSIDEX"><meta property="og:locale" content="th_TH">
+<meta property="og:title" content="INSIDEX | Setting เพิ่ม FPS, ReShade, Windows สำหรับเกมเมอร์">
+<meta property="og:description" content="ร้านขาย Setting เพิ่ม FPS ลดดีเลย์ ReShade และ Windows สำหรับเกมเมอร์ ทีมงานลงให้ถึงเครื่องผ่าน Remote">
 <meta property="og:image" content="https://insidex.online/assets/img/logo.png">
-<meta property="og:locale" content="th_TH">
-<meta property="og:site_name" content="INSIDEX">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:url" content="https://insidex.online">
-<meta name="twitter:title" content="INSIDEX — Premium Gaming Setup Store">
-<meta name="twitter:description" content="ร้านขาย Boost FPS, Setting, ReShade, Windows Gaming OS ลง Setup ให้โดยตรง ราคาเริ่มต้น ฿39">
-<meta name="twitter:image" content="https://insidex.online/assets/img/logo.png">
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -53,1119 +38,120 @@
   ]
 }
 </script>
-
-<!-- ══ Fonts ══ -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Kanit:ital,wght@0,500;0,600;0,700;1,600;1,700;1,800;1,900&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
-
-<!-- ══ Styles ══ -->
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/layout.css">
-<link rel="stylesheet" href="css/sections.css">
-<link rel="stylesheet" href="css/shop.css">
-<link rel="stylesheet" href="css/theme-halloween.css">
-<link rel="stylesheet" href="css/theme-christmas.css">
-<link rel="stylesheet" href="css/redesign.css">
-<link rel="stylesheet" href="css/brand.css">
-<link rel="stylesheet" href="css/minimal.css">
-<link rel="stylesheet" href="css/storefront.css">
-<link rel="stylesheet" href="css/blade.css">
-
-<!-- ══ Scripts (order matters: boot → main → i18n → shop → theme → discord) ══ -->
-<script src="js/boot.js"></script>
-<script src="js/main.js" defer></script>
-<script src="js/i18n.js" defer></script>
-<script src="js/vendor/qrcode.js" defer></script>
-<script src="js/shop.js" defer></script>
-<script src="js/blade.js" defer></script>
-<script src="js/theme.js" defer></script>
-<script src="js/discord.js" defer></script>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="icons.css">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
 </head>
 <body>
 
-<!-- ══ Icon sprite ══ -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <clipPath id="cut-card"><path d="M48.8,134.2 328.6,-60.0 225.8,150.8 -53.9,345.0z"/></clipPath><clipPath id="cut-wide"><path d="M-44.2,83.0 46.6,20.0 -73.9,267.0 -164.6,330.0z"/><path d="M64.4,45.0 215.6,-60.0 96.1,185.0 -55.1,290.0z"/><path d="M177.6,83.5 283.4,10.0 134.0,316.5 28.1,390.0z"/></clipPath>
-  <clipPath id="cut-pair"><path d="M322.4,-30 622.4,-30 320,590 20,590z"/><path d="M647.4,-30 717.4,-30 415,590 345,590z"/></clipPath>
-  <symbol id="blade-pair" viewBox="0 -30 700 620" overflow="visible"><polygon style="fill:var(--b1)" points="322.4,-30 622.4,-30 320,590 20,590"/><polygon style="fill:var(--b2)" points="647.4,-30 717.4,-30 415,590 345,590"/></symbol>
-  <symbol id="blade-card" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice"><polygon style="fill:var(--b1)" points="48.8,134.2 328.6,-60.0 225.8,150.8 -53.9,345.0"/><polygon style="fill:var(--b2)" points="205.5,25.5 328.6,-60.0 225.8,150.8 102.7,236.2"/></symbol>
-  <symbol id="blade-wide" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice"><polygon style="fill:var(--b1)" points="-44.2,83.0 46.6,20.0 -73.9,267.0 -164.6,330.0"/><polygon style="fill:var(--b2)" points="6.6,47.7 46.6,20.0 -73.9,267.0 -113.8,294.7"/><polygon style="fill:var(--b1)" points="64.4,45.0 215.6,-60.0 96.1,185.0 -55.1,290.0"/><polygon style="fill:var(--b2)" points="149.0,-13.8 215.6,-60.0 96.1,185.0 29.6,231.2"/><polygon style="fill:var(--b1)" points="177.6,83.5 283.4,10.0 134.0,316.5 28.1,390.0"/><polygon style="fill:var(--b2)" points="236.9,42.3 283.4,10.0 134.0,316.5 87.4,348.8"/></symbol>
-  <symbol id="i-discord" viewBox="0 0 127.14 96.36"><path fill="currentColor" d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></symbol>
-  <symbol id="i-cart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M2.5 3h2l2.4 12.1a2 2 0 0 0 2 1.6h8.1a2 2 0 0 0 2-1.6L21 8H6"/></g></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-  <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v2.4M12 19.6V22M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2 12h2.4M19.6 12H22M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></g></symbol>
-  <symbol id="i-palette" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.4-.3-.4-.5-.9-.5-1.4 0-1.1.9-2 2-2h2a4 4 0 0 0 4-4c0-5-4.5-9-9-9z"/><circle cx="7.5" cy="10.5" r="1.1"/><circle cx="12" cy="7.3" r="1.1"/><circle cx="16.5" cy="10.5" r="1.1"/></g></symbol>
-  <symbol id="i-gamepad" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="8" width="19" height="10" rx="4"/><path d="M7 11v4M5 13h4"/><circle cx="16" cy="11.3" r="1"/><circle cx="18.2" cy="13.5" r="1"/></g></symbol>
-  <symbol id="i-monitor" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></g></symbol>
-  <symbol id="i-monitor-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4M9 10.5l2 2 4-4"/></g></symbol>
-  <symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></g></symbol>
-  <symbol id="i-headset" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
-  <symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1"/></g></symbol>
-  <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></g></symbol>
-  <symbol id="i-message" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 4h16v12H8l-4 4V4z"/></symbol>
-  <symbol id="i-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/></g></symbol>
-  <symbol id="i-upload" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
-  <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></g></symbol>
-  <symbol id="i-alert" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
-  <symbol id="i-flame" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
-  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></symbol>
-  <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></g></symbol>
-  <symbol id="i-chev-l" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></symbol>
-  <symbol id="i-chev-r" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
-  <symbol id="i-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.2 8.2 0 004.79 1.53V6.77a4.85 4.85 0 01-1.02-.08z"/></symbol>
-  <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></symbol>
-  <symbol id="i-instagram" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></symbol>
-  <symbol id="i-youtube" viewBox="0 0 24 24"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
-</svg>
-
-<div class="page-bg" aria-hidden="true"></div>
-<div class="progress" id="progress" aria-hidden="true"></div>
-
-<!-- ══ TOP STRIP ══ -->
-
-<!-- ══ NAVBAR ══ -->
-<header class="nav" id="nav">
-  <div class="container nav-inner">
-    <a href="#top" class="brand" aria-label="INSIDEX — กลับด้านบน">
-      <img src="assets/img/logo.webp" alt="" width="30" height="30">
-      <span>INSIDEX</span>
-    </a>
-
-    <nav class="nav-links" aria-label="เมนูหลัก">
-      <a href="#shelf" class="nav-link" data-i18n="nav.products">สินค้า</a>
-      <a href="#products" class="nav-link" data-i18n="nav.shelf">หมวดหมู่</a>
-      <a href="#about" class="nav-link" data-i18n="nav.about">เกี่ยวกับ</a>
-      <a href="#showcase" class="nav-link">Showcase</a>
-      <a href="#reviews" class="nav-link" data-i18n="nav.reviews">รีวิว</a>
-      <a href="#faq" class="nav-link">FAQ</a>
-      <a href="#discord" class="nav-link" data-i18n="nav.community">ชุมชน</a>
-    </nav>
-
-    <form class="nav-search" role="search" data-shelf-search>
-      <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
-      <input type="search" data-i18n-ph="shelf.search" placeholder="ค้นหาสินค้า เช่น GOATX, Pack" aria-label="ค้นหาสินค้า" autocomplete="off">
-    </form>
-
-    <div class="nav-actions">
-      <div class="lang-picker" role="group" aria-label="ภาษา">
-        <button class="lang-btn" data-action="lang" data-lang="th" title="ภาษาไทย" aria-label="ภาษาไทย">
-          <svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#A51931"/><rect y="3.33" width="30" height="13.34" fill="#F4F5F8"/><rect y="6.67" width="30" height="6.66" fill="#2D2A4A"/></svg>
-        </button>
-        <button class="lang-btn" data-action="lang" data-lang="en" title="English" aria-label="English">
-          <svg viewBox="0 0 60 30"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"/><path d="M30,0 V30 M0,15 H60" stroke="#fff" stroke-width="10"/><path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"/></svg>
-        </button>
-        <button class="lang-btn" data-action="lang" data-lang="vi" title="Tiếng Việt" aria-label="Tiếng Việt">
-          <svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#DA251D"/><polygon points="15,4 16.41,8.06 20.71,8.15 17.28,10.74 18.53,14.85 15,12.4 11.47,14.85 12.72,10.74 9.29,8.15 13.59,8.06" fill="#FFFF00"/></svg>
-        </button>
+<header class="header" id="top">
+  <nav class="nav" aria-label="เมนูหลัก">
+    <div class="nav-in">
+      <a class="brand" href="#top"><span class="logo" aria-hidden="true"></span><span data-t="name"></span></a>
+      <span class="nav-div"></span>
+      <ul class="links" id="links"></ul>
+      <div class="acts">
+        <button class="search-btn" data-open="search"><i class="bi bi-search"></i><span>ค้นหาสินค้า</span><kbd>Ctrl K</kbd></button>
+        <button class="ibtn sm-only" data-open="search" aria-label="ค้นหาสินค้า"><i class="bi bi-search"></i></button>
+        <button class="ibtn" id="theme" aria-label="สลับโหมดมืด/สว่าง"><i class="bi bi-sun"></i></button>
+        <div class="drop">
+          <button class="ibtn lang" data-drop aria-expanded="false" aria-label="เลือกภาษา" id="lang"></button>
+          <div class="menu langs" role="group" aria-label="ภาษา"><button data-lang="th" lang="th">ไทย</button><button data-lang="en" lang="en">English</button><button data-lang="vi" lang="vi">Tiếng Việt</button></div>
+        </div>
+        <div class="drop">
+          <button class="ibtn" data-drop aria-expanded="false" aria-label="ประกาศจากร้าน"><i class="bi bi-bell"></i></button>
+          <div class="menu notify"><b>ประกาศจากร้าน</b><p><i class="bi bi-stars"></i>Setting รุ่น V2.5 มาแล้ว<a class="btn solid" href="#products">ดูสินค้า</a></p></div>
+        </div>
+        <button class="btn ghost lg-only" data-login><i class="bi bi-discord"></i>Login</button>
+        <a class="btn solid lg-only" data-h="buy">ซื้อสินค้า</a>
+        <button class="ibtn sm-only" data-open="drawer" aria-label="เปิดเมนู"><i class="bi bi-list"></i></button>
       </div>
-
-      <a href="https://cozy-healing-production-ee02.up.railway.app/auth/discord" class="btn btn-outline btn-sm" id="loginBtn" aria-label="Login Discord">
-        <svg class="i"><use href="#i-discord"/></svg>
-        <span data-i18n="nav.login">Login Discord</span>
-      </a>
-
-      <button class="btn btn-primary btn-sm nav-shop btn-shine" type="button" data-action="buy" aria-label="ซื้อสินค้า">
-        <svg class="i"><use href="#i-cart"/></svg><span data-i18n="hero.buy">ซื้อสินค้า</span>
-      </button>
-
-      <button class="user-chip" id="userBar" data-action="open-modal" data-target="modalUser" hidden>
-        <img id="navAvatar" alt="" width="30" height="30" hidden>
-        <span class="user-name" id="navUsername">—</span>
-        <span class="user-role" id="navBadge">MEMBER</span>
-      </button>
-
-      <button class="nav-burger" id="navHam" data-action="menu-toggle" aria-label="เมนู" aria-expanded="false" aria-controls="mobMenu">
-        <span></span><span></span>
-      </button>
     </div>
-  </div>
+  </nav>
+  <div class="ticker" role="region" aria-label="ประกาศจากร้าน"><div class="ticker-in">
+    <div class="ticker-view"><div class="marq" id="ticker"></div></div>
+  </div></div>
 </header>
 
-<!-- Mobile menu -->
-<div class="mob-menu" id="mobMenu">
-  <nav class="mob-links" aria-label="เมนูมือถือ">
-    <a href="#shelf" data-action="menu-close" data-i18n="nav.products">สินค้า</a>
-    <a href="#products" data-action="menu-close" data-i18n="nav.shelf">หมวดหมู่</a>
-    <a href="#about" data-action="menu-close" data-i18n="nav.about">เกี่ยวกับ</a>
-    <a href="#showcase" data-action="menu-close">Showcase</a>
-    <a href="#reviews" data-action="menu-close" data-i18n="nav.reviews">รีวิว</a>
-    <a href="#faq" data-action="menu-close">FAQ</a>
-    <a href="#discord" data-action="menu-close" data-i18n="nav.community">ชุมชน</a>
-  </nav>
-</div>
+<main id="home">
+  <section class="hero" id="hero" aria-label="สินค้าเด่น">
+    <div class="wrap hero-g">
+      <div class="hero-in">
+        <h1 data-t="name"></h1>
+        <p data-t="desc"></p>
+        <div class="hero-acts"><a class="key" id="heroBuy"></a><a class="key dark" data-h="discord"><i class="bi bi-discord"></i>เข้า Discord</a></div>
+      </div>
+      <div class="stand"><span class="mark" aria-hidden="true"></span><span class="pod" aria-hidden="true"></span><div id="showBox"></div></div>
+      <div class="tabs" id="tabs" role="group" aria-label="เลือกสินค้าเด่น"></div>
+    </div>
+  </section>
 
-<main>
+  <div class="wrap">
+    <section class="stats" id="stats" aria-label="สถิติร้าน"></section>
 
-<!-- ══ HERO ══
-     Four products, one at a time (js/blade.js). The blades stand still and only change colour; the box
-     drops in and a light runs up the blades behind it. Prices here are the regular ones: js/shop.js heroPrices puts in the
-     live price, promo end date and sold-out state from GET /products. -->
-<section class="bl-hero" id="top" aria-label="สินค้าแนะนำ">
-  <div class="bl-stage" id="blStage" data-blade="goat">
-    <svg class="bl-blades" viewBox="0 0 860 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><polygon style="fill:var(--b1)" points="172.2,326.5 368.7,190.0 108.5,723.5 -88.0,860.0"/><polygon style="fill:var(--b2)" points="282.2,250.1 368.7,190.0 108.5,723.5 22.0,783.6"/><polygon style="fill:var(--b1)" points="449.3,86.2 789.5,-150.0 480.5,483.8 140.2,720.0"/><polygon style="fill:var(--b2)" points="639.8,-46.1 789.5,-150.0 480.5,483.8 330.8,587.7"/><polygon style="fill:var(--b1)" points="654.7,208.5 911.8,30.0 574.5,721.5 317.5,900.0"/><polygon style="fill:var(--b2)" points="798.7,108.5 911.8,30.0 574.5,721.5 461.4,800.0"/><defs><clipPath id="blCut1"><path d="M172.2,326.5 368.7,190.0 108.5,723.5 -88.0,860.0z"/></clipPath><clipPath id="blCut2"><path d="M449.3,86.2 789.5,-150.0 480.5,483.8 140.2,720.0z"/></clipPath><clipPath id="blCut3"><path d="M654.7,208.5 911.8,30.0 574.5,721.5 317.5,900.0z"/></clipPath></defs><g class="bl-light" clip-path="url(#blCut1)"><path style="--dx:354px;--dy:-727px" d="M-88.0,860.0 108.5,723.5 101.5,737.9 -95.0,874.4zM-104.7,894.2 91.8,757.7 20.8,903.3 -175.7,1039.8z"/></g><g class="bl-light" clip-path="url(#blCut2)"><path style="--dx:403px;--dy:-827px" d="M140.2,720.0 480.5,483.8 473.5,498.2 133.2,734.4zM123.5,754.2 463.8,518.0 392.8,663.6 52.5,899.8z"/></g><g class="bl-light" clip-path="url(#blCut3)"><path style="--dx:431px;--dy:-885px" d="M317.5,900.0 574.5,721.5 567.5,735.9 310.5,914.4zM300.8,934.2 557.8,755.7 486.8,901.3 229.8,1079.8z"/></g></svg>
-    <div class="container bl-h1-row"><h1 class="bl-h1" data-i18n-html="hero.title"><span class="big">เพิ่ม FPS</span> <span class="big">ลดดีเลย์</span> <span class="sub">Setting สำหรับคอมเล่นเกม</span></h1></div>
-      <div class="bl-scene is-on is-in" id="blScene0" role="tabpanel" aria-labelledby="blTab0" data-blade="goat">
-        <div class="bl-copy">
-          <p class="bl-name">GOATX V2.5</p>
-          <p class="bl-price"><span data-price-of="5">฿648</span><small data-until-of="5"></small></p>
-          <div class="bl-cta">
-            <button class="btn btn-primary btn-lg" type="button" data-action="buy" data-pick="5" data-buy-of="5"><span data-i18n="btn.order">สั่งซื้อ</span></button>
-          </div>
+    <section class="sec" id="categories">
+      <div class="sec-h"><div><h2>หมวดหมู่แนะนำ</h2></div><a class="see" href="#products">ดูทั้งหมด<i class="bi bi-arrow-right"></i></a></div>
+      <div class="cats" id="cats"></div>
+    </section>
+
+    <section class="sec" id="reviews">
+      <div class="sec-h"><div><h2>เสียงจากลูกค้า</h2></div><a class="see" data-h="discord">รีวิวทั้งหมดใน Discord<i class="bi bi-arrow-right"></i></a></div>
+      <div class="orders"><div class="marq" id="orders"></div></div>
+    </section>
+
+    <section class="sec" id="products">
+      <div class="sec-h"><div><h2>สินค้าทั้งหมด</h2></div><div class="chips" id="chips"></div></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section class="sec faq" id="faq">
+      <div class="ask" id="ask">
+        <div class="ask-l">
+          <h2>คำถามที่พบบ่อย</h2>
+          <div class="ask-s" aria-hidden="true"><span class="ask-p"></span><div id="askBox"></div></div>
+          <a class="key" data-h="discord"><i class="bi bi-discord"></i>ถามทีมงานใน Discord</a>
         </div>
-        <img class="bl-box" fetchpriority="high" src="assets/img/box/hero-goatx.webp" alt="กล่อง GOATX V2.5" width="897" height="1202" decoding="async">
+        <div id="faqs"></div>
       </div>
-      <div class="bl-scene" id="blScene1" role="tabpanel" aria-labelledby="blTab1" data-blade="athenax" inert>
-        <div class="bl-copy">
-          <p class="bl-name">ATHENAX</p>
-          <p class="bl-price"><span data-price-of="13">฿479</span><small data-until-of="13"></small></p>
-          <div class="bl-cta">
-            <button class="btn btn-primary btn-lg" type="button" data-action="buy" data-pick="13" data-buy-of="13"><span data-i18n="btn.order">สั่งซื้อ</span></button>
-          </div>
-        </div>
-        <img class="bl-box" data-src="assets/img/box/hero-athenax.webp" alt="กล่อง ATHENAX" width="924" height="1240" decoding="async">
-      </div>
-      <div class="bl-scene" id="blScene2" role="tabpanel" aria-labelledby="blTab2" data-blade="max" inert>
-        <div class="bl-copy">
-          <p class="bl-name">MAX&nbsp;PACK V2.5</p>
-          <p class="bl-price"><span data-price-of="8">฿1,708</span><small data-until-of="8"></small></p>
-          <div class="bl-cta">
-            <button class="btn btn-primary btn-lg" type="button" data-action="buy" data-pick="8" data-buy-of="8"><span data-i18n="btn.order">สั่งซื้อ</span></button>
-          </div>
-        </div>
-        <img class="bl-box" data-src="assets/img/box/hero-max.webp" alt="กล่อง MAX PACK V2.5" width="861" height="1240" decoding="async">
-      </div>
-      <div class="bl-scene" id="blScene3" role="tabpanel" aria-labelledby="blTab3" data-blade="plus" inert>
-        <div class="bl-copy">
-          <p class="bl-name">ULTIMATEX PLUS</p>
-          <p class="bl-price"><span data-price-of="2">฿629</span><small data-until-of="2"></small></p>
-          <div class="bl-cta">
-            <button class="btn btn-primary btn-lg" type="button" data-action="buy" data-pick="2" data-buy-of="2"><span data-i18n="btn.order">สั่งซื้อ</span></button>
-          </div>
-        </div>
-        <img class="bl-box" data-src="assets/img/box/hero-plus.webp" alt="กล่อง ULTIMATEX PLUS" width="384" height="514" decoding="async">
-      </div>
+    </section>
   </div>
-  <div class="container bl-tabs" id="blTabs" role="tablist" aria-label="เลือกสินค้า">
-      <button class="bl-tab" type="button" role="tab" id="blTab0" aria-controls="blScene0" aria-selected="true"><img src="assets/img/box/goatx-v2-5.webp" alt="" width="48" height="64" decoding="async"><span><b>GOATX V2.5</b><span class="bl-tab-price" data-price-now="5">฿648</span></span></button>
-      <button class="bl-tab" type="button" role="tab" id="blTab1" aria-controls="blScene1" aria-selected="false" tabindex="-1"><img src="assets/img/box/athenax.webp" alt="" width="48" height="64" decoding="async"><span><b>ATHENAX</b><span class="bl-tab-price" data-price-now="13">฿479</span></span></button>
-      <button class="bl-tab" type="button" role="tab" id="blTab2" aria-controls="blScene2" aria-selected="false" tabindex="-1"><img src="assets/img/box/max-pack-v2-5.webp" alt="" width="48" height="64" decoding="async"><span><b>MAX PACK</b><span class="bl-tab-price" data-price-now="8">฿1,708</span></span></button>
-      <button class="bl-tab" type="button" role="tab" id="blTab3" aria-controls="blScene3" aria-selected="false" tabindex="-1"><img src="assets/img/box/ultimatex-plus.webp" alt="" width="48" height="64" decoding="async"><span><b>PLUS</b><span class="bl-tab-price" data-price-now="2">฿629</span></span></button>
-  </div>
-</section>
-
-<!-- ══ PRODUCT SHELF ══
-     Cards come from GET /products (js/shop.js renderShelf) so names, images and prices always
-     match the shop. The cards below are a copy, at regular prices, for when the API is slow or down. -->
-<section class="bl-seam" id="shelf">
-  <div class="container">
-    <div class="shelf-head">
-      <h2 class="section-title" data-i18n="bl.shelfTitle">เลือกตัวที่ใช่</h2>
-      <div class="bl-tools">
-        <form class="shelf-search" role="search" data-shelf-search>
-          <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
-          <input type="search" data-i18n-ph="shelf.search" placeholder="ค้นหาสินค้า เช่น GOATX, Pack" aria-label="ค้นหาสินค้า" autocomplete="off">
-        </form>
-        <div class="bl-filter" role="group" aria-label="กรองสินค้า">
-          <button type="button" data-action="shelf-filter" data-filter="all" aria-pressed="true" data-i18n="bl.all">ทั้งหมด</button>
-          <button type="button" data-action="shelf-filter" data-filter="setting" aria-pressed="false">Setting</button>
-          <button type="button" data-action="shelf-filter" data-filter="pack" aria-pressed="false">Pack</button>
-        </div>
-      </div>
-    </div>
-
-    <div id="shelf-groups">
-      <div class="shelf-row" data-type="pack">
-        <h3 class="shelf-group-title"><span class="shelf-row-name" data-i18n="shelf.pack">Pack V2.5</span> <span class="shelf-row-sub" data-i18n="shelf.packSub">รวมหลายตัว คุ้มกว่า</span></h3>
-        <div class="shelf-grid">
-        <button class="shelf-item" type="button" data-action="buy" data-pick="8" data-blade="max" data-q="max pack → v2.5 max pack v2.5 goatx + ultimatex + ultimatex plus v2.5 ครบ 3 ตัวฮิต ! goatx + ultimatex + plus รุ่น v2.5 ครบ 3 ตัว">
-          <span class="shelf-img"><svg class="bl-cut is-narrow" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-card"/><g class="bl-light" clip-path="url(#cut-card)"><path style="--dx:136px;--dy:-279px" d="M-53.9,345.0 225.8,150.8 223.3,155.8 -56.4,350.0zM-59.9,357.2 219.8,163.0 195.0,214.1 -84.7,408.3z"/></g></svg><svg class="bl-cut is-wide" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-wide"/><g class="bl-light" clip-path="url(#cut-wide)"><path style="--dx:146px;--dy:-300px" d="M-164.6,330.0 -73.9,267.0 -75.8,270.9 -166.5,333.9zM-169.2,339.5 -78.5,276.5 -97.8,316.0 -188.5,379.0z"/><path style="--dx:145px;--dy:-298px" d="M-55.1,290.0 96.1,185.0 94.2,188.9 -57.0,293.9zM-59.7,299.5 91.5,194.5 72.2,234.0 -79.0,339.0z"/><path style="--dx:175px;--dy:-359px" d="M28.1,390.0 134.0,316.5 132.1,320.4 26.2,393.9zM23.5,399.5 129.4,326.0 110.1,365.5 4.2,439.0z"/></g></svg><img class="shelf-box" src="assets/img/box/max-pack-v2-5.webp" alt="" loading="lazy" decoding="async"><span class="shelf-badge is-hot">HOT</span></span>
-          <span class="shelf-label">Max Pack v2.5</span>
-          <span class="shelf-desc" data-i18n="blurb.8">GOATX + ULTIMATEX + PLUS รุ่น V2.5 ครบ&nbsp;3&nbsp;ตัว</span>
-          <span class="shelf-foot"><span class="shelf-price">฿1,708</span><span class="btn btn-primary btn-sm shelf-buy"><span data-i18n="btn.order">สั่งซื้อ</span></span></span>
-        </button>
-        <button class="shelf-item" type="button" data-action="buy" data-pick="9" data-blade="chrome" data-q="goat pack → v2.5 goat pack v2.5 goatx + ultimatex v2.5 goatx + ultimatex รุ่น v2.5">
-          <span class="shelf-img"><svg class="bl-cut is-narrow" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-card"/><g class="bl-light" clip-path="url(#cut-card)"><path style="--dx:136px;--dy:-279px" d="M-53.9,345.0 225.8,150.8 223.3,155.8 -56.4,350.0zM-59.9,357.2 219.8,163.0 195.0,214.1 -84.7,408.3z"/></g></svg><svg class="bl-cut is-wide" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-wide"/><g class="bl-light" clip-path="url(#cut-wide)"><path style="--dx:146px;--dy:-300px" d="M-164.6,330.0 -73.9,267.0 -75.8,270.9 -166.5,333.9zM-169.2,339.5 -78.5,276.5 -97.8,316.0 -188.5,379.0z"/><path style="--dx:145px;--dy:-298px" d="M-55.1,290.0 96.1,185.0 94.2,188.9 -57.0,293.9zM-59.7,299.5 91.5,194.5 72.2,234.0 -79.0,339.0z"/><path style="--dx:175px;--dy:-359px" d="M28.1,390.0 134.0,316.5 132.1,320.4 26.2,393.9zM23.5,399.5 129.4,326.0 110.1,365.5 4.2,439.0z"/></g></svg><img class="shelf-box" src="assets/img/box/goat-pack-v2-5.webp" alt="" loading="lazy" decoding="async"></span>
-          <span class="shelf-label">Goat Pack v2.5</span>
-          <span class="shelf-desc" data-i18n="blurb.9">GOATX + ULTIMATEX รุ่น V2.5</span>
-          <span class="shelf-foot"><span class="shelf-price">฿1,267</span><span class="btn btn-primary btn-sm shelf-buy"><span data-i18n="btn.order">สั่งซื้อ</span></span></span>
-        </button>
-        <button class="shelf-item" type="button" data-action="buy" data-pick="10" data-blade="copper" data-q="elite pack → v2.5 elite pack v2.5 ultimatex + ultimatex plus v2.5 ultimatex + plus รุ่น v2.5">
-          <span class="shelf-img"><svg class="bl-cut is-narrow" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-card"/><g class="bl-light" clip-path="url(#cut-card)"><path style="--dx:136px;--dy:-279px" d="M-53.9,345.0 225.8,150.8 223.3,155.8 -56.4,350.0zM-59.9,357.2 219.8,163.0 195.0,214.1 -84.7,408.3z"/></g></svg><svg class="bl-cut is-wide" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-wide"/><g class="bl-light" clip-path="url(#cut-wide)"><path style="--dx:146px;--dy:-300px" d="M-164.6,330.0 -73.9,267.0 -75.8,270.9 -166.5,333.9zM-169.2,339.5 -78.5,276.5 -97.8,316.0 -188.5,379.0z"/><path style="--dx:145px;--dy:-298px" d="M-55.1,290.0 96.1,185.0 94.2,188.9 -57.0,293.9zM-59.7,299.5 91.5,194.5 72.2,234.0 -79.0,339.0z"/><path style="--dx:175px;--dy:-359px" d="M28.1,390.0 134.0,316.5 132.1,320.4 26.2,393.9zM23.5,399.5 129.4,326.0 110.1,365.5 4.2,439.0z"/></g></svg><img class="shelf-box" src="assets/img/box/elite-pack-v2-5.webp" alt="" loading="lazy" decoding="async"></span>
-          <span class="shelf-label">Elite Pack v2.5</span>
-          <span class="shelf-desc" data-i18n="blurb.10">ULTIMATEX + PLUS รุ่น V2.5</span>
-          <span class="shelf-foot"><span class="shelf-price">฿1,298</span><span class="btn btn-primary btn-sm shelf-buy"><span data-i18n="btn.order">สั่งซื้อ</span></span></span>
-        </button></div>
-      </div>
-      <div class="shelf-row" data-type="setting">
-        <h3 class="shelf-group-title"><span class="shelf-row-name" data-i18n="shelf.setting">Setting รายตัว</span> <span class="shelf-row-sub" data-i18n="shelf.settingSub">เลือกตัวที่ใช่สำหรับเครื่องคุณ</span></h3>
-        <div class="shelf-grid">
-        <button class="shelf-item" type="button" data-action="buy" data-pick="5" data-blade="goat" data-q="goatx v2.5 goatx v2.5 goatx setting v2.5 — 40 tweaks ทำมาเพื่อ fivem โดยเฉพาะ">
-          <span class="shelf-img"><svg class="bl-cut is-narrow" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-card"/><g class="bl-light" clip-path="url(#cut-card)"><path style="--dx:136px;--dy:-279px" d="M-53.9,345.0 225.8,150.8 223.3,155.8 -56.4,350.0zM-59.9,357.2 219.8,163.0 195.0,214.1 -84.7,408.3z"/></g></svg><svg class="bl-cut is-wide" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-wide"/><g class="bl-light" clip-path="url(#cut-wide)"><path style="--dx:146px;--dy:-300px" d="M-164.6,330.0 -73.9,267.0 -75.8,270.9 -166.5,333.9zM-169.2,339.5 -78.5,276.5 -97.8,316.0 -188.5,379.0z"/><path style="--dx:145px;--dy:-298px" d="M-55.1,290.0 96.1,185.0 94.2,188.9 -57.0,293.9zM-59.7,299.5 91.5,194.5 72.2,234.0 -79.0,339.0z"/><path style="--dx:175px;--dy:-359px" d="M28.1,390.0 134.0,316.5 132.1,320.4 26.2,393.9zM23.5,399.5 129.4,326.0 110.1,365.5 4.2,439.0z"/></g></svg><img class="shelf-box" src="assets/img/box/goatx-v2-5.webp" alt="" loading="lazy" decoding="async"></span>
-          <span class="shelf-label">GOATX V2.5</span>
-          <span class="shelf-desc" data-i18n="blurb.5">ทำมาเพื่อ FiveM โดยเฉพาะ</span>
-          <span class="shelf-foot"><span class="shelf-price">฿648</span><span class="btn btn-primary btn-sm shelf-buy"><span data-i18n="btn.order">สั่งซื้อ</span></span></span>
-        </button>
-        <button class="shelf-item" type="button" data-action="buy" data-pick="7" data-blade="shx" data-q="shx v2.5 shx v2.5 shx setting v2.5 เน้นเน็ตและปิง">
-          <span class="shelf-img"><svg class="bl-cut is-narrow" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-card"/><g class="bl-light" clip-path="url(#cut-card)"><path style="--dx:136px;--dy:-279px" d="M-53.9,345.0 225.8,150.8 223.3,155.8 -56.4,350.0zM-59.9,357.2 219.8,163.0 195.0,214.1 -84.7,408.3z"/></g></svg><svg class="bl-cut is-wide" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-wide"/><g class="bl-light" clip-path="url(#cut-wide)"><path style="--dx:146px;--dy:-300px" d="M-164.6,330.0 -73.9,267.0 -75.8,270.9 -166.5,333.9zM-169.2,339.5 -78.5,276.5 -97.8,316.0 -188.5,379.0z"/><path style="--dx:145px;--dy:-298px" d="M-55.1,290.0 96.1,185.0 94.2,188.9 -57.0,293.9zM-59.7,299.5 91.5,194.5 72.2,234.0 -79.0,339.0z"/><path style="--dx:175px;--dy:-359px" d="M28.1,390.0 134.0,316.5 132.1,320.4 26.2,393.9zM23.5,399.5 129.4,326.0 110.1,365.5 4.2,439.0z"/></g></svg><img class="shelf-box" src="assets/img/box/shx-v2-5.webp" alt="" loading="lazy" decoding="async"></span>
-          <span class="shelf-label">SHX V2.5</span>
-          <span class="shelf-desc" data-i18n="blurb.7">เน้นเน็ตและปิง</span>
-          <span class="shelf-foot"><span class="shelf-price">฿488</span><span class="btn btn-primary btn-sm shelf-buy"><span data-i18n="btn.order">สั่งซื้อ</span></span></span>
-        </button>
-        <button class="shelf-item" type="button" data-action="buy" data-pick="2" data-blade="plus" data-q="ultimatexxplus ultimatex plus the best duo setting of insidex เน้นเมาส์และภาพที่ลื่นขึ้น">
-          <span class="shelf-img"><svg class="bl-cut is-narrow" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-card"/><g class="bl-light" clip-path="url(#cut-card)"><path style="--dx:136px;--dy:-279px" d="M-53.9,345.0 225.8,150.8 223.3,155.8 -56.4,350.0zM-59.9,357.2 219.8,163.0 195.0,214.1 -84.7,408.3z"/></g></svg><svg class="bl-cut is-wide" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-wide"/><g class="bl-light" clip-path="url(#cut-wide)"><path style="--dx:146px;--dy:-300px" d="M-164.6,330.0 -73.9,267.0 -75.8,270.9 -166.5,333.9zM-169.2,339.5 -78.5,276.5 -97.8,316.0 -188.5,379.0z"/><path style="--dx:145px;--dy:-298px" d="M-55.1,290.0 96.1,185.0 94.2,188.9 -57.0,293.9zM-59.7,299.5 91.5,194.5 72.2,234.0 -79.0,339.0z"/><path style="--dx:175px;--dy:-359px" d="M28.1,390.0 134.0,316.5 132.1,320.4 26.2,393.9zM23.5,399.5 129.4,326.0 110.1,365.5 4.2,439.0z"/></g></svg><img class="shelf-box" src="assets/img/box/ultimatex-plus.webp" alt="" loading="lazy" decoding="async"></span>
-          <span class="shelf-label">ULTIMATEX PLUS</span>
-          <span class="shelf-desc" data-i18n="blurb.2">เน้นเมาส์และภาพที่ลื่นขึ้น</span>
-          <span class="shelf-foot"><span class="shelf-price">฿629</span><span class="btn btn-primary btn-sm shelf-buy"><span data-i18n="btn.order">สั่งซื้อ</span></span></span>
-        </button>
-        <button class="shelf-item" type="button" data-action="buy" data-pick="3" data-blade="ultimate" data-q="ultimatex ultimatex the best setting of the year เน้นให้ windows เบาขึ้น">
-          <span class="shelf-img"><svg class="bl-cut is-narrow" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-card"/><g class="bl-light" clip-path="url(#cut-card)"><path style="--dx:136px;--dy:-279px" d="M-53.9,345.0 225.8,150.8 223.3,155.8 -56.4,350.0zM-59.9,357.2 219.8,163.0 195.0,214.1 -84.7,408.3z"/></g></svg><svg class="bl-cut is-wide" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-wide"/><g class="bl-light" clip-path="url(#cut-wide)"><path style="--dx:146px;--dy:-300px" d="M-164.6,330.0 -73.9,267.0 -75.8,270.9 -166.5,333.9zM-169.2,339.5 -78.5,276.5 -97.8,316.0 -188.5,379.0z"/><path style="--dx:145px;--dy:-298px" d="M-55.1,290.0 96.1,185.0 94.2,188.9 -57.0,293.9zM-59.7,299.5 91.5,194.5 72.2,234.0 -79.0,339.0z"/><path style="--dx:175px;--dy:-359px" d="M28.1,390.0 134.0,316.5 132.1,320.4 26.2,393.9zM23.5,399.5 129.4,326.0 110.1,365.5 4.2,439.0z"/></g></svg><img class="shelf-box" src="assets/img/box/ultimatex.webp" alt="" loading="lazy" decoding="async"></span>
-          <span class="shelf-label">ULTIMATEX</span>
-          <span class="shelf-desc" data-i18n="blurb.3">เน้นให้ Windows เบาขึ้น</span>
-          <span class="shelf-foot"><span class="shelf-price">฿399</span><span class="btn btn-primary btn-sm shelf-buy"><span data-i18n="btn.order">สั่งซื้อ</span></span></span>
-        </button>
-        <button class="shelf-item" type="button" data-action="buy" data-pick="12" data-blade="net" data-q="internet x internet x best internet setting by.insidex setting สำหรับเน็ตโดยเฉพาะ">
-          <span class="shelf-img"><svg class="bl-cut is-narrow" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-card"/><g class="bl-light" clip-path="url(#cut-card)"><path style="--dx:136px;--dy:-279px" d="M-53.9,345.0 225.8,150.8 223.3,155.8 -56.4,350.0zM-59.9,357.2 219.8,163.0 195.0,214.1 -84.7,408.3z"/></g></svg><svg class="bl-cut is-wide" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-wide"/><g class="bl-light" clip-path="url(#cut-wide)"><path style="--dx:146px;--dy:-300px" d="M-164.6,330.0 -73.9,267.0 -75.8,270.9 -166.5,333.9zM-169.2,339.5 -78.5,276.5 -97.8,316.0 -188.5,379.0z"/><path style="--dx:145px;--dy:-298px" d="M-55.1,290.0 96.1,185.0 94.2,188.9 -57.0,293.9zM-59.7,299.5 91.5,194.5 72.2,234.0 -79.0,339.0z"/><path style="--dx:175px;--dy:-359px" d="M28.1,390.0 134.0,316.5 132.1,320.4 26.2,393.9zM23.5,399.5 129.4,326.0 110.1,365.5 4.2,439.0z"/></g></svg><img class="shelf-box" src="assets/img/box/internet-x.webp" alt="" loading="lazy" decoding="async"></span>
-          <span class="shelf-label">Internet X</span>
-          <span class="shelf-desc" data-i18n="blurb.12">Setting สำหรับเน็ตโดยเฉพาะ</span>
-          <span class="shelf-foot"><span class="shelf-price">฿179</span><span class="btn btn-primary btn-sm shelf-buy"><span data-i18n="btn.order">สั่งซื้อ</span></span></span>
-        </button>
-        <button class="shelf-item" type="button" data-action="buy" data-pick="13" data-blade="athenax" data-q="athenax athenax control center — weapon control + tuning performance โปรแกรมปรับแต่ง 28 ค่า">
-          <span class="shelf-img"><svg class="bl-cut is-narrow" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-card"/><g class="bl-light" clip-path="url(#cut-card)"><path style="--dx:136px;--dy:-279px" d="M-53.9,345.0 225.8,150.8 223.3,155.8 -56.4,350.0zM-59.9,357.2 219.8,163.0 195.0,214.1 -84.7,408.3z"/></g></svg><svg class="bl-cut is-wide" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-wide"/><g class="bl-light" clip-path="url(#cut-wide)"><path style="--dx:146px;--dy:-300px" d="M-164.6,330.0 -73.9,267.0 -75.8,270.9 -166.5,333.9zM-169.2,339.5 -78.5,276.5 -97.8,316.0 -188.5,379.0z"/><path style="--dx:145px;--dy:-298px" d="M-55.1,290.0 96.1,185.0 94.2,188.9 -57.0,293.9zM-59.7,299.5 91.5,194.5 72.2,234.0 -79.0,339.0z"/><path style="--dx:175px;--dy:-359px" d="M28.1,390.0 134.0,316.5 132.1,320.4 26.2,393.9zM23.5,399.5 129.4,326.0 110.1,365.5 4.2,439.0z"/></g></svg><img class="shelf-box" src="assets/img/box/athenax.webp" alt="" loading="lazy" decoding="async"></span>
-          <span class="shelf-label">ATHENAX</span>
-          <span class="shelf-desc" data-i18n="blurb.13">โปรแกรมปรับแต่ง 28 ค่า</span>
-          <span class="shelf-foot"><span class="shelf-price">฿479</span><span class="btn btn-primary btn-sm shelf-buy"><span data-i18n="btn.order">สั่งซื้อ</span></span></span>
-        </button>
-        <button class="shelf-item" type="button" data-action="buy" data-pick="11" data-blade="max" data-q="supportx supportx บริการ remote ลง setting + os + ดูแลเครื่องครบจบ ลง setting + os ผ่าน remote และดูแลเครื่องครบจบ">
-          <span class="shelf-img"><svg class="bl-cut is-narrow" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-card"/><g class="bl-light" clip-path="url(#cut-card)"><path style="--dx:136px;--dy:-279px" d="M-53.9,345.0 225.8,150.8 223.3,155.8 -56.4,350.0zM-59.9,357.2 219.8,163.0 195.0,214.1 -84.7,408.3z"/></g></svg><svg class="bl-cut is-wide" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-wide"/><g class="bl-light" clip-path="url(#cut-wide)"><path style="--dx:146px;--dy:-300px" d="M-164.6,330.0 -73.9,267.0 -75.8,270.9 -166.5,333.9zM-169.2,339.5 -78.5,276.5 -97.8,316.0 -188.5,379.0z"/><path style="--dx:145px;--dy:-298px" d="M-55.1,290.0 96.1,185.0 94.2,188.9 -57.0,293.9zM-59.7,299.5 91.5,194.5 72.2,234.0 -79.0,339.0z"/><path style="--dx:175px;--dy:-359px" d="M28.1,390.0 134.0,316.5 132.1,320.4 26.2,393.9zM23.5,399.5 129.4,326.0 110.1,365.5 4.2,439.0z"/></g></svg><img class="shelf-box" src="assets/img/box/supportx.webp" alt="" loading="lazy" decoding="async"></span>
-          <span class="shelf-label">SupportX</span>
-          <span class="shelf-desc" data-i18n="blurb.11">ลง Setting + OS ผ่าน Remote และดูแลเครื่องครบจบ</span>
-          <span class="shelf-foot"><span class="shelf-price">฿7,999</span><span class="btn btn-primary btn-sm shelf-buy"><span data-i18n="btn.order">สั่งซื้อ</span></span></span>
-        </button></div>
-      </div>
-      <div class="shelf-row is-old" data-type="setting">
-        <h3 class="shelf-group-title"><span class="shelf-row-name" data-i18n="shelf.old">รุ่นก่อน</span> <span class="shelf-row-sub" data-i18n="shelf.oldSub">ราคาประหยัด</span></h3>
-        <div class="shelf-grid">
-        <button class="shelf-item" type="button" data-action="buy" data-pick="1" data-blade="goat" data-q="goatx v2.0 goatx v2.0 the best setting of insidex goatx รุ่น v2.0">
-          <span class="shelf-img"><svg class="bl-cut is-narrow" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-card"/><g class="bl-light" clip-path="url(#cut-card)"><path style="--dx:136px;--dy:-279px" d="M-53.9,345.0 225.8,150.8 223.3,155.8 -56.4,350.0zM-59.9,357.2 219.8,163.0 195.0,214.1 -84.7,408.3z"/></g></svg><svg class="bl-cut is-wide" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-wide"/><g class="bl-light" clip-path="url(#cut-wide)"><path style="--dx:146px;--dy:-300px" d="M-164.6,330.0 -73.9,267.0 -75.8,270.9 -166.5,333.9zM-169.2,339.5 -78.5,276.5 -97.8,316.0 -188.5,379.0z"/><path style="--dx:145px;--dy:-298px" d="M-55.1,290.0 96.1,185.0 94.2,188.9 -57.0,293.9zM-59.7,299.5 91.5,194.5 72.2,234.0 -79.0,339.0z"/><path style="--dx:175px;--dy:-359px" d="M28.1,390.0 134.0,316.5 132.1,320.4 26.2,393.9zM23.5,399.5 129.4,326.0 110.1,365.5 4.2,439.0z"/></g></svg><img class="shelf-box" src="assets/img/box/goatx-v2-0.webp" alt="" loading="lazy" decoding="async"></span>
-          <span class="shelf-label">GOATX v2.0</span>
-          <span class="shelf-desc" data-i18n="blurb.1">GOATX รุ่น V2.0</span>
-          <span class="shelf-foot"><span class="shelf-price">฿429</span><span class="btn btn-primary btn-sm shelf-buy"><span data-i18n="btn.order">สั่งซื้อ</span></span></span>
-        </button>
-        <button class="shelf-item" type="button" data-action="buy" data-pick="4" data-blade="shx" data-q="shx v.2 shx v.2 classic style setting ตัวเริ่มต้นของสาย shx">
-          <span class="shelf-img"><svg class="bl-cut is-narrow" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-card"/><g class="bl-light" clip-path="url(#cut-card)"><path style="--dx:136px;--dy:-279px" d="M-53.9,345.0 225.8,150.8 223.3,155.8 -56.4,350.0zM-59.9,357.2 219.8,163.0 195.0,214.1 -84.7,408.3z"/></g></svg><svg class="bl-cut is-wide" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-wide"/><g class="bl-light" clip-path="url(#cut-wide)"><path style="--dx:146px;--dy:-300px" d="M-164.6,330.0 -73.9,267.0 -75.8,270.9 -166.5,333.9zM-169.2,339.5 -78.5,276.5 -97.8,316.0 -188.5,379.0z"/><path style="--dx:145px;--dy:-298px" d="M-55.1,290.0 96.1,185.0 94.2,188.9 -57.0,293.9zM-59.7,299.5 91.5,194.5 72.2,234.0 -79.0,339.0z"/><path style="--dx:175px;--dy:-359px" d="M28.1,390.0 134.0,316.5 132.1,320.4 26.2,393.9zM23.5,399.5 129.4,326.0 110.1,365.5 4.2,439.0z"/></g></svg><img class="shelf-box" src="assets/img/box/shx-v-2.webp" alt="" loading="lazy" decoding="async"></span>
-          <span class="shelf-label">Shx V.2</span>
-          <span class="shelf-desc" data-i18n="blurb.4">ตัวเริ่มต้นของสาย SHX</span>
-          <span class="shelf-foot"><span class="shelf-price">฿309</span><span class="btn btn-primary btn-sm shelf-buy"><span data-i18n="btn.order">สั่งซื้อ</span></span></span>
-        </button></div>
-      </div>
-      <div class="shelf-row" data-type="pack">
-        <h3 class="shelf-group-title"><span class="shelf-row-name" data-i18n="shelf.athenax">ATHENAX Pack</span> <span class="shelf-row-sub" data-i18n="shelf.athenaxSub">ATHENAX + Setting ในชุดเดียว ถูกกว่าซื้อแยก</span></h3>
-        <div class="shelf-grid">
-        <button class="shelf-item" type="button" data-action="buy" data-pick="14" data-blade="shx" data-q="aegis pack aegis pack athenax + shx v2 athenax + shx v2">
-          <span class="shelf-img"><svg class="bl-cut is-narrow" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-card"/><g class="bl-light" clip-path="url(#cut-card)"><path style="--dx:136px;--dy:-279px" d="M-53.9,345.0 225.8,150.8 223.3,155.8 -56.4,350.0zM-59.9,357.2 219.8,163.0 195.0,214.1 -84.7,408.3z"/></g></svg><svg class="bl-cut is-wide" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-wide"/><g class="bl-light" clip-path="url(#cut-wide)"><path style="--dx:146px;--dy:-300px" d="M-164.6,330.0 -73.9,267.0 -75.8,270.9 -166.5,333.9zM-169.2,339.5 -78.5,276.5 -97.8,316.0 -188.5,379.0z"/><path style="--dx:145px;--dy:-298px" d="M-55.1,290.0 96.1,185.0 94.2,188.9 -57.0,293.9zM-59.7,299.5 91.5,194.5 72.2,234.0 -79.0,339.0z"/><path style="--dx:175px;--dy:-359px" d="M28.1,390.0 134.0,316.5 132.1,320.4 26.2,393.9zM23.5,399.5 129.4,326.0 110.1,365.5 4.2,439.0z"/></g></svg><img class="shelf-box" src="assets/img/box/aegis-pack.webp" alt="" loading="lazy" decoding="async"></span>
-          <span class="shelf-label">AEGIS PACK</span>
-          <span class="shelf-desc">ATHENAX + SHX V2</span>
-          <span class="shelf-foot"><span class="shelf-price">฿699</span><span class="btn btn-primary btn-sm shelf-buy"><span data-i18n="btn.order">สั่งซื้อ</span></span></span>
-        </button>
-        <button class="shelf-item" type="button" data-action="buy" data-pick="15" data-blade="goat" data-q="odyssey pack odyssey pack athenax + goatx v2 athenax + goatx v2">
-          <span class="shelf-img"><svg class="bl-cut is-narrow" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-card"/><g class="bl-light" clip-path="url(#cut-card)"><path style="--dx:136px;--dy:-279px" d="M-53.9,345.0 225.8,150.8 223.3,155.8 -56.4,350.0zM-59.9,357.2 219.8,163.0 195.0,214.1 -84.7,408.3z"/></g></svg><svg class="bl-cut is-wide" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-wide"/><g class="bl-light" clip-path="url(#cut-wide)"><path style="--dx:146px;--dy:-300px" d="M-164.6,330.0 -73.9,267.0 -75.8,270.9 -166.5,333.9zM-169.2,339.5 -78.5,276.5 -97.8,316.0 -188.5,379.0z"/><path style="--dx:145px;--dy:-298px" d="M-55.1,290.0 96.1,185.0 94.2,188.9 -57.0,293.9zM-59.7,299.5 91.5,194.5 72.2,234.0 -79.0,339.0z"/><path style="--dx:175px;--dy:-359px" d="M28.1,390.0 134.0,316.5 132.1,320.4 26.2,393.9zM23.5,399.5 129.4,326.0 110.1,365.5 4.2,439.0z"/></g></svg><img class="shelf-box" src="assets/img/box/odyssey-pack.webp" alt="" loading="lazy" decoding="async"></span>
-          <span class="shelf-label">ODYSSEY PACK</span>
-          <span class="shelf-desc">ATHENAX + GOATX V2</span>
-          <span class="shelf-foot"><span class="shelf-price">฿799</span><span class="btn btn-primary btn-sm shelf-buy"><span data-i18n="btn.order">สั่งซื้อ</span></span></span>
-        </button>
-        <button class="shelf-item" type="button" data-action="buy" data-pick="16" data-blade="max" data-q="olympus pack olympus pack athenax + max pack v2 (goatx + ultimatex + ultimatexplus) athenax + max pack v2 (goatx + ultimatex + ultimatexplus)">
-          <span class="shelf-img"><svg class="bl-cut is-narrow" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-card"/><g class="bl-light" clip-path="url(#cut-card)"><path style="--dx:136px;--dy:-279px" d="M-53.9,345.0 225.8,150.8 223.3,155.8 -56.4,350.0zM-59.9,357.2 219.8,163.0 195.0,214.1 -84.7,408.3z"/></g></svg><svg class="bl-cut is-wide" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-wide"/><g class="bl-light" clip-path="url(#cut-wide)"><path style="--dx:146px;--dy:-300px" d="M-164.6,330.0 -73.9,267.0 -75.8,270.9 -166.5,333.9zM-169.2,339.5 -78.5,276.5 -97.8,316.0 -188.5,379.0z"/><path style="--dx:145px;--dy:-298px" d="M-55.1,290.0 96.1,185.0 94.2,188.9 -57.0,293.9zM-59.7,299.5 91.5,194.5 72.2,234.0 -79.0,339.0z"/><path style="--dx:175px;--dy:-359px" d="M28.1,390.0 134.0,316.5 132.1,320.4 26.2,393.9zM23.5,399.5 129.4,326.0 110.1,365.5 4.2,439.0z"/></g></svg><img class="shelf-box" src="assets/img/box/olympus-pack.webp" alt="" loading="lazy" decoding="async"></span>
-          <span class="shelf-label">OLYMPUS PACK</span>
-          <span class="shelf-desc">ATHENAX + MAX PACK V2 (GOATX + ULTIMATEX + ULTIMATEXPLUS)</span>
-          <span class="shelf-foot"><span class="shelf-price">฿1,199</span><span class="btn btn-primary btn-sm shelf-buy"><span data-i18n="btn.order">สั่งซื้อ</span></span></span>
-        </button>
-        <button class="shelf-item" type="button" data-action="buy" data-pick="17" data-blade="max" data-q="pantheon pack pantheon pack athenax + max pack v2.5 (goatx + ultimatex + ultimatexplus v2.5) athenax + max pack v2.5 (goatx + ultimatex + ultimatexplus v2.5)">
-          <span class="shelf-img"><svg class="bl-cut is-narrow" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-card"/><g class="bl-light" clip-path="url(#cut-card)"><path style="--dx:136px;--dy:-279px" d="M-53.9,345.0 225.8,150.8 223.3,155.8 -56.4,350.0zM-59.9,357.2 219.8,163.0 195.0,214.1 -84.7,408.3z"/></g></svg><svg class="bl-cut is-wide" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-wide"/><g class="bl-light" clip-path="url(#cut-wide)"><path style="--dx:146px;--dy:-300px" d="M-164.6,330.0 -73.9,267.0 -75.8,270.9 -166.5,333.9zM-169.2,339.5 -78.5,276.5 -97.8,316.0 -188.5,379.0z"/><path style="--dx:145px;--dy:-298px" d="M-55.1,290.0 96.1,185.0 94.2,188.9 -57.0,293.9zM-59.7,299.5 91.5,194.5 72.2,234.0 -79.0,339.0z"/><path style="--dx:175px;--dy:-359px" d="M28.1,390.0 134.0,316.5 132.1,320.4 26.2,393.9zM23.5,399.5 129.4,326.0 110.1,365.5 4.2,439.0z"/></g></svg><img class="shelf-box" src="assets/img/box/pantheon-pack.webp" alt="" loading="lazy" decoding="async"></span>
-          <span class="shelf-label">PANTHEON PACK</span>
-          <span class="shelf-desc">ATHENAX + MAX PACK V2.5 (GOATX + ULTIMATEX + ULTIMATEXPLUS V2.5)</span>
-          <span class="shelf-foot"><span class="shelf-price">฿1,999</span><span class="btn btn-primary btn-sm shelf-buy"><span data-i18n="btn.order">สั่งซื้อ</span></span></span>
-        </button></div>
-      </div>
-    </div>
-    <p class="shelf-empty" id="shelfEmpty" data-i18n="shelf.empty" hidden>ไม่พบสินค้าที่ค้นหา ลองพิมพ์ชื่ออื่น เช่น GOATX หรือ Pack</p>
-
-    <div class="bl-more">
-      <a href="https://settinginfo.insidex.online/" target="_blank" rel="noopener"><span data-i18n="shelf.allInfo">ดู⁠รายละเอียด Setting ทุก⁠เวอร์ชัน</span><svg class="i"><use href="#i-arrow"/></svg></a>
-      <a href="https://playbook.insidex.online/" target="_blank" rel="noopener"><span>INSIDEXPLAYBOOK Custom Windows</span><svg class="i"><use href="#i-arrow"/></svg></a>
-    </div>
-  </div>
-</section>
-
-<!-- ══ JIBI: which one should I get? Same advice as settinginfo.insidex.online ══ -->
-<section class="bl-seam bl-help" id="help">
-  <div class="container bl-help-in">
-    <div class="bl-jibi" data-blade="athenax">
-      <svg viewBox="0 0 400 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><polygon style="fill:var(--b1)" points="-45.2,362.8 340.4,95.0 214.9,352.2 -170.7,620.0"/><polygon style="fill:var(--b2)" points="170.7,212.8 340.4,95.0 214.9,352.2 45.3,470.1"/></svg>
-      <img id="blJibi" src="assets/img/jibi/fivem.webp" alt="Jibi" width="869" height="860" loading="lazy" decoding="async">
-    </div>
-    <div class="bl-ask">
-      <h2 class="section-title" data-i18n-html="bl.helpTitle">ไม่รู้จะเอาตัวไหน<br>บอก Jibi มา</h2>
-      <div class="bl-choices" id="blChoices">
-        <button type="button" data-action="jibi" data-i="0" aria-pressed="true" data-i18n="bl.q0">เล่น FiveM เป็นหลัก</button>
-        <button type="button" data-action="jibi" data-i="1" aria-pressed="false" data-i18n="bl.q1">เมาส์หน่วง ภาพไม่ลื่น</button>
-        <button type="button" data-action="jibi" data-i="2" aria-pressed="false" data-i18n="bl.q2">อยากให้ Windows เบาขึ้น</button>
-        <button type="button" data-action="jibi" data-i="3" aria-pressed="false" data-i18n="bl.q3">ปิงไม่นิ่ง</button>
-        <button type="button" data-action="jibi" data-i="4" aria-pressed="false" data-i18n="bl.q4">เอาครบทุกอย่าง</button>
-      </div>
-    </div>
-    <div class="bl-answer" id="blAnswer" data-blade="goat" aria-live="polite">
-      <span class="shelf-img"><svg class="bl-cut is-narrow" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-card"/><g class="bl-light" clip-path="url(#cut-card)"><path style="--dx:136px;--dy:-279px" d="M-53.9,345.0 225.8,150.8 223.3,155.8 -56.4,350.0zM-59.9,357.2 219.8,163.0 195.0,214.1 -84.7,408.3z"/></g></svg><svg class="bl-cut is-wide" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#blade-wide"/><g class="bl-light" clip-path="url(#cut-wide)"><path style="--dx:146px;--dy:-300px" d="M-164.6,330.0 -73.9,267.0 -75.8,270.9 -166.5,333.9zM-169.2,339.5 -78.5,276.5 -97.8,316.0 -188.5,379.0z"/><path style="--dx:145px;--dy:-298px" d="M-55.1,290.0 96.1,185.0 94.2,188.9 -57.0,293.9zM-59.7,299.5 91.5,194.5 72.2,234.0 -79.0,339.0z"/><path style="--dx:175px;--dy:-359px" d="M28.1,390.0 134.0,316.5 132.1,320.4 26.2,393.9zM23.5,399.5 129.4,326.0 110.1,365.5 4.2,439.0z"/></g></svg><img class="shelf-box" src="assets/img/box/goatx-v2-5.webp" alt="" loading="lazy" decoding="async"></span>
-      <p class="bl-answer-name">GOATX V2.5</p>
-      <p class="bl-answer-why" data-i18n="bl.a0">ทำมาเพื่อ FiveM โดยเฉพาะ</p>
-      <div class="shelf-foot"><span class="shelf-price">฿648</span><button class="btn btn-primary btn-sm" type="button" data-action="buy" data-pick="5"><span data-i18n="btn.order">สั่งซื้อ</span></button></div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ ATHENAX CLIP + NUMBERS ══ -->
-<section class="section bl-clip" aria-label="ATHENAX">
-  <div class="container">
-    <div class="bl-clip-grid">
-      <!-- ATHENAX (on sale since 2026-12-07 20:00 +07) in the hero. Muted looping preview;
-           js/main.js loads it, picks the 9:16 cut on phones, and pauses it off-screen. -->
-      <div class="hero-visual">
-        <div class="hv-frame">
-          <video class="soon-video" id="athenaxVideo" muted loop playsinline preload="none"
-                 poster="assets/video/athenax-poster-16x9.webp"
-                 data-src="assets/video/athenax-preview-16x9.mp4"
-                 data-src-portrait="assets/video/athenax-preview-9x16.mp4"
-                 data-poster-portrait="assets/video/athenax-poster-9x16.webp"
-                 aria-label="คลิปตัวอย่างโปรแกรม ATHENAX"></video>
-          <button class="icon-btn soon-toggle" type="button" data-action="athenax-toggle" aria-label="หยุดคลิป" hidden>
-            <svg class="i"><use href="#i-pause"/></svg>
-          </button>
-        </div>
-      </div>
-      <div class="bl-clip-copy">
-        <h2 class="section-title" data-i18n="bl.clipTitle">ดู ATHENAX ตัวจริง</h2>
-        <p class="section-desc" data-i18n="bl.desc13">โปรแกรม⁠ปรับแต่ง⁠เครื่อง รวม 28 ค่า⁠ไว้⁠ที่เดียว แอ⁠ดมิน⁠ลง⁠ให้⁠ถึง⁠เครื่อง</p>
-        <div class="bl-buyline">
-          <p class="bl-show-price" data-price-of="13">฿479</p>
-          <div class="bl-cta"><button class="btn btn-primary btn-lg" type="button" data-action="buy" data-pick="13" data-buy-of="13"><span data-i18n="btn.order">สั่งซื้อ</span></button></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="bl-nums">
-      <div class="bl-num"><b data-count="4399" data-suffix="+">4,399+</b><span data-i18n="stat.customers">ออเดอร์⁠ที่ลง⁠ให้⁠ลูกค้า</span></div>
-      <div class="bl-num"><b>4.9</b><span data-i18n="stat.rating">คะแนนรีวิว</span></div>
-      <div class="bl-num"><b>24/7</b><span data-i18n="stat.support">Support ตลอด⁠เวลา</span></div>
-      <div class="bl-num"><b>3–5<small data-i18n="stat.min">นาที</small></b><span data-i18n="stat.remote">ลง Setup ผ่าน Remote</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ SHORTCUTS ══ -->
-<section class="section section-tight shortcuts" aria-label="ทางลัด">
-  <div class="container">
-    <p class="bl-lead" data-i18n-html="hero.desc"><span>มี ReShade,</span> <span>Mode</span> <span>และ Windows</span> <span>สำหรับเกมเมอร์ด้วย</span> <span>ทีมงานลงให้ถึงเครื่อง</span><span>ผ่าน Remote</span> <span>ไม่ต้องทำเอง</span> <span>ราคาเริ่มต้น ฿39</span></p>
-    <div class="bl-ways">
-      <a href="#shelf" class="bl-way" data-blade="shx">
-        <span class="bl-way-art"><svg class="bl-slab" viewBox="0 -30 700 620" aria-hidden="true"><use href="#blade-pair" y="-30"/><g class="bl-light" clip-path="url(#cut-pair)"><path style="--dx:351px;--dy:-720px" d="M20,590 415,590 408,604 13,604zM8,614 403,614 374,674 -21,674z"/></g></svg><img src="assets/img/box/shx-v2-5.webp" alt="" width="384" height="514" loading="lazy" decoding="async"></span>
-        <span class="bl-way-text">
-          <b>SETTING</b>
-          <span data-i18n="tile.settingSub">เพิ่ม FPS · ลด Input Lag</span>
-          <span class="bl-way-go"><span data-i18n="tile.settingGo">ดูสินค้า</span><svg class="i"><use href="#i-arrow"/></svg></span>
-        </span>
-      </a>
-      <a href="https://playbook.insidex.online/" target="_blank" rel="noopener" class="bl-way" data-blade="chrome">
-        <span class="bl-way-art"><svg class="bl-slab" viewBox="0 -30 700 620" aria-hidden="true"><use href="#blade-pair" y="-30"/><g class="bl-light" clip-path="url(#cut-pair)"><path style="--dx:351px;--dy:-720px" d="M20,590 415,590 408,604 13,604zM8,614 403,614 374,674 -21,674z"/></g></svg><img src="assets/img/box/insidexplaybook.webp" alt="" width="417" height="560" loading="lazy" decoding="async"></span>
-        <span class="bl-way-text">
-          <b>WINDOWS OS</b>
-          <span data-i18n="tile.osSub">เบา เร็ว ไม่มี Bloatware</span>
-          <span class="bl-way-go"><span data-i18n="tile.osGo">ดูรายละเอียด</span><svg class="i"><use href="#i-arrow"/></svg></span>
-        </span>
-      </a>
-      <a href="#toolbox-premium" class="bl-way" data-blade="chrome">
-        <span class="bl-way-art"><svg class="bl-slab" viewBox="0 -30 700 620" aria-hidden="true"><use href="#blade-pair" y="-30"/><g class="bl-light" clip-path="url(#cut-pair)"><path style="--dx:351px;--dy:-720px" d="M20,590 415,590 408,604 13,604zM8,614 403,614 374,674 -21,674z"/></g></svg><img src="assets/img/box/hero-toolbox.webp" alt="" width="890" height="1199" loading="lazy" decoding="async"></span>
-        <span class="bl-way-text">
-          <b>TOOLBOX</b>
-          <span data-i18n="tile.tbxSub">Optimize ครบ⁠ใน⁠โปรแกรม⁠เดียว</span>
-          <span class="bl-way-go"><span data-i18n="tile.tbxGo">เริ่ม ฿199/เดือน</span><svg class="i"><use href="#i-arrow"/></svg></span>
-        </span>
-      </a>
-      <a href="https://discord.gg/7thT8xaRpw" target="_blank" rel="noopener" class="bl-way" data-blade="chrome">
-        <span class="bl-way-art"><svg class="bl-slab" viewBox="0 -30 700 620" aria-hidden="true"><use href="#blade-pair" y="-30"/><g class="bl-light" clip-path="url(#cut-pair)"><path style="--dx:351px;--dy:-720px" d="M20,590 415,590 408,604 13,604zM8,614 403,614 374,674 -21,674z"/></g></svg><svg class="i bl-way-mark"><use href="#i-discord"/></svg></span>
-        <span class="bl-way-text">
-          <b>DISCORD</b>
-          <span data-i18n="tile.discSub">ติดต่อ⁠ทีมงาน · เปิด Ticket</span>
-          <span class="bl-way-go"><span data-i18n="tile.discGo">เข้า Discord</span><svg class="i"><use href="#i-arrow"/></svg></span>
-        </span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ══ GOATX V2.5 ══
-     Same parts as the hero: one still blade in the box's colour, the whole box in front of it.
-     Prices are the regular ones until js/shop.js heroPrices puts in the live price. -->
-<section class="bl-show" id="update" data-blade="goat">
-  <div class="bl-show-art">
-    <svg class="bl-slab" viewBox="0 -30 700 620" aria-hidden="true"><use href="#blade-pair" y="-30"/><g class="bl-light" clip-path="url(#cut-pair)"><path style="--dx:351px;--dy:-720px" d="M20,590 415,590 408,604 13,604zM8,614 403,614 374,674 -21,674z"/></g></svg>
-    <img src="assets/img/box/hero-goatx.webp" alt="กล่อง GOATX V2.5" width="897" height="1202" loading="lazy" decoding="async">
-  </div>
-  <div class="container">
-    <div class="bl-show-copy">
-      <h2 class="bl-show-title">GOATX V2.5</h2>
-      <ul class="bl-points">
-        <li data-i18n="show.g0">ภาพตรงขึ้น</li>
-        <li data-i18n="show.g1">สิงง่าย</li>
-        <li data-i18n="show.g2">Input Lag ต่ำลง</li>
-        <li data-i18n="show.g3">การตอบสนองเห็นผลทุกเกม</li>
-        <li data-i18n="show.g4">วงนัวตัวไหลขึ้น</li>
-      </ul>
-      <div class="bl-buyline">
-        <p class="bl-show-price" data-price-of="5">฿648</p>
-        <div class="bl-cta"><button class="btn btn-primary btn-lg" type="button" data-action="buy" data-pick="5" data-buy-of="5"><span data-i18n="btn.order">สั่งซื้อ</span></button></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ UPDATE V2.5 ══ MAX PACK large, the other V2.5 products as rows; each row opens the checkout -->
-<section class="bl-show is-flip" id="v25" data-blade="max">
-  <div class="bl-show-art">
-    <svg class="bl-slab" viewBox="0 -30 700 620" aria-hidden="true"><use href="#blade-pair" y="-30"/><g class="bl-light" clip-path="url(#cut-pair)"><path style="--dx:351px;--dy:-720px" d="M20,590 415,590 408,604 13,604zM8,614 403,614 374,674 -21,674z"/></g></svg>
-    <img src="assets/img/box/hero-max.webp" alt="กล่อง MAX PACK V2.5" width="861" height="1240" loading="lazy" decoding="async">
-  </div>
-  <div class="container">
-    <div class="bl-show-copy">
-      <h2 class="bl-show-title">UPDATE V2.5</h2>
-      <h3 class="bl-show-name">MAX PACK V2.5</h3>
-      <p class="bl-show-desc" data-i18n="blurb.8">GOATX + ULTIMATEX + PLUS รุ่น V2.5 ครบ&nbsp;3&nbsp;ตัว</p>
-      <div class="bl-buyline">
-        <p class="bl-show-price" data-price-of="8">฿1,708</p>
-        <div class="bl-cta"><button class="btn btn-primary btn-lg" type="button" data-action="buy" data-pick="8" data-buy-of="8"><span data-i18n="btn.order">สั่งซื้อ</span></button></div>
-      </div>
-      <ul class="bl-rows">
-        <li><button class="bl-row" type="button" data-action="buy" data-pick="5" data-buy-of="5">
-          <img src="assets/img/box/goatx-v2-5.webp" alt="" width="384" height="514" loading="lazy" decoding="async">
-          <span class="bl-row-text"><b>GOATX V2.5</b><span data-i18n="blurb.5">ทำมาเพื่อ FiveM โดยเฉพาะ</span></span>
-          <span class="bl-row-price" data-price-of="5">฿648</span>
-        </button></li>
-        <li><button class="bl-row" type="button" data-action="buy" data-pick="7" data-buy-of="7">
-          <img src="assets/img/box/shx-v2-5.webp" alt="" width="384" height="514" loading="lazy" decoding="async">
-          <span class="bl-row-text"><b>SHX V2.5</b><span data-i18n="blurb.7">เน้นเน็ตและปิง</span></span>
-          <span class="bl-row-price" data-price-of="7">฿488</span>
-        </button></li>
-        <li><button class="bl-row" type="button" data-action="buy" data-pick="9" data-buy-of="9">
-          <img src="assets/img/box/goat-pack-v2-5.webp" alt="" width="384" height="514" loading="lazy" decoding="async">
-          <span class="bl-row-text"><b>GOAT PACK V2.5</b><span data-i18n="blurb.9">GOATX + ULTIMATEX รุ่น V2.5</span></span>
-          <span class="bl-row-price" data-price-of="9">฿1,267</span>
-        </button></li>
-        <li><button class="bl-row" type="button" data-action="buy" data-pick="10" data-buy-of="10">
-          <img src="assets/img/box/elite-pack-v2-5.webp" alt="" width="384" height="514" loading="lazy" decoding="async">
-          <span class="bl-row-text"><b>ELITE PACK V2.5</b><span data-i18n="blurb.10">ULTIMATEX + PLUS รุ่น V2.5</span></span>
-          <span class="bl-row-price" data-price-of="10">฿1,298</span>
-        </button></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ══ PRODUCTS ══ -->
-<section class="bl-seam" id="products">
-  <div class="container">
-    <div class="section-head">
-      <h2 class="section-title" data-i18n="sec.productsTitle">สินค้าของเรา</h2>
-      <p class="section-desc" data-i18n="sec.productsDesc">เลือกสรรสินค้าคุณภาพสูงเพื่อยกระดับประสบการณ์การเล่นเกมของคุณ — ทุก⁠อย่าง⁠ลง⁠ให้⁠โดย⁠ตรง</p>
-    </div>
-
-    <div class="bl-cats">
-      <a class="bl-cat" href="https://settinginfo.insidex.online/" target="_blank" rel="noopener" data-blade="plus">
-        <span class="bl-cat-img"><img src="assets/img/cat/setting.webp" alt="" width="720" height="595" loading="lazy" decoding="async"></span>
-        <span class="bl-cat-text"><h3 class="shelf-label">SETTING</h3><span class="shelf-desc" data-i18n="cat.set">ปรับเกม Windows และเน็ต ให้ FPS สูงสุดและลด Input Lag</span></span>
-        <span class="shelf-foot"><span class="shelf-price"><small data-i18n="cat.from">เริ่ม</small><span data-price-now="12">฿179</span></span><span class="btn btn-primary btn-sm"><span data-i18n="cat.more">ดูรายละเอียด</span></span></span>
-      </a>
-      <a class="bl-cat" href="https://discord.gg/7thT8xaRpw" target="_blank" rel="noopener">
-        <span class="bl-cat-img"><img src="assets/img/cat/reshade.webp" alt="" width="1026" height="684" loading="lazy" decoding="async"></span>
-        <span class="bl-cat-text"><h3 class="shelf-label">RESHADE</h3><span class="shelf-desc" data-i18n="cat.reshade">ภาพคมและสีสวยขึ้น มี Preset สำหรับแต่ละเกม ทางร้านติดตั้งให้ฟรี</span></span>
-        <span class="shelf-foot"><span class="shelf-price">฿39</span><span class="btn btn-primary btn-sm"><span data-i18n="cat.order">สั่งทาง Discord</span></span></span>
-      </a>
-      <a class="bl-cat" href="https://discord.gg/7thT8xaRpw" target="_blank" rel="noopener">
-        <span class="bl-cat-img"><img src="assets/img/cat/mode.webp" alt="" width="1026" height="684" loading="lazy" decoding="async"></span>
-        <span class="bl-cat-text"><h3 class="shelf-label">MODE</h3><span class="shelf-desc" data-i18n="cat.mode">กราฟิกสวยและคมชัดขึ้น ปรับได้หลายอย่าง มี Custom Config Files</span></span>
-        <span class="shelf-foot"><span class="shelf-price">฿69–99</span><span class="btn btn-primary btn-sm"><span data-i18n="cat.order">สั่งทาง Discord</span></span></span>
-      </a>
-      <a class="bl-cat" href="https://playbook.insidex.online/" target="_blank" rel="noopener" data-blade="athenax">
-        <span class="bl-cat-img"><picture><source media="(max-width: 760px)" srcset="assets/img/cat/windows-m.webp"><img src="assets/img/cat/windows.webp" alt="" width="720" height="595" loading="lazy" decoding="async"></picture></span>
-        <span class="bl-cat-text"><h3 class="shelf-label">WINDOWS OS</h3><span class="shelf-desc" data-i18n="cat.win">Windows สำหรับเล่นเกม ตัด Service ที่ไม่จำเป็น ใช้ RAM น้อยลง บูตเร็วกว่าปกติ</span></span>
-        <span class="shelf-foot"><span class="shelf-price">฿129–399</span><span class="btn btn-primary btn-sm"><span data-i18n="cat.more">ดูรายละเอียด</span></span></span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ══ ABOUT ══ -->
-<section class="bl-why" id="about">
-  <div class="container bl-why-in">
-    <div class="bl-why-copy">
-      <h2 class="section-title" data-i18n="sec.aboutTitle">ทำไมต้อง INSIDEX?</h2>
-      <ul class="bl-reasons">
-        <li><h3 data-i18n="why.t1">ลงให้ถึงเครื่อง</h3><p data-i18n="why.d1">ทีมงานนัด Remote ผ่าน Ultraviewer แล้วลง Setup&nbsp;ให้ แค่เปิดเครื่องทิ้งไว้ ใช้&#8288;เวลาประมาณ 3–&#8288;5&nbsp;นาที</p></li>
-        <li><h3 data-i18n="why.t2">มีปัญหา กลับไปแก้ให้ฟรี</h3><p data-i18n="why.d2">มีปัญหาหลังลง Setup แจ้งใน Discord ได้&#8288;เลย ทีมงาน Remote เข้าไปแก้&#8288;ให้ ไม่&#8288;คิด&#8288;เงิน&#8288;เพิ่ม</p></li>
-        <li><h3 data-i18n="why.t3">ไม่ใช่โปรแกรมโกง</h3><p data-i18n="why.d3">Setting และ ReShade ปรับค่าใน Windows กับกราฟิก ไม่ใช่ Cheat หรือ Hack</p></li>
-      </ul>
-    </div>
-    <div class="bl-why-art"><img src="assets/img/why.webp" alt="" width="560" height="1000" loading="lazy" decoding="async"></div>
-  </div>
-</section>
-
-<!-- ══ TOOLBOX PREMIUM ══ -->
-<section class="bl-show bl-tbx" id="toolbox-premium" data-blade="chrome">
-  <div class="bl-show-art">
-    <svg class="bl-slab" viewBox="0 -30 700 620" aria-hidden="true"><use href="#blade-pair" y="-30"/><g class="bl-light" clip-path="url(#cut-pair)"><path style="--dx:351px;--dy:-720px" d="M20,590 415,590 408,604 13,604zM8,614 403,614 374,674 -21,674z"/></g></svg>
-    <img src="assets/img/box/hero-toolbox.webp" alt="INSIDEX Toolbox Premium" width="890" height="1199" loading="lazy" decoding="async">
-  </div>
-  <div class="container">
-    <div class="bl-show-copy">
-      <h2 class="bl-show-title">INSIDEX <span>Toolbox Premium</span></h2>
-      <p class="bl-show-desc" data-i18n="sec.toolboxDesc">รวมทุกเครื่องมือ Optimize ไว้ในโปรแกรม&#8288;เดียว กดใช้งานได้ทันทีโดยไม่&#8288;ต้อง&#8288;ตั้ง&#8288;ค่า&#8288;เอง</p>
-      <ul class="bl-points">
-        <li data-i18n="tbx.f1">เพิ่ม FPS และ Gaming Mode</li>
-        <li data-i18n="tbx.f2">ปรับเน็ตและปิง</li>
-        <li data-i18n="tbx.f3">ล้างไฟล์ขยะและ Log</li>
-        <li data-i18n="tbx.f4">จัดการ Bloatware และ Startup</li>
-        <li data-i18n="tbx.f5">บันทึกและโหลดโปรไฟล์</li>
-        <li data-i18n="tbx.f6">อัปเดตฟรีตลอดอายุการใช้งาน</li>
-      </ul>
-      <div class="bl-buyline">
-        <p class="bl-show-price">฿199 <small data-i18n="tbx.per">/เดือน</small></p>
-        <div class="bl-cta"><a href="https://downloadx.insidex.online/cloud/#toolbox" target="_blank" rel="noopener" class="btn btn-primary btn-lg"><span data-i18n="btn.order">สั่งซื้อ</span></a></div>
-      </div>
-      <ul class="bl-rows">
-        <li><a class="bl-row" href="https://downloadx.insidex.online/cloud/#toolbox" target="_blank" rel="noopener">
-          <span class="bl-row-text"><b data-i18n="tbx.p3">3 เดือน</b><span data-i18n="tbx.m3">ตกเดือนละ ฿183</span></span>
-          <span class="bl-row-price">฿549</span>
-        </a></li>
-        <li><a class="bl-row" href="https://downloadx.insidex.online/cloud/#toolbox" target="_blank" rel="noopener">
-          <span class="bl-row-text"><b data-i18n="tbx.p12">12 เดือน</b><span data-i18n="tbx.m12">ตกเดือนละประมาณ ฿166</span></span>
-          <span class="bl-row-price">฿1,990</span>
-        </a></li>
-        <li><a class="bl-row" href="https://downloadx.insidex.online/cloud/#toolbox" target="_blank" rel="noopener">
-          <span class="bl-row-text"><b data-i18n="tbx.life">ถาวร</b><span data-i18n="tbx.once">จ่ายครั้งเดียว</span></span>
-          <span class="bl-row-price">฿3,550</span>
-        </a></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ══ SHOWCASE ══ -->
-<section class="bl-reel" id="showcase">
-  <div class="container bl-reel-in">
-    <div class="bl-reel-copy">
-      <h2 class="section-title">Setting Showcase</h2>
-      <p class="section-desc" data-i18n="sec.showcaseDesc">ดูผลลัพธ์จริงจากทางร้าน</p>
-      <ul class="bl-rows">
-        <li><button class="bl-row" type="button" data-action="clip" data-video-id="woKB168nZzY" data-poster="assets/img/clips/plus-1.webp" aria-pressed="true">
-          <span class="bl-clip-thumb"><img src="assets/img/clips/plus-1-s.webp" alt="" width="332" height="260" loading="lazy" decoding="async"></span>
-          <span class="bl-row-text"><b>Setting ULTIMATEX + PLUS</b><span data-i18n="clip.t1">ในยุคที่โปรแกรมช่วยเล่นถูกกว่า Setting</span></span>
-          <span class="bl-row-time">2:28</span>
-        </button></li>
-        <li><button class="bl-row" type="button" data-action="clip" data-video-id="UpA3W2p5-gU" data-poster="assets/img/clips/goatx.webp" aria-pressed="false">
-          <span class="bl-clip-thumb"><img src="assets/img/clips/goatx-s.webp" alt="" width="332" height="260" loading="lazy" decoding="async"></span>
-          <span class="bl-row-text"><b>Setting GOATX</b><span data-i18n="clip.t2">ลอง Setting GOATX</span></span>
-          <span class="bl-row-time">3:52</span>
-        </button></li>
-        <li><button class="bl-row" type="button" data-action="clip" data-video-id="L9vBNf6GiM0" data-poster="assets/img/clips/plus-2.webp" aria-pressed="false">
-          <span class="bl-clip-thumb"><img src="assets/img/clips/plus-2-s.webp" alt="" width="332" height="260" loading="lazy" decoding="async"></span>
-          <span class="bl-row-text"><b>Setting ULTIMATEX + PLUS</b><span data-i18n="clip.t3">ไม่มีโอกาส ก็ให้สร้างมันขึ้นมา</span></span>
-          <span class="bl-row-time">4:27</span>
-        </button></li>
-        <li><button class="bl-row" type="button" data-action="clip" data-video-id="S3UemzzmksQ" data-poster="assets/img/clips/ultimatex.webp" aria-pressed="false">
-          <span class="bl-clip-thumb"><img src="assets/img/clips/ultimatex-s.webp" alt="" width="332" height="260" loading="lazy" decoding="async"></span>
-          <span class="bl-row-text"><b>Setting ULTIMATEX</b><span data-i18n="clip.t4">สู้แบบหมาจนตรอก</span></span>
-          <span class="bl-row-time">4:10</span>
-        </button></li>
-      </ul>
-      <div class="bl-cta"><button class="btn btn-primary btn-lg" type="button" data-action="buy"><span data-i18n="btn.order">สั่งซื้อ</span></button></div>
-    </div>
-    <div class="bl-player" id="clipPlayer">
-      <img src="assets/img/clips/plus-1.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
-      <button class="bl-play" type="button" data-action="play" aria-label="Play"><svg class="i"><use href="#i-play"/></svg></button>
-    </div>
-  </div>
-</section>
-
-<!-- ══ REVIEWS ══ -->
-<section class="bl-seam bl-voices" id="reviews">
-  <div class="container">
-    <div class="bl-voices-head">
-      <h2 class="section-title" data-i18n-html="sec.reviewsTitle">เสียงจากลูกค้า<br>4,399+ ออเดอร์</h2>
-      <!-- Average of the 1,366 star reviews in Discord, 20 Dec 2026: 4.94 -->
-      <p class="bl-score"><b>4.9</b><span data-i18n="rv.count">จาก 1,366 รีวิวใน Discord</span></p>
-    </div>
-    <figure class="bl-voice-top" data-blade="net">
-      <div class="bl-voice-art"><svg class="bl-slab" viewBox="0 -30 700 620" aria-hidden="true"><use href="#blade-pair" y="-30"/><g class="bl-light" clip-path="url(#cut-pair)"><path style="--dx:351px;--dy:-720px" d="M20,590 415,590 408,604 13,604zM8,614 403,614 374,674 -21,674z"/></g></svg><img src="assets/img/box/internet-x.webp" alt="" width="378" height="511" loading="lazy" decoding="async"></div>
-      <div><blockquote lang="th"><span>ช่วยลดการกระตุก</span> <span>เล่นลื่นมากๆครับ</span> <span>ลั่นๆ</span></blockquote><figcaption><span>Hurricane WanMark</span> · <span>INTERNETX</span></figcaption></div>
-    </figure>
-    <ul class="bl-quotes">
-      <li><img src="assets/img/box/ultimatex.webp" alt="" width="379" height="511" loading="lazy" decoding="async"><div><blockquote lang="th"><span>ดีมากครับ</span><wbr><span>เล่นง่ายขึ้นเยอะเลย</span></blockquote><p><span>Shock</span> · <span>ULTIMATEX</span></p></div></li>
-      <li><img src="assets/img/box/elite-pack-v2-5.webp" alt="" width="384" height="514" loading="lazy" decoding="async"><div><blockquote lang="th"><span>บริการดีมากกครับ</span><wbr><span>ทำงานไวมากก</span></blockquote><p><span>vancedekhere</span> · <span>ULTIMATEX V2.5</span> · <span>PLUS V2.5</span></p></div></li>
-      <li><img src="assets/img/box/max-pack-v2-5.webp" alt="" width="384" height="514" loading="lazy" decoding="async"><div><blockquote lang="th"><span>ลั่นมาก</span><wbr><span>หัวแข็งโป๊ก</span></blockquote><p><span>onethousandninenineseven</span> · <span>MAX PACK V2.5</span> · <span>INTERNETX</span></p></div></li>
-      <li><img src="assets/img/box/goatx-v2-5.webp" alt="" width="384" height="514" loading="lazy" decoding="async"><div><blockquote lang="th"><span>โครตลั่น</span></blockquote><p><span>Run</span> · <span>GOATX V2.5</span></p></div></li>
-    </ul>
-  </div>
-</section>
-
-<!-- ══ SHOP CTA ══ -->
-<section class="bl-go">
-  <div class="container bl-go-in">
-    <div>
-      <h2 class="section-title" data-i18n-html="go.title"><span>ซื้อเองบนเว็บ</span> <span>รับ Key ทันที</span></h2>
-      <p data-i18n-html="go.desc"><span>Login Discord</span> <span>เลือกสินค้า</span> <span>แล้วชำระเงิน</span><span>ผ่าน PromptPay</span></p>
-    </div>
-    <div class="bl-buyline"><div class="bl-cta"><button type="button" class="btn btn-primary btn-lg" data-action="buy" data-i18n="modal.buy">ซื้อสินค้า</button></div></div>
-  </div>
-</section>
-
-<!-- ══ FAQ ══ -->
-<section class="bl-seam bl-faq" id="faq">
-  <div class="container faq-layout">
-    <div class="faq-aside reveal">
-      <h2 class="section-title" data-i18n-html="faq.title">คำถาม<br>ที่พบบ่อย</h2>
-      <p class="section-desc" data-i18n-html="faq.desc"><span>มีข้อสงสัยเพิ่มเติม?</span> <span>ติดต่อทีมงาน</span><span>ผ่าน Discord ได้เลย</span> <span>พร้อม Support 24/7</span></p>
-      <a href="https://discord.gg/7thT8xaRpw" target="_blank" rel="noopener" class="bl-alt">
-        <svg class="i"><use href="#i-discord"/></svg><span data-i18n="faq.cta">ถามเพิ่มเติมใน Discord</span>
-      </a>
-    </div>
-
-    <div class="faq-list reveal">
-      <div class="faq-item open">
-        <button class="faq-q" data-action="faq" aria-expanded="true"><span data-i18n="faq.q1">ทีมงานลง Setup ให้ยังไง?</span><span class="faq-icon"><svg class="i"><use href="#i-plus"/></svg></span></button>
-        <div class="faq-a"><div>
-          <p data-i18n-html="faq.a1"><span>หลังจากสั่งซื้อแล้ว</span> <span>ทีมงานจะนัด Remote</span> <span>เข้าเครื่อง</span><span>ผ่าน Ultraviewer</span> <span>แล้วลง Setup ให้โดยตรง</span> <span>คุณไม่ต้องทำอะไรเองเลย</span> <span>แค่เปิดเครื่องทิ้งไว้ก็พอ</span> <span>ใช้เวลาประมาณ 3-5 นาที</span></p>
-        </div></div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-q" data-action="faq" aria-expanded="false"><span data-i18n="faq.q2">ซื้อแล้วใช้ได้นานแค่ไหน?</span><span class="faq-icon"><svg class="i"><use href="#i-plus"/></svg></span></button>
-        <div class="faq-a"><div>
-          <p data-i18n-html="faq.a2"><span>สินค้าส่วนใหญ่</span><span>เป็น Lifetime —</span> <span>ซื้อครั้งเดียว</span><span>ใช้ได้ตลอด</span> <span>ถ้าไม่ได้ไปลง Setting</span> <span>ของร้านอื่น</span><span>แล้วค่าเกิดการทับกัน</span></p>
-        </div></div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-q" data-action="faq" aria-expanded="false"><span data-i18n="faq.q3">ปลอดภัยไหม? โดน Ban ได้ไหม?</span><span class="faq-icon"><svg class="i"><use href="#i-plus"/></svg></span></button>
-        <div class="faq-a"><div>
-          <p data-i18n-html="faq.a3"><span>Setting และ ReShade</span> <span>ไม่ใช่โปรแกรมโกง</span> <span>แต่กฎของแต่ละเกม</span><span>และเซิร์ฟเวอร์ต่างกัน</span> <span>เช็กกฎก่อนใช้ ReShade ได้เลย</span> <span>ส่วน INSIDEXPLAYBOOK</span> <span>เป็นชุดปรับแต่ง</span><span>ที่ลงบน Windows ของคุณ</span> <span>Windows Defender ยังอยู่</span> <span>ส่วน Windows แต่งตัวอื่น</span><span>มีข้อจำกัดต่างกัน</span> <span>ถามแอดมินก่อนลงได้ครับ</span></p>
-        </div></div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-q" data-action="faq" aria-expanded="false"><span data-i18n="faq.q4">รองรับเกมอะไรบ้าง?</span><span class="faq-icon"><svg class="i"><use href="#i-plus"/></svg></span></button>
-        <div class="faq-a"><div>
-          <p data-i18n-html="faq.a4"><span>ใช้ได้กับเกม PC ส่วนใหญ่</span> <span>ถ้าเล่น Valorant หรือ FACEIT</span> <span>บอกแอดมินก่อนลง</span> <span>เพราะตัวกันโกง</span><span>อาจบังคับค่าบางอย่าง</span><span>ใน Windows และ BIOS</span> <span>ส่วน ReShade</span> <span>ใช้ได้กับเกมส่วนใหญ่</span><span>ที่เป็น DirectX</span></p>
-        </div></div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-q" data-action="faq" aria-expanded="false"><span data-i18n="faq.q5">ชำระเงินผ่านช่องทางไหนได้⁠บ้าง?</span><span class="faq-icon"><svg class="i"><use href="#i-plus"/></svg></span></button>
-        <div class="faq-a"><div>
-          <p data-i18n-html="faq.a5"><span>ชำระผ่านร้านค้า</span> <span>insidex.online</span> <span>หรือติดต่อผ่าน Discord โดยตรง</span> <span>รองรับ ทุกธนาคารในไทย,</span> <span>PromptPay,</span> <span>TrueMoney Wallet</span> <span>และช่องทางอื่นๆ</span></p>
-        </div></div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-q" data-action="faq" aria-expanded="false"><span data-i18n="faq.q6">ถ้ามีปัญหาหลังลง Setup จะ⁠ทำ⁠ยังไง?</span><span class="faq-icon"><svg class="i"><use href="#i-plus"/></svg></span></button>
-        <div class="faq-a"><div>
-          <p data-i18n-html="faq.a6"><span>ทีมงานพร้อม Support</span> <span>ใน Discord</span> <span>ตลอด 24/7</span> <span>ถ้ามีปัญหาหลัง Setup</span> <span>สามารถแจ้งได้เลย</span> <span>ทีมงานจะ Remote</span> <span>เข้ามาแก้ไขให้</span><span>โดยไม่มีค่าใช้จ่ายเพิ่มเติม</span></p>
-        </div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ DISCORD ══ -->
-<section class="section" id="discord">
-  <div class="container">
-    <div class="discord-card reveal">
-      <div class="discord-copy">
-        <span class="discord-icon"><svg class="i"><use href="#i-discord"/></svg></span>
-        <span class="eyebrow">Discord Community</span>
-        <h2 class="section-title" data-i18n-html="disc.title">เข้าร่วม<br><span class="text-gradient">INSIDEX</span> Community</h2>
-        <p class="section-desc" data-i18n-html="disc.desc">พูดคุย รับข่าวสาร และ Support 24/7 — มีสมาชิกกว่า <strong data-disc-members>6,902</strong> คน</p>
-
-        <div class="dstats">
-          <div class="dstat"><p class="dstat-num" data-disc-members>6,902</p><p class="dstat-label" data-i18n="disc.members">สมาชิก</p></div>
-          <div class="dstat"><p class="dstat-num live" id="discOnlineCount">—</p><p class="dstat-label" data-i18n="disc.onlineNow">ออนไลน์ตอนนี้</p></div>
-          <div class="dstat"><p class="dstat-num">24/7</p><p class="dstat-label">Support</p></div>
-        </div>
-
-        <ul class="perks">
-          <li><span class="live-dot"></span><span data-i18n="disc.bullet1">Support ตลอด 24/7</span></li>
-          <li><span class="live-dot"></span><span data-i18n="disc.bullet2">รับข่าวสารและ Update ก่อนใคร</span></li>
-          <li><span class="live-dot"></span><span data-i18n="disc.bullet3">ส่ง Key และรับ Setup ผ่าน Discord</span></li>
-        </ul>
-
-      </div>
-
-      <div class="dw" id="discWidget">
-        <div class="dw-banner" aria-hidden="true">
-          <span class="chip chip-dark dw-banner-tag"><svg class="i"><use href="#i-discord"/></svg>Discord</span>
-        </div>
-        <div class="dw-head">
-          <span class="dw-logo"><img src="assets/img/logo.webp" alt="" width="42" height="42"></span>
-          <div class="dw-title">
-            <p class="dw-name">INSIDEX</p>
-            <p class="dw-online"><span class="live-dot"></span><span id="discWidgetOnline">กำลังโหลด...</span></p>
-          </div>
-        </div>
-        <p class="dw-label" data-i18n="dw.label">Online members</p>
-        <div class="dw-list" id="discMembersList">
-          <div class="dw-state"><span class="spinner"></span>Connecting...</div>
-        </div>
-        <div class="dw-foot">
-          <a href="https://discord.gg/7thT8xaRpw" target="_blank" rel="noopener" class="btn btn-primary btn-block">
-            <svg class="i"><use href="#i-discord"/></svg> Join Discord
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 </main>
+<main id="page" hidden></main>
 
-<!-- ══ FOOTER ══ -->
-<footer class="footer bl-foot">
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a href="#top" class="brand"><img src="assets/img/logo.webp" alt="" width="30" height="30"><span>INSIDEX</span></a>
-        <p class="footer-tag" data-i18n-html="foot.tag"><span>Setting,</span> <span>ReShade,</span> <span>Mode</span> <span>และ Windows OS</span> <span>สำหรับเกมเมอร์</span> <span>ทีมงานลงให้</span><span>ผ่าน Remote</span></p>
-        <nav class="socials" aria-label="Social">
-          <a class="social" href="https://www.tiktok.com/@shxrkcxy" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg class="i"><use href="#i-tiktok"/></svg></a>
-          <a class="social" href="https://www.facebook.com/insidex.online" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg class="i"><use href="#i-facebook"/></svg></a>
-          <a class="social" href="https://www.instagram.com/insidexstore.official/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg class="i"><use href="#i-instagram"/></svg></a>
-          <a class="social" href="https://www.youtube.com/@shxcry" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg class="i"><use href="#i-youtube"/></svg></a>
-          <a class="social" href="https://discord.gg/7thT8xaRpw" target="_blank" rel="noopener" aria-label="Discord" title="Discord"><svg class="i"><use href="#i-discord"/></svg></a>
-        </nav>
-      </div>
-
-      <nav class="footer-col" aria-label="สินค้า">
-        <p class="footer-head" data-i18n="nav.products">สินค้า</p>
-        <a href="#shelf" data-i18n="foot.shelf">ชั้นวางสินค้า</a>
-        <a href="#products" data-i18n="nav.shelf">หมวดหมู่</a>
-        <a href="https://downloadx.insidex.online/cloud/#toolbox" target="_blank" rel="noopener">Toolbox Premium</a>
-        <a href="#" data-action="buy" data-i18n="modal.buy">ซื้อสินค้า</a>
-      </nav>
-
-      <nav class="footer-col" aria-label="เกี่ยวกับ">
-        <p class="footer-head" data-i18n="nav.about">เกี่ยวกับ</p>
-        <a href="#about" data-i18n="foot.why">ทำไมต้อง INSIDEX</a>
-        <a href="#showcase">Showcase</a>
-        <a href="#reviews" data-i18n="nav.reviews">รีวิว</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-
-      <nav class="footer-col" aria-label="ลิงก์">
-        <p class="footer-head" data-i18n="nav.community">ชุมชน</p>
-        <a href="https://discord.gg/7thT8xaRpw" target="_blank" rel="noopener">Discord</a>
-        <a href="https://settinginfo.insidex.online/" target="_blank" rel="noopener">Setting Info</a>
-        <a href="https://playbook.insidex.online/" target="_blank" rel="noopener">INSIDEXPLAYBOOK</a>
-      </nav>
-    </div>
-
-    <div class="footer-bottom">
-      <p class="footer-copy">© 2026 INSIDEX</p>
-      <button class="footer-link" data-action="open-modal" data-target="modalPolicy" data-i18n="foot.policy">นโยบายและข้อตกลง</button>
+<footer class="footer" id="footer"><div class="wrap">
+  <div class="foot">
+    <div class="foot-brand"><a class="foot-logo" href="#top"><span class="logo huge"></span><span><span data-t="name"></span><small>ONLINE</small></span></a><p data-t="desc"></p></div>
+    <div id="footcols" class="foot-cols"></div>
+    <div class="dc">
+      <b class="dc-t"><i class="bi bi-discord"></i>DISCORD</b>
+      <p class="dc-n"><strong id="dcn"></strong><span id="dcl">สมาชิก</span></p>
+      <ul id="members"></ul>
+      <a class="btn solid" data-h="discord"><i class="bi bi-discord"></i>เข้าร่วม Discord</a>
     </div>
   </div>
-</footer>
+  <div class="foot-b"><span>© 2027 <span data-t="name"></span> · All Rights Reserved</span><a href="#top">กลับด้านบน<i class="bi bi-arrow-up"></i></a></div>
+</div></footer>
 
-<!-- ══ FLOATING DISCORD ══ -->
-<a href="https://discord.gg/7thT8xaRpw" target="_blank" rel="noopener" class="fab" aria-label="Discord">
-  <svg class="i"><use href="#i-discord"/></svg>
-  <span class="fab-tip">Discord</span>
-</a>
-
-<!-- ══ TOAST ══ -->
-<div class="toast" id="ixToast" role="status" aria-live="polite"></div>
-
-<!-- ══ MODAL: ACCOUNT ══ -->
-<div class="modal" id="modalUser" role="dialog" aria-modal="true" aria-labelledby="modalUserTitle">
-  <div class="modal-dialog">
-    <header class="modal-head">
-      <h2 class="modal-title" id="modalUserTitle">My <span class="text-gradient">Account</span></h2>
-      <button class="icon-btn" data-action="close-modal" aria-label="ปิดหน้าต่าง"><svg class="i"><use href="#i-x"/></svg></button>
-    </header>
-    <div class="modal-body">
-      <div class="profile">
-        <div class="profile-avatar" id="profileAvatar">?</div>
-        <div>
-          <p class="profile-name" id="profileName">—</p>
-          <p class="profile-id" id="profileId">—</p>
-        </div>
-      </div>
-      <div class="btn-row">
-        <button class="btn btn-outline" data-action="user-shop"><svg class="i"><use href="#i-cart"/></svg><span data-i18n="modal.buy">ซื้อสินค้า</span></button>
-        <button class="btn btn-ghost" data-action="open-history" data-i18n="modal.history">ประวัติการซื้อ</button>
-      </div>
-      <button class="btn btn-danger btn-block" data-action="logout" data-i18n="modal.logout">ออกจากระบบ</button>
-    </div>
-  </div>
+<div class="over" id="drawer" role="dialog" aria-modal="true" aria-label="เมนู" inert><div class="shade" data-close></div>
+  <aside class="sheet"><div class="sheet-h"><b>Menu</b><button data-close aria-label="ปิดเมนู"><i class="bi bi-x-lg"></i></button></div>
+  <div class="sheet-b"><div class="sheet-auth"><button class="btn ghost" data-login><i class="bi bi-discord"></i>Login</button><a class="btn solid" data-h="buy">ซื้อสินค้า</a></div><div id="sheet"></div></div></aside>
 </div>
 
-<!-- ══ MODAL: SHOP ══
-     Checkout: main column (products → payment → keys) + order summary aside.
-     The aside holds the promo form so the total is final before the QR is scanned. -->
-<div class="modal" id="modalShop" role="dialog" aria-modal="true" aria-labelledby="shopTitle">
-  <div class="modal-dialog checkout" id="checkout" data-step="1">
-    <header class="modal-head co-head">
-      <button class="icon-btn" id="shopBackBtn" data-action="shop-back" aria-label="กลับเลือกสินค้า" hidden><svg class="i"><use href="#i-chev-l"/></svg></button>
-      <div class="modal-head-text">
-        <p class="co-kicker">INSIDEX Store · Checkout</p>
-        <h2 class="modal-title" id="shopTitle">INSIDEX <span class="text-gradient">Shop</span></h2>
-        <p class="modal-sub" id="shopStepHint">เลือกสินค้าที่ต้องการ</p>
-      </div>
-      <ol class="steps" id="shopSteps" aria-label="ขั้นตอนการสั่งซื้อ">
-        <li class="step active" data-step="1"><span class="step-dot">1</span><span class="step-label">เลือกสินค้า</span></li>
-        <li class="step-line" aria-hidden="true"></li>
-        <li class="step" data-step="2"><span class="step-dot">2</span><span class="step-label">ชำระเงิน</span></li>
-        <li class="step-line" aria-hidden="true"></li>
-        <li class="step" data-step="3"><span class="step-dot">3</span><span class="step-label">รับ Key</span></li>
-      </ol>
-      <button class="icon-btn" data-action="close-modal" aria-label="ปิดหน้าต่าง"><svg class="i"><use href="#i-x"/></svg></button>
-    </header>
-
-    <div class="co-body" id="shopScroll">
-      <div class="modal-body co-main">
-        <!-- Step 1: เลือกสินค้า -->
-        <div id="shopStep1">
-          <div id="productList"><p class="shop-empty">กำลังโหลด...</p></div>
-        </div>
-
-        <!-- Step 2: QR + แนบสลิป -->
-        <div id="shopStep2" hidden>
-          <section class="co-panel pay">
-            <div class="pay-head">
-              <div class="pay-head-text">
-                <p class="pay-label">ยอดที่ต้องชำระ</p>
-                <div class="pay-amount-row">
-                  <p class="pay-amount" id="qrAmount">฿0</p>
-                  <p class="pay-was" id="qrWas" hidden></p>
-                </div>
-                <p class="pay-items" id="qrLabel">กำลังสร้าง QR Code...</p>
-              </div>
-              <span class="pay-method"><span class="live-dot"></span>PromptPay</span>
-            </div>
-
-            <div class="pay-qr">
-              <div class="qr-col">
-                <div class="qr" id="qrWrapper">
-                  <div class="qr-loading" id="qrLoading"><span class="spinner"></span>GENERATING...</div>
-                  <img id="qrImg" alt="QR PromptPay" width="220" height="220">
-                </div>
-                <p class="qr-ready" id="qrInfo" hidden><svg class="i"><use href="#i-check"/></svg>QR พร้อมใช้งาน · INSIDEXSTORE</p>
-                <button class="btn btn-outline btn-sm qr-save" type="button" id="qrSave" data-action="qr-save" hidden><svg class="i"><use href="#i-download"/></svg>บันทึก QR</button>
-              </div>
-              <ol class="howto">
-                <li><b>สแกน QR</b><span>เปิดแอปธนาคารแล้วสแกน หรือบันทึก QR แล้วสแกนจากรูป</span></li>
-                <li><b>ตรวจยอดแล้วโอน</b><span>ยอดในแอปต้องตรงกับยอดที่ต้องชำระด้านบน</span></li>
-                <li><b>แนบสลิปแล้วยืนยัน</b><span>ระบบตรวจสลิปอัตโนมัติ และแสดง Key ทันที</span></li>
-              </ol>
-            </div>
-          </section>
-
-          <!-- Pinned to the bottom of the scroll column: slip, terms and confirm are always in view -->
-          <div class="pay-confirm">
-            <label class="slip-drop" for="slipInput">
-              <svg class="i"><use href="#i-upload"/></svg>
-              <span class="slip-drop-text"><span id="slipLabel">แนบสลิปโอนเงิน</span><small>ไฟล์รูป · สูงสุด 20MB</small></span>
-              <img class="slip-preview" id="slipPreview" alt="สลิปที่แนบ" hidden>
-            </label>
-            <input type="file" id="slipInput" accept="image/*" hidden>
-            <div class="pay-confirm-row">
-              <label class="agree"><input type="checkbox" id="refundAgree"><span>ฉันได้อ่าน ทำความเข้าใจ และยอมรับ<button type="button" class="agree-link" data-action="shop-policy">นโยบายและข้อกำหนด</button>ทั้งหมด&#8288;แล้ว</span></label>
-              <button class="btn btn-primary btn-lg" id="confirmSlipBtn" data-action="submit-slip">
-                <svg class="i"><use href="#i-check"/></svg> ยืนยันการชำระเงิน
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Step 3: รับ Key -->
-        <div id="shopStep3" hidden>
-          <div class="success-head">
-            <span class="success-icon"><svg class="i"><use href="#i-check"/></svg></span>
-            <p class="success-title">ชำระเงินสำเร็จ!</p>
-            <p class="success-sub" id="keyProductName"></p>
-          </div>
-          <div id="keysList"></div>
-          <div class="notice">
-            <svg class="i"><use href="#i-message"/></svg>
-            <div>
-              <p class="notice-title">นำ Key ไปส่งให้ Admin ใน Discord</p>
-              <p class="notice-desc">Admin จะเข้ามา Remote ลง Setting ให้ทันที</p>
-              <a href="https://discord.gg/7thT8xaRpw" target="_blank" rel="noopener" class="notice-link"><svg class="i"><use href="#i-discord"/></svg>เข้า Discord Server <svg class="i"><use href="#i-arrow"/></svg></a>
-            </div>
-          </div>
-          <button class="btn btn-ghost btn-block" data-action="shop-back">← ซื้อสินค้าอื่น</button>
-        </div>
-      </div>
-
-      <!-- Order summary -->
-      <aside class="co-aside" aria-labelledby="orderTitle">
-        <div class="co-aside-head">
-          <p class="co-aside-title" id="orderTitle">สรุปคำสั่งซื้อ</p>
-          <span class="co-aside-count" id="orderCount">0 รายการ</span>
-        </div>
-        <ul class="order-items" id="orderItems"></ul>
-
-        <!-- โค้ดส่วนลด: ตรวจกับ backend แล้วสร้าง QR ใหม่ตามยอดหลังลด -->
-        <form class="promo" id="promoForm" novalidate>
-          <label class="promo-title" for="promoInput"><svg class="i"><use href="#i-tag"/></svg>มีโค้ดส่วนลด? กรอกก่อนสแกนจ่าย</label>
-          <div class="promo-row" id="promoRow">
-            <input class="promo-input" id="promoInput" type="text" placeholder="กรอกโค้ด" maxlength="40"
-                   autocomplete="off" autocapitalize="characters" spellcheck="false">
-            <button class="btn btn-outline btn-sm" type="submit" id="promoBtn">ใช้โค้ด</button>
-          </div>
-          <div class="promo-applied" id="promoApplied" hidden>
-            <svg class="i"><use href="#i-check"/></svg>
-            <span>ใช้โค้ด <strong id="promoCode"></strong> · <span id="promoDiscount"></span></span>
-            <button class="promo-remove" type="button" data-action="promo-remove" aria-label="ยกเลิกโค้ดส่วนลด"><svg class="i"><use href="#i-x"/></svg></button>
-          </div>
-          <p class="promo-msg" id="promoMsg" role="status" aria-live="polite"></p>
-        </form>
-
-        <dl class="order-totals">
-          <div><dt>ราคาปกติ</dt><dd id="orderSubtotal">฿0</dd></div>
-          <div id="orderSaveRow" hidden><dt>ส่วนลดโปรโมชัน</dt><dd class="is-save" id="orderSave"></dd></div>
-          <div id="orderDiscountRow" hidden><dt>โค้ดส่วนลด</dt><dd class="is-save" id="orderDiscount"></dd></div>
-          <div class="is-total"><dt>ยอดชำระ</dt><dd id="orderTotal">฿0</dd></div>
-        </dl>
-
-        <button class="btn btn-primary btn-lg btn-block co-cta" id="buyBtn" data-action="go-pay" disabled>ไปชำระเงิน <svg class="i"><use href="#i-arrow"/></svg></button>
-        <p class="co-login-note" id="coLoginNote" data-i18n="shop.loginNote" hidden>Key ส่งเข้า Discord ของคุณ — Login แล้วกลับมาที่คำสั่งซื้อนี้ได้เลย</p>
-
-        <ul class="co-trust">
-          <li><svg class="i"><use href="#i-shield"/></svg>ตรวจสลิปอัตโนมัติ ได้ Key ทันที</li>
-          <li><svg class="i"><use href="#i-check"/></svg>PromptPay รองรับทุกธนาคาร</li>
-          <li><svg class="i"><use href="#i-headset"/></svg>ทีมงานช่วยติดตั้งผ่าน Discord</li>
-        </ul>
-      </aside>
-    </div>
-
-    <!-- Mobile: compact bar instead of the aside while picking products -->
-    <footer class="modal-foot shop-bar" id="shopStickyBar" hidden>
-      <div>
-        <p class="shop-bar-count" id="stickyCount">0 รายการ</p>
-        <p class="shop-bar-total" id="stickyTotal"><span class="cur">฿</span>0</p>
-      </div>
-      <button class="btn btn-primary" data-action="go-pay">ไปชำระเงิน <svg class="i"><use href="#i-arrow"/></svg></button>
-    </footer>
-  </div>
+<div class="over" id="search" role="dialog" aria-modal="true" aria-label="ค้นหาสินค้า" inert><div class="shade" data-close></div>
+  <div class="sbox"><div class="sheet-h"><b>ค้นหาสินค้าทั้งหมด</b><button data-close aria-label="ปิด"><i class="bi bi-x-lg"></i></button></div>
+  <label class="sfield"><i class="bi bi-search"></i><input id="q" type="search" placeholder="ค้นหาสินค้าที่คุณต้องการ..." autocomplete="off"><kbd>ESC</kbd></label><div id="results"></div></div>
 </div>
 
-<!-- ══ MODAL: HISTORY ══ -->
-<div class="modal" id="modalHistory" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
-  <div class="modal-dialog">
-    <header class="modal-head">
-      <h2 class="modal-title" id="historyTitle" data-i18n="modal.history">ประวัติการซื้อ</h2>
-      <button class="icon-btn" data-action="close-modal" aria-label="ปิดหน้าต่าง"><svg class="i"><use href="#i-x"/></svg></button>
-    </header>
-    <div class="modal-body"><div id="historyList"></div></div>
-  </div>
+<div class="pill" id="pill" role="group" aria-label="เพลงประกอบ"><button id="fab" aria-label="เล่นเพลง"></button>
+  <input id="vol" type="range" min="0" max="100" step="5" tabindex="-1" aria-label="ระดับเสียงเพลง"><button id="mute" aria-label="ปรับเสียงเพลง" aria-expanded="false"></button></div>
+
+<div class="over" id="shop" role="dialog" aria-modal="true" aria-labelledby="coT" inert><div class="shade"></div>
+  <div class="co" id="co"><div class="co-h"><b id="coT">สั่งซื้อ</b><ol class="co-steps" id="coSteps"><li>เลือกสินค้า</li><li>จ่ายเงิน</li><li>รับ Key</li></ol><button data-close class="co-x" aria-label="ปิด"><i class="bi bi-x-lg"></i></button></div>
+  <div class="co-b"><aside class="co-stage" aria-hidden="true"><span class="mark"></span><span class="pod"></span><div id="coBox"></div></aside><div class="co-m" id="coM"></div></div></div>
 </div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- ══ MODAL: POLICY ══ -->
-<div class="modal" id="modalPolicy" role="dialog" aria-modal="true" aria-labelledby="policyTitle">
-  <div class="modal-dialog wide">
-    <header class="modal-head">
-      <div class="modal-head-text">
-        <h2 class="modal-title" id="policyTitle">นโยบายและข้อ&#8288;ตกลงการใช้&#8288;งาน</h2>
-        <p class="modal-sub">INSIDEX STORE · อัปเดตล่าสุด กันยายน 2026</p>
-      </div>
-      <button class="icon-btn" data-action="close-modal" aria-label="ปิด"><svg class="i"><use href="#i-x"/></svg></button>
-    </header>
-    <div class="modal-body">
-      <p class="policy-highlight">การซื้อสินค้าจากร้าน INSIDEX ถือว่าลูกค้าได้อ่านและยอมรับข้อ&#8288;ตกลงทั้งหมดด้านล่างแล้ว</p>
-
-      <div class="policy-section">
-        <h3>การซื้อและชำระเงิน</h3>
-        <ul>
-          <li>สินค้าทุกประเภทเป็น <strong>สินค้าดิจิทัล (Digital Product)</strong> ส่งมอบผ่าน License Key ทาง Discord</li>
-          <li>ราคาสินค้าแสดงเป็นสกุลเงินบาท (฿) และอาจเปลี่ยนแปลงได้โดยไม่แจ้งล่วง&#8288;หน้า</li>
-          <li>การชำระเงินผ่านช่องทางที่ร้านกำหนดเท่านั้น และต้องแจ้งสลิปยืนยันทุกครั้ง</li>
-          <li>กรุณาติดต่อผ่าน Discord Server อย่างเป็นทางการ: <strong>discord.gg/7thT8xaRpw</strong></li>
-        </ul>
-      </div>
-
-      <div class="policy-section">
-        <h3>นโยบายการคืนเงิน</h3>
-        <ul>
-          <li><strong>ไม่รับคืนเงินทุกกรณี</strong> เนื่องจากเมื่อชำระเงินสำเร็จ ระบบจะแสดง License Key ให้ลูกค้าทันที ถือว่าสินค้าได้ส่งมอบแล้ว</li>
-          <li>หากสินค้ามีปัญหาจากทางร้าน ทีมงานจะดำเนินการแก้ไขหรือชดเชยตามที่เห็นสมควร</li>
-          <li>ปัญหาจากความเข้ากันไม่ได้ของฮาร์ดแวร์หรือการตั้งค่าของลูกค้าไม่ถือเป็นข้อบกพร่องของสินค้า</li>
-        </ul>
-      </div>
-
-      <div class="policy-section">
-        <h3>ใบอนุญาตและสิทธิ์การใช้&#8288;งาน</h3>
-        <ul>
-          <li>License Key <strong>1 key ต่อ 1 เครื่องเท่านั้น</strong> ผูกกับ HWID (Hardware ID) ของเครื่องที่ใช้</li>
-          <li><strong>ห้ามแบ่งปัน, ขายต่อ, หรือโอน</strong> License Key ให้ผู้อื่นโดยเด็ด&#8288;ขาด</li>
-          <li>การเปลี่ยนเครื่องใหม่ อาจมีค่าธรรมเนียม HWID Reset ตามนโยบายของแต่ละผลิตภัณฑ์</li>
-          <li>ห้าม Reverse Engineer, Decompile หรือดัดแปลงสินค้าในทุกรูปแบบ</li>
-          <li>ห้ามนำสินค้าไปสร้างผลิตภัณฑ์อื่น, คัดลอก หรือเผยแพร่โดยไม่ได้รับอนุญาต</li>
-        </ul>
-      </div>
-
-      <div class="policy-section">
-        <h3>ข้อห้ามการใช้&#8288;งาน</h3>
-        <ul>
-          <li>ห้ามใช้สินค้าเพื่อวัตถุประสงค์ที่ผิดกฎหมายหรือผิดข้อ&#8288;ตกลงของผู้ให้บริการเกม</li>
-          <li>ห้ามใช้สินค้าในสภาพแวดล้อม Anti-Cheat ระดับ Kernel ที่ไม่รองรับ</li>
-          <li>ผลลัพธ์อาจแตกต่างกันตามสเปคเครื่องและการตั้งค่าเริ่มต้นของแต่ละระบบ</li>
-        </ul>
-      </div>
-
-      <div class="policy-section">
-        <h3>การสนับสนุน (Support)</h3>
-        <ul>
-          <li>Support ให้บริการผ่าน <strong>Discord Server เท่านั้น</strong> ไม่รับผ่านช่องทางอื่น</li>
-          <li>เวลาตอบกลับโดยประมาณ 1–24 ชั่วโมง ขึ้นอยู่กับช่วงเวลา</li>
-          <li>กรุณาแจ้งปัญหาพร้อมหลักฐาน (สกรีนช็อต/วิดีโอ) เพื่อการแก้ไขที่รวดเร็ว</li>
-          <li>ฟีเจอร์อัปเดตฟรีตลอดอายุการใช้&#8288;งานสำหรับผลิตภัณฑ์ที่ระบุ</li>
-        </ul>
-      </div>
-
-      <div class="policy-section">
-        <h3>ข้อจำกัดความรับผิดชอบ</h3>
-        <ul>
-          <li>ร้าน INSIDEX ไม่รับผิดชอบต่อความเสียหายใด ๆ ที่อาจเกิดจากการใช้&#8288;งานสินค้า</li>
-          <li>ผู้ใช้ยอมรับความเสี่ยงในการใช้&#8288;งานด้วยตนเอง</li>
-          <li>ร้านไม่รับประกันว่าสินค้าจะทำงานได้กับทุกระบบหรือทุกเวอร์ชันของ Windows</li>
-          <li>ร้านสงวนสิทธิ์ในการระงับ License โดยไม่แจ้งล่วง&#8288;หน้า หากตรวจพบการละเมิดข้อ&#8288;ตกลง</li>
-        </ul>
-      </div>
-
-      <div class="policy-section">
-        <h3>การเปลี่ยนแปลงข้อ&#8288;ตกลง</h3>
-        <p>ร้าน INSIDEX สงวนสิทธิ์ในการแก้ไขหรือเปลี่ยนแปลงข้อ&#8288;ตกลงนี้ได้ทุกเมื่อ การใช้&#8288;งานสินค้าต่อไปหลังจากมีการเปลี่ยนแปลงถือว่ายอมรับข้อ&#8288;ตกลงฉบับใหม่</p>
-      </div>
-    </div>
-    <footer class="modal-foot policy-foot">
-      <span>© 2026 INSIDEX STORE · ALL RIGHTS RESERVED</span>
-      <button class="btn btn-primary btn-sm" data-action="close-modal">รับทราบและปิด</button>
-    </footer>
-  </div>
-</div>
-
+<script src="start.js" data-files="data.js pages.js app.js checkout.js"></script>
 </body>
 </html>
