@@ -399,6 +399,7 @@ main[hidden]{display:none}#page{padding-bottom:40px;min-height:70vh}#page h1:foc
 #vol::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--acc) var(--v),var(--bd2) 0)}#vol::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--acc) var(--v),var(--bd2) 0)}
 #vol::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:var(--fg)}#vol::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--fg)}
 @media(max-width:767px){.pill{right:12px;bottom:12px}}
+.pill{transition:border-color .4s,box-shadow .4s,transform .35s cubic-bezier(.2,.8,.2,1)}.pill.away:not(:focus-within,.open){transform:translateY(84px)}
 
 /* ===== สั่งซื้อและจ่ายเงิน: เวทีไฟสีตามกล่องที่ซื้อ ===== */
 #shop{z-index:45}.sr{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}

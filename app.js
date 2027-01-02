@@ -73,12 +73,12 @@ const show = (i, dir = 1) => {
   const p = picks[i], buy = $('heroBuy'), label = p.out ? t_('ถามสต็อกใน Discord') : t_(`สั่งซื้อ ${esc(p.t)}`) + ic('arrow-right'); at = i; hero.style.cssText = tone(p);
   buy.href = url(p); buy.target = /^https?:/.test(url(p)) ? '_blank' : '';
   if (buy.dataset.l !== label) { const w = buy.offsetWidth, had = buy.dataset.l; buy.dataset.l = label; buy.innerHTML = `<span>${label}</span>`;
-    if (had) { buy.animate([{ width: w + 'px' }, { width: buy.offsetWidth + 'px' }], { duration: 450, easing: 'cubic-bezier(.2,.8,.2,1)' }); buy.firstChild.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 400, easing: 'ease-out' }); } }
-  swapBox($('showBox'), `img/box/${p.big}.webp`, 'กล่อง ' + p.t, dir);
+    if (had) { buy.animate([{ width: w + 'px' }, { width: buy.offsetWidth + 'px' }], { duration: 450, easing: 'cubic-bezier(.2,.8,.2,1)' }); buy.firstChild.animate([{ transform: 'translateY(12px)' }, { transform: 'none' }], { duration: 400, easing: 'ease-out' }); } }
+  swapBox($('showBox'), `img/box/${p.big}.webp`, 'กล่อง ' + p.t, dir); // โหลดเฉพาะกล่องถัดไป จอแรกบนมือถือจะได้ไม่หนัก
+  const next = () => { new Image().src = `img/box/${picks[(i + 1) % picks.length].big}.webp`; }; document.readyState === 'complete' ? next() : addEventListener('load', next, { once: true });
   tabs.forEach((b, n) => { const x = picks[n]; b.setAttribute('aria-pressed', n === i); b.querySelector('small').textContent = x.out ? 'สินค้าหมด' : baht(x.p) + (x.per || ''); });
 };
 tabs.forEach((b, i) => b.addEventListener('click', () => { clearInterval(timer); show(i, i < at ? -1 : 1); }));
-addEventListener('load', () => picks.forEach(p => { new Image().src = `img/box/${p.big}.webp`; }));
 for (const [e, v] of [['pointerenter', true], ['focusin', true], ['pointerleave', false], ['focusout', false]]) hero.addEventListener(e, () => hold = v);
 show(0); timer = setInterval(() => hold || document.hidden || $('home').hidden || show((at + 1) % picks.length), 5000);
 
@@ -150,6 +150,8 @@ $('mute').onclick = () => fixed ? setVol(vol ? 0 : last) : slide(!pill.classList
 addEventListener('pointerdown', e => { if (!e.target.closest?.('#pill')) slide(false); });
 pill.onkeydown = e => { if (e.key === 'Escape') { slide(false); $('mute').focus(); } };
 if (fixed) $('mute').removeAttribute('aria-expanded'); face(false); loud(); arm();
+// เลื่อนลงแล้วหลบ ไม่บังราคาและปุ่มสั่งซื้อ เลื่อนขึ้นนิดเดียวก็กลับมา
+{ let y0 = scrollY; addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - y0) < 8 && y > 80) return; pill.classList.toggle('away', y > 80 && y > y0); y0 = y; }, { passive: true }); }
 // ===== หน้าในเว็บ: #/toolbox #/playbook #/guide #/settings #/showcase =====
 const prod = id => SHOP.products.find(p => p.id === id), P = PAGES;
 const out = (t, h, k = '') => `<a class="key ${k}" ${ext(h)}>${t}</a>`;
