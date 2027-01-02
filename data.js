@@ -34,12 +34,12 @@ const SHOP = {
     { t: 'ลง Setup ผ่าน Remote', v: '3–5 นาที', u: '', i: 'stopwatch' },
   ],
 
-  // f = ตัวกรองสินค้าที่จะเปิดเมื่อกด, h = ลิงก์ออกไปข้างนอก
+  // k = ชื่อหมวดที่ใช้นับในหลังบ้าน (ไม่แปล), f = ตัวกรองสินค้าที่จะเปิดเมื่อกด, h = ลิงก์ออกไปข้างนอก
   categories: [
-    { t: 'Setting', p: 'เริ่ม ฿179', f: 'Setting', boxes: ['img/box/shx-v2-5.webp', 'img/box/goatx-v2-5.webp', 'img/box/ultimatex-plus.webp'] },
-    { t: 'ReShade', p: '฿39', h: DC, photo: 'img/reshade.webp' },
-    { t: 'Mode ถนน', p: '฿69–99', h: DC, photo: 'img/mode-road.webp', pin: 'ม็อดถนน' },
-    { t: 'Windows', p: '฿129–399', h: '#/playbook', boxes: ['img/box/insidexplaybook.webp'] },
+    { k: 'setting', t: 'Setting', p: 'เริ่ม ฿179', f: 'Setting', boxes: ['img/box/shx-v2-5.webp', 'img/box/goatx-v2-5.webp', 'img/box/ultimatex-plus.webp'] },
+    { k: 'reshade', t: 'ReShade', p: '฿39', h: DC, photo: 'img/reshade.webp' },
+    { k: 'road', t: 'Mode ถนน', p: '฿69–99', h: DC, photo: 'img/mode-road.webp', pin: 'ม็อดถนน' },
+    { k: 'windows', t: 'Windows', p: '฿129–399', h: '#/playbook', boxes: ['img/box/insidexplaybook.webp'] },
   ],
 
   // สีใบมีดหลังกล่องสินค้า [สว่าง, เข้ม] ชุดเดียวกับ insidex.online
@@ -115,3 +115,5 @@ const SHOP = {
     { t: 'ช่วยเหลือ', l: [['ติดต่อทีมงาน', 'headset', DC], ['คำถามที่พบบ่อย', 'question-circle', '#faq'], ['นโยบายและข้อตกลง', 'file-text', '#/policy'], ['ค้นหาสินค้า', 'search', 'search'], ['เปลี่ยนธีม', 'circle-half', 'theme']] },
   ],
 };
+// ชื่อหมวดที่ใช้นับในหลังบ้าน ใส่ก่อนแปลภาษา ทุกภาษาจึงนับเป็นหมวดเดียวกัน
+{ const k = { Pack: 'pack', Setting: 'setting', 'โปรแกรม': 'program', PRISMX: 'prismx', 'รุ่นก่อน': 'old' }; [...SHOP.products, ...Object.values(SHOP.later)].forEach(p => p.ck = k[p.c]); }

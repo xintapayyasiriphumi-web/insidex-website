@@ -642,4 +642,9 @@ window.IX_LANG = {
   "ยังไม่ได้ ใช้ได้กับ Roblox บนคอมที่เป็น Windows เท่านั้น": "Not yet. It only works with Roblox on a Windows PC.",
   "คีย์ V1 กับ V2 ใช้ได้กี่เครื่อง?": "How many PCs does a V1 or V2 key cover?",
   "คีย์ 1 อันใช้ได้กับคอม 1 เครื่อง จ่ายครั้งเดียว ถ้าย้ายเครื่องหรือลง Windows ใหม่ ติดต่อทีมงานใน Discord": "One key works on one PC and you pay once. If you change PC or reinstall Windows, contact us on Discord.",
+  "ข้อมูลการเข้าชมเว็บ": "Website visit data",
+  "เว็บนับจำนวนคนเข้าชม หน้าและสินค้าที่เปิดดู ด้วยเลขสุ่มของเบราว์เซอร์ ไม่ผูกกับชื่อหรือบัญชี และไม่เก็บ IP ไว้กับข้อมูลนี้": "We count visitors and the pages and products they open using a random browser number. It is not linked to a name or account, and no IP address is stored with it.",
+  "ข้อมูลนี้ใช้ดูภาพรวมของร้านเท่านั้น และลบเมื่อเก่ากว่า 180 วัน": "This data is only used for shop statistics and is deleted after 180 days.",
+  "อัปเดตล่าสุด มกราคม 2027": "Last updated January 2027",
+  "ดูหลังบ้านร้าน": "Shop dashboard",
 };
