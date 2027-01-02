@@ -622,7 +622,7 @@ window.IX_LANG = {
   "ตัวฟรีไม่ต้องใช้คีย์": "No key needed for the free version",
   "ตัวอย่างกรอบ": "Frame examples",
   "กรอบ {a}": "{a} frame",
-  "ลองดูได้ครบทุกกรอบในโปรแกรมก่อนซื้อ": "You can preview every frame in the app before buying.",
+  "ดูภาพตัวอย่างครบทุกกรอบได้ในโปรแกรมก่อนซื้อ": "See a sample picture of every frame in the app before buying.",
   "อยากได้กรอบเพิ่ม": "Want more frames?",
   "หมดชั่วคราว ถามใน Discord ได้": "Sold out for now. Ask on Discord.",
   "จ่ายครั้งเดียว ได้คีย์ทันที": "Pay once, get your key right away",
