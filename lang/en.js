@@ -528,6 +528,8 @@ window.IX_LANG = {
   "ออกจากระบบ": "Log out",
   "ประวัติการซื้อ": "Purchase history",
   "การล็อกอินหมดอายุ": "Your login has expired",
+  "การล็อกอินหมดอายุ กรุณา Login ใหม่แล้วส่งสลิปเดิม ไม่ต้องโอนซ้ำ": "Your login has expired. Log in again and send the same slip. Do not pay again",
+  "อ่านเวลาโอนในสลิปไม่ได้ กรุณาติดต่อ Discord พร้อมสลิป": "Could not read the transfer time on the slip. Contact us on Discord with the slip",
   "ยังไม่มีประวัติการซื้อ": "No purchases yet",
   "โหลดประวัติไม่สำเร็จ": "Could not load your history",
   "ออกจากระบบแล้ว": "Logged out",
