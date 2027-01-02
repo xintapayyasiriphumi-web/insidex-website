@@ -20,6 +20,7 @@ const swapBox = async (host, src, alt, dir) => {
   img.animate([{ opacity: 0, transform: `translateX(${46 * dir}%) rotateY(${55 * dir}deg) scale(.72)` }, { opacity: 1, offset: .45 }, { opacity: 1, transform: 'translateX(0) rotateY(0deg) scale(1)' }], { duration: 850, delay: 130, easing: 'cubic-bezier(.16,.9,.25,1)', fill: 'backwards' });
 };
 const art = p => `<span class="pic" style="${tone(p)}"><img src="img/box/${esc(p.img)}.webp" alt="" loading="lazy"></span>`;
+const cost = p => p.free ? 'ฟรี' : baht(p.p);
 const baht = n => '฿' + n.toLocaleString('en-US');
 const url = p => p.out ? SHOP.discord : p.h || (p.id ? '?buy=' + p.id : SHOP.buy), link = p => ext(url(p));
 const t_ = window.IX_T || (s => s);   // มีเฉพาะหน้าภาษาอื่น (lang/translate.js)
@@ -44,7 +45,7 @@ $('orders').innerHTML = twice(SHOP.reviews.map(r => `<div class="o" style="${ton
 let cat = '';
 const grid = f => {
   cat = f;
-  $('grid').innerHTML = SHOP.products.filter(p => !f || p.c === f).map(p => `<a style="${tone(p)}" class="p${p.wide ? ' wide' : ''}${p.out ? ' out' : ''}" ${link(p)}>${p.tag ? `<span class="hot">${esc(p.tag)}</span>` : ''}${art(p)}<div class="p-b"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><b>${baht(p.p)}${p.per ? `<small>${esc(p.per)}</small>` : ''}${p.was ? `<s>${baht(p.was)}</s>` : ''}</b><div class="p-m"><span class="ct">${esc(p.c)}</span><u></u>${p.out ? 'สินค้าหมด' : p.h ? 'กดใช้งานได้ทันที' : p.self ? 'โหลดแล้วใส่คีย์เองได้เลย' : 'ลงให้ผ่าน Remote'}</div><span class="p-c">${p.out ? 'ถามสต็อก' : 'สั่งซื้อ' + ic('arrow-right')}</span></div></a>`).join('');
+  $('grid').innerHTML = SHOP.products.filter(p => !f || p.c === f).map(p => `<a style="${tone(p)}" class="p${p.wide ? ' wide' : ''}${p.out ? ' out' : ''}" ${link(p)}>${p.tag ? `<span class="hot">${esc(p.tag)}</span>` : ''}${art(p)}<div class="p-b"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><b>${cost(p)}${p.per ? `<small>${esc(p.per)}</small>` : ''}${p.was ? `<s>${baht(p.was)}</s>` : ''}</b><div class="p-m"><span class="ct">${esc(p.c)}</span><u></u>${p.out ? 'สินค้าหมด' : p.free ? 'โหลดไปใช้ได้เลย' : p.h ? 'กดใช้งานได้ทันที' : p.self ? 'โหลดแล้วใส่คีย์เองได้เลย' : 'ลงให้ผ่าน Remote'}</div><span class="p-c">${p.out ? 'ถามสต็อก' : p.free ? 'โหลดฟรี' + ic('download') : 'สั่งซื้อ' + ic('arrow-right')}</span></div></a>`).join('');
   all('button', $('chips')).forEach(b => { b.classList.toggle('on', b.dataset.f === f); b.setAttribute('aria-pressed', b.dataset.f === f); if (b.dataset.f === f) $('chips').scrollLeft = b.offsetLeft - $('chips').offsetLeft - 60; });   // จอแคบ: เลื่อนแท็บที่เลือกเข้ามาให้เห็น
 };
 const chips = () => $('chips').innerHTML = ['', ...new Set(SHOP.products.map(p => p.c))].map(c => `<button data-f="${esc(c)}">${esc(c || 'ทั้งหมด')}</button>`).join('');
@@ -90,7 +91,7 @@ fetch(SHOP.api, { signal: AbortSignal.timeout?.(8000) }).then(r => r.ok ? r.json
     if (!p) { if (!x.is_active) continue; SHOP.products.push(p = { id: x.id, t: String(x.name), d: String(x.description || ''), c: /pack/.test(x.category) ? 'Pack' : 'Setting', img: '../logo-big', tone: 'athenax', ...SHOP.later[x.name] }); }
     p.p = +x.price; p.was = x.original_price > x.price ? +x.original_price : 0;
     p.out = !(+x.stock_count > 0) || (!x.is_active && !(x.release_at && Date.now() >= new Date(x.release_at))); }
-  IX.live = true; chips(); grid(cat); show(at); if (view === 'settings') { // อัปเดตราคาโดยคงตัวเลือกและตำแหน่งที่ลูกค้าเปิดอยู่
+  IX.live = true; chips(); grid(cat); show(at); if (view === 'prismx') paid($('page')); if (view === 'settings') { // อัปเดตราคาโดยคงตัวเลือกและตำแหน่งที่ลูกค้าเปิดอยู่
     const pg = $('page'), y = scrollY, keep = ['goal', 'k', 'v'].map(k => [k, all(`[data-${k}]`, pg).findIndex(b => b.getAttribute('aria-pressed') === 'true')]); route(true);
     for (const [k, i] of keep) all(`[data-${k}]`, pg)[i]?.click(); scrollTo({ top: y, behavior: 'instant' }); }
 }).catch(() => {});
@@ -110,7 +111,7 @@ let back = null; const behind = v => all('header,main,footer,.pill').forEach(e =
 const open = id => { back = document.activeElement; shut(); $(id).classList.add('show'); $(id).inert = false; behind(true); document.body.classList.add('lock'); if (id === 'search') { $('q').value = ''; find(); setTimeout(() => $('q').focus(), 60); } else setTimeout(() => $(id).querySelector('button').focus(), 60); };
 const close = () => { const o = all('.over.show'); if (!o.length) return; o.forEach(e => { e.classList.remove('show'); e.inert = true; }); behind(false); document.body.classList.remove('lock'); back?.focus({ preventScroll: true }); };
 const find = () => { const q = $('q').value.trim().toLowerCase(), r = SHOP.products.filter(p => (p.t + ' ' + p.c + ' ' + p.d).toLowerCase().includes(q)).slice(0, q ? 20 : 5);
-  $('results').innerHTML = r.length ? r.map(p => `<a ${link(p)}>${art(p)}<span>${esc(p.t)}<small>${esc(p.c)}</small></span><b>${p.out ? 'หมด' : baht(p.p)}</b></a>`).join('') : '<p>ไม่พบสินค้าที่ค้นหา ลองใช้คำอื่น</p>'; };
+  $('results').innerHTML = r.length ? r.map(p => `<a ${link(p)}>${art(p)}<span>${esc(p.t)}<small>${esc(p.c)}</small></span><b>${p.out ? 'หมด' : cost(p)}</b></a>`).join('') : '<p>ไม่พบสินค้าที่ค้นหา ลองใช้คำอื่น</p>'; };
 $('q').oninput = find;
 document.addEventListener('click', e => {
   const d = e.target.closest('[data-drop]'), o = e.target.closest('[data-open]');
@@ -153,7 +154,7 @@ pill.onkeydown = e => { if (e.key === 'Escape') { slide(false); $('mute').focus(
 if (fixed) $('mute').removeAttribute('aria-expanded'); face(false); loud(); arm();
 // เลื่อนลงแล้วหลบ ไม่บังราคาและปุ่มสั่งซื้อ เลื่อนขึ้นนิดเดียวก็กลับมา
 { let y0 = scrollY; addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - y0) < 8 && y > 80) return; pill.classList.toggle('away', y > 80 && y > y0); y0 = y; }, { passive: true }); }
-// ===== หน้าในเว็บ: #/toolbox #/playbook #/guide #/settings #/showcase =====
+// ===== หน้าในเว็บ: #/toolbox #/playbook #/guide #/settings #/showcase #/prismx =====
 const prod = id => SHOP.products.find(p => p.id === id), P = PAGES;
 const out = (t, h, k = '') => `<a class="key ${k}" ${ext(h)}>${t}</a>`;
 const stage = (p, acts, extra = '') => `<section class="hero sub" style="${tone({ tone: p.tone })}"><div class="wrap hero-g"><div class="hero-in"><a class="back" href="#top">${ic('arrow-left')}หน้าแรก</a><h1 tabindex="-1">${esc(p.t)}</h1><p>${esc(p.d)}</p>${extra}<div class="hero-acts">${acts}</div></div><div class="stand"><span class="mark"></span><span class="pod"></span><div class="float"><img src="img/box/${esc(p.box)}.webp" alt="กล่อง ${esc(p.t)}"></div></div></div></section>`;
@@ -163,7 +164,15 @@ const acc = (l, n, html) => `<div class="ask one"><div>${l.map(([q, a], i) => `<
 const info = l => `<div class="info2">${l.map(([i, t, d]) => `<div class="ic2">${ic(i)}<b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('')}</div>`;
 const list = l => `<ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
 const price = p => p ? `${baht(p.p)}${p.was ? ` <s>${baht(p.was)}</s>` : ''}` : 'สอบถามราคา';
+// PRISMX: ชุดกรอบที่ขายมาจากระบบร้าน ยังไม่ตอบหรือปิดขาย = ไม่โชว์ แต่ปุ่มโหลดฟรีใช้ได้เสมอ
+const paid = r => { const l = Object.keys(SHOP.later).map(n => SHOP.products.find(p => p.t === n)).filter(Boolean), s = r.querySelector('.sets'); s.closest('.sec').hidden = !l.length;
+  s.innerHTML = l.map(x => `<a ${link(x)} style="${tone(x)}">${art(x)}<span><b>${esc(x.t)}</b><small>${esc(x.d)}</small><small>${x.out ? 'หมดชั่วคราว ถามใน Discord ได้' : 'จ่ายครั้งเดียว ได้คีย์ทันที'}</small></span><strong>${price(x)}</strong>${ic('arrow-right')}</a>`).join(''); };
+const phone = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform);   // iPad บอกตัวเองว่าเป็น Mac
 const VIEWS = {
+  prismx: { html: () => { const p = P.prismx; return stage(p, phone ? `<button class="key" data-pclink>${ic('copy')}คัดลอกลิงก์ไปเปิดในคอม</button>` : out(`${ic('download')}โหลดฟรี`, SHOP.prismxDl), `<p class="need">${phone ? 'PRISMX ใช้ได้บนคอมเท่านั้น คัดลอกลิงก์นี้แล้วไปเปิดในคอมเพื่อโหลด' : esc(p.need)}</p>`)
+      + `<div class="wrap">${sec('ตัวฟรีได้อะไรบ้าง', `<div class="tick">${p.points.map(([i, t]) => `<div>${ic(i)}<b>${esc(t)}</b></div>`).join('')}</div>`)}${sec('ตัวอย่างกรอบ', `<div class="frs">${p.frames.map(([f, t, k]) => `<figure><img src="img/frame/${f}.webp" alt="กรอบ ${esc(t)}" width="720" height="405" loading="lazy"><figcaption><b>${esc(t)}</b><span>${esc(k)}</span></figcaption></figure>`).join('')}</div><p class="sum">ดูภาพตัวอย่างครบทุกกรอบได้ในโปรแกรมก่อนซื้อ</p>`)}${sec('อยากได้กรอบเพิ่ม', '<div class="rows sets"></div>')}${sec('วิธีใช้', `<ol class="steps">${p.steps.map(([t, d]) => `<li><b>${esc(t)}</b><p>${esc(d)}</p></li>`).join('')}</ol>`)}${sec('คำถามเรื่อง PRISMX', acc(p.faq, 'px'))}</div>`; },
+    on: r => { paid(r); const b = r.querySelector('[data-pclink]'), was = b?.innerHTML; if (b) b.onclick = async () => { const u = 'https://insidex.online/#/prismx'; try { await navigator.clipboard.writeText(u); b.innerHTML = ic('check2') + 'คัดลอกแล้ว'; setTimeout(() => b.innerHTML = was, 2500); } catch { r.querySelector('.need').textContent = u; } }; } },
+
   policy: { html: () => `${plain(P.policy)}<div class="setg pol">${P.policy.s.map(([t, l]) => `<div><h3>${esc(t)}</h3>${list(l)}</div>`).join('')}</div></div>`, on() {} },
 
   toolbox: { html: () => { const p = P.toolbox; return stage(p, out('', p.pay), '<div class="plans" role="group" aria-label="เลือกแพ็กเกจ">' + p.plans.map(([t, n, d, tag], i) => `<button data-plan="${i}"><span>${esc(t)}${tag ? `<em>${esc(tag)}</em>` : ''}</span><b>${baht(n)}</b><small>${esc(d)}</small></button>`).join('') + '</div>')
