@@ -642,4 +642,9 @@ window.IX_LANG = {
   "ยังไม่ได้ ใช้ได้กับ Roblox บนคอมที่เป็น Windows เท่านั้น": "Chưa được. Chỉ dùng được với Roblox trên máy tính Windows.",
   "คีย์ V1 กับ V2 ใช้ได้กี่เครื่อง?": "Key V1 và V2 dùng được mấy máy?",
   "คีย์ 1 อันใช้ได้กับคอม 1 เครื่อง จ่ายครั้งเดียว ถ้าย้ายเครื่องหรือลง Windows ใหม่ ติดต่อทีมงานใน Discord": "Mỗi key dùng cho một máy và chỉ trả một lần. Nếu đổi máy hoặc cài lại Windows, hãy liên hệ shop trên Discord.",
+  "ข้อมูลการเข้าชมเว็บ": "Dữ liệu truy cập web",
+  "เว็บนับจำนวนคนเข้าชม หน้าและสินค้าที่เปิดดู ด้วยเลขสุ่มของเบราว์เซอร์ ไม่ผูกกับชื่อหรือบัญชี และไม่เก็บ IP ไว้กับข้อมูลนี้": "Chúng tôi đếm lượt khách, trang và sản phẩm được mở bằng một số ngẫu nhiên của trình duyệt. Số này không gắn với tên hay tài khoản và không lưu IP cùng dữ liệu này.",
+  "ข้อมูลนี้ใช้ดูภาพรวมของร้านเท่านั้น และลบเมื่อเก่ากว่า 180 วัน": "Dữ liệu này chỉ dùng để thống kê cho shop và được xóa sau 180 ngày.",
+  "อัปเดตล่าสุด มกราคม 2027": "Cập nhật lần cuối tháng 1 năm 2027",
+  "ดูหลังบ้านร้าน": "Bảng thống kê shop",
 };
